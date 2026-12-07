@@ -100,14 +100,18 @@ igual('Rodapé escuro com a revisão mais recente', await page.$eval('#i-rev', e
 igual('Rodapé geral escondido na abertura', await page.$eval('footer.band', e => getComputedStyle(e).display), 'none');
 igual('Botão de novidades com o mês', await page.$eval('#i-nov-btn', e => e.textContent), `O que mudou em ${SITE.novidades.mes}`);
 await page.click('#i-nov-btn');
-igual('Novidades abrem', await page.$eval('#i-nov', e => [!e.hidden, [...e.querySelectorAll('li')].map(l => l.textContent), document.getElementById('i-nov-btn').getAttribute('aria-expanded')]), [true, SITE.novidades.itens, 'true']);
+igual('Novidades abrem', await page.$eval('#i-nov', e => [!e.hidden, [...e.querySelectorAll('#i-nov-l li')].map(l => l.textContent), document.getElementById('i-nov-btn').getAttribute('aria-expanded')]), [true, SITE.novidades.itens, 'true']);
+{ const R = JSON.parse(readFileSync('data/radar.json', 'utf8')).itens.slice().sort((p, q) => q.data.localeCompare(p.data));
+  const dd = s => s.split('-').reverse().join('.'), pn = k => k === 'regional' ? 'Regional' : P.find(c => c.k === k).n;
+  igual('Novidades: 3 itens mais recentes do Radar', await page.$$eval('#i-rad li', l => l.map(x => x.textContent)), R.slice(0, 3).map(x => `${dd(x.data)} · ${x.titulo} · ${pn(x.pais)}`));
+  igual('Novidades: ligação ao Radar', await page.$eval('#i-nov .rad a', a => [a.textContent, a.getAttribute('href')]), ['Ver o Radar →', '#radar']); }
 await page.click('#i-nov-btn');
 await page.waitForTimeout(350);
 igual('Novidades fecham no segundo clique', await page.$eval('#i-nov', e => e.hidden), true);
 
 const sinal = SN.sinais[0].id, ator = AT.atores[0].id, sist = SY.paises[0].k;
 const ligacoes = [
-  ['#inicio', 'inicio', null], ['#registo', 'registo', null], ['#atores', 'atores', null], ['#sistemas', 'sistemas', null], ['#sinais', 'sinais', null],
+  ['#inicio', 'inicio', null], ['#registo', 'registo', null], ['#atores', 'atores', null], ['#sistemas', 'sistemas', null], ['#sinais', 'sinais', null], ['#radar', 'sinais', null],
   ...P.map(c => ['#' + c.k, 'registo', () => document.querySelector('#ficha h3').textContent]),
   ['#s-' + sinal, 'sinais', () => !!document.getElementById(location.hash.slice(1))],
   ['#a-' + ator, 'atores', () => document.querySelector('.asum b').textContent],
