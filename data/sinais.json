@@ -5,21 +5,66 @@
     "emergente": "Dois ou mais indícios na mesma direção, de fontes diferentes",
     "consolidado": "Indícios convergentes que incluem instrumento formal adotado e recursos associados"
   },
+  "escala_forca_fr": {
+    "fraco": "Un seul indice, ou uniquement une source secondaire ou un article de presse",
+    "emergente": "Deux indices ou plus allant dans le même sens, de sources différentes",
+    "consolidado": "Indices convergents comprenant un instrument formel adopté et des ressources associées"
+  },
+  "escala_forca_en": {
+    "fraco": "A single piece of evidence, or only a secondary source or news item",
+    "emergente": "Two or more pieces of evidence pointing the same way, from different sources",
+    "consolidado": "Converging evidence including an adopted formal instrument and associated resources"
+  },
+  "escala_forca_es": {
+    "fraco": "Un único indicio, o solo fuente secundaria o noticia",
+    "emergente": "Dos o más indicios en la misma dirección, de fuentes diferentes",
+    "consolidado": "Indicios convergentes que incluyen un instrumento formal adoptado y recursos asociados"
+  },
   "escala_horizonte": {
     "curto": "Até 2 anos (2026–2028)",
     "medio": "3 a 5 anos (2029–2031)",
     "longo": "Mais de 5 anos"
   },
+  "escala_horizonte_fr": {
+    "curto": "Jusqu’à 2 ans (2026–2028)",
+    "medio": "3 à 5 ans (2029–2031)",
+    "longo": "Plus de 5 ans"
+  },
+  "escala_horizonte_en": {
+    "curto": "Up to 2 years (2026–2028)",
+    "medio": "3 to 5 years (2029–2031)",
+    "longo": "More than 5 years"
+  },
+  "escala_horizonte_es": {
+    "curto": "Hasta 2 años (2026–2028)",
+    "medio": "3 a 5 años (2029–2031)",
+    "longo": "Más de 5 años"
+  },
   "sinais": [
     {
       "id": "mz-lnde",
       "titulo": "Moçambique define um pacote nacional de diagnóstico por nível de cuidados",
+      "titulo_fr": "Le Mozambique définit un paquet national de diagnostic par niveau de soins",
+      "titulo_en": "Mozambique defines a national diagnostics package by level of care",
+      "titulo_es": "Mozambique define un paquete nacional de diagnóstico por nivel de atención",
       "paises": ["mocambique"],
       "data": "2025-05-14",
       "tipo": "Política",
+      "tipo_fr": "Politique",
+      "tipo_en": "Policy",
+      "tipo_es": "Política",
       "sinal": "O MISAU lançou a primeira Lista Nacional de Diagnósticos Essenciais, com 68 testes de cuidados gerais, 73 específicos de doenças e 5 categorias de triagem de sangue, organizados em três níveis (comunitário, unidades com laboratório clínico, saúde pública e especialidade).",
+      "sinal_fr": "Le MISAU a lancé la première Liste nationale des produits de diagnostic essentiels, comprenant 68 tests de soins généraux, 73 tests spécifiques à des maladies et 5 catégories de dépistage du sang, organisés en trois niveaux (communautaire, structures dotées d’un laboratoire clinique, santé publique et spécialités).",
+      "sinal_en": "MISAU launched the first National Essential Diagnostics List, with 68 general-care tests, 73 disease-specific tests and 5 blood screening categories, organised in three levels (community, facilities with a clinical laboratory, public health and specialised).",
+      "sinal_es": "El MISAU lanzó la primera Lista Nacional de Pruebas Diagnósticas Esenciales, con 68 pruebas de atención general, 73 específicas de enfermedades y 5 categorías de cribado de sangre, organizadas en tres niveles (comunitario, unidades con laboratorio clínico, salud pública y especialidad).",
       "leitura": "Pode indicar uma passagem de uma lógica de diagnóstico organizada por programas verticais para um pacote de diagnóstico definido por nível de cuidados, abrangendo o laboratório clínico de rotina.",
+      "leitura_fr": "Cela pourrait indiquer le passage d’une logique de diagnostic organisée par programmes verticaux à un paquet de diagnostic défini par niveau de soins, couvrant le laboratoire clinique de routine.",
+      "leitura_en": "This may indicate a shift from diagnostics organised by vertical programmes to a diagnostics package defined by level of care, covering the routine clinical laboratory.",
+      "leitura_es": "Podría indicar el paso de una lógica de diagnóstico organizada por programas verticales a un paquete de diagnóstico definido por nivel de atención, que abarca el laboratorio clínico de rutina.",
       "contra": "O texto da lista não se encontra disponível em acesso público. Não foi identificado orçamento associado à sua implementação.",
+      "contra_fr": "Le texte de la liste n’est pas disponible en libre accès. Aucun budget associé à sa mise en œuvre n’a été identifié.",
+      "contra_en": "The text of the list is not publicly available. No budget associated with its implementation has been identified.",
+      "contra_es": "El texto de la lista no está disponible en acceso público. No se ha identificado presupuesto asociado a su implementación.",
       "forca": "emergente",
       "horizonte": "curto",
       "fontes": [
@@ -27,19 +72,34 @@
         {"nome": "MZNews (notícia)", "url": "https://mznews.co.mz/en/misau-lanca-primeira-lista-nacional-de-diagnosticos-essenciais-para-reforcar-o-acesso-a-saude/"}
       ],
       "indicios": [
-        {"data": "2026-06-03", "texto": "No relatório de progresso da estratégia regional, Moçambique consta entre os 27 Estados-Membros com lista nacional de diagnósticos essenciais adotada. Angola e a Guiné-Bissau também a reportam, mas os documentos não foram localizados (autodeclaração).", "fonte": "OMS/AFRO, AFR/RC76/INF.DOC/3", "url": "https://www.afro.who.int/sites/default/files/2026-06/AFR-RC76-INF-DOC-3%20Progress%20report%20on%20the%20Regional%20strategy%20on%20diagnostic%20and%20laboratory%20services%20and%20systems%202023-2032.pdf", "tipo": "documento oficial"},
-        {"data": "2025-12-15", "texto": "O memorando de saúde EUA–Moçambique prevê a transição da otimização da rede de diagnóstico para o Governo até 2030.", "fonte": "Memorando EUA–Moçambique (cópia Public Citizen)", "url": "https://www.citizen.org/wp-content/uploads/2026-0008QN-Mozambique-Health-12.15.2025.pdf", "tipo": "documento oficial"}
+        {"data": "2026-06-03", "texto": "No relatório de progresso da estratégia regional, Moçambique consta entre os 27 Estados-Membros com lista nacional de diagnósticos essenciais adotada. Angola e a Guiné-Bissau também a reportam, mas os documentos não foram localizados (autodeclaração).", "texto_fr": "Dans le rapport de situation sur la stratégie régionale, le Mozambique figure parmi les 27 États Membres ayant adopté une liste nationale des produits de diagnostic essentiels. L’Angola et la Guinée-Bissau la déclarent également, mais les documents n’ont pas été trouvés (autodéclaration).", "texto_en": "In the progress report on the regional strategy, Mozambique is among the 27 Member States with an adopted national essential diagnostics list. Angola and Guinea-Bissau also report one, but the documents were not found (self-reported).", "texto_es": "En el informe de progreso de la estrategia regional, Mozambique figura entre los 27 Estados Miembros con lista nacional de pruebas diagnósticas esenciales adoptada. Angola y Guinea-Bisáu también la notifican, pero los documentos no se localizaron (autodeclaración).", "fonte": "OMS/AFRO, AFR/RC76/INF.DOC/3", "url": "https://www.afro.who.int/sites/default/files/2026-06/AFR-RC76-INF-DOC-3%20Progress%20report%20on%20the%20Regional%20strategy%20on%20diagnostic%20and%20laboratory%20services%20and%20systems%202023-2032.pdf", "tipo": "documento oficial"},
+        {"data": "2025-12-15", "texto": "O memorando de saúde EUA–Moçambique prevê a transição da otimização da rede de diagnóstico para o Governo até 2030.", "texto_fr": "Le mémorandum de santé États-Unis–Mozambique prévoit le transfert au Gouvernement de l’optimisation du réseau de diagnostic d’ici 2030.", "texto_en": "The US–Mozambique health memorandum foresees the transition of diagnostic network optimisation to the Government by 2030.", "texto_es": "El memorando de salud EE. UU.–Mozambique prevé la transición de la optimización de la red de diagnóstico al Gobierno hasta 2030.", "fonte": "Memorando EUA–Moçambique (cópia Public Citizen)", "url": "https://www.citizen.org/wp-content/uploads/2026-0008QN-Mozambique-Health-12.15.2025.pdf", "tipo": "documento oficial"}
       ]
     },
     {
       "id": "mz-estrategia-2035",
       "titulo": "Moçambique fundamenta a nova estratégia laboratorial num mapeamento nacional",
+      "titulo_fr": "Le Mozambique fonde la nouvelle stratégie de laboratoire sur une cartographie nationale",
+      "titulo_en": "Mozambique bases its new laboratory strategy on a national mapping",
+      "titulo_es": "Mozambique fundamenta la nueva estrategia de laboratorio en un mapeo nacional",
       "paises": ["mocambique"],
       "data": "2026-03-18",
       "tipo": "Política",
+      "tipo_fr": "Politique",
+      "tipo_en": "Policy",
+      "tipo_es": "Política",
       "sinal": "Segundo a ASLM, o mapeamento da capacidade de 511 laboratórios permitiu ao Ministério da Saúde identificar lacunas e incorporá-las numa nova estratégia nacional de laboratório para 2026–2035. O memorando de saúde com os EUA fixa como visão para 2030 uma rede integrada de 529 laboratórios, programas de qualidade alinhados com normas ISO, incluindo a ISO 15189, e o SIS-LAB como sistema de gestão laboratorial.",
+      "sinal_fr": "Selon l’ASLM, la cartographie de la capacité de 511 laboratoires a permis au Ministère de la Santé d’identifier des lacunes et de les intégrer dans une nouvelle stratégie nationale de laboratoire pour 2026–2035. Le mémorandum de santé avec les États-Unis fixe comme vision pour 2030 un réseau intégré de 529 laboratoires, des programmes de qualité alignés sur les normes ISO, y compris l’ISO 15189, et le SIS-LAB comme système de gestion de laboratoire.",
+      "sinal_en": "According to ASLM, mapping the capacity of 511 laboratories enabled the Ministry of Health to identify gaps and incorporate them into a new national laboratory strategy for 2026–2035. The health memorandum with the US sets as its 2030 vision an integrated network of 529 laboratories, quality programmes aligned with ISO standards, including ISO 15189, and SIS-LAB as the laboratory information management system.",
+      "sinal_es": "Según la ASLM, el mapeo de la capacidad de 511 laboratorios permitió al Ministerio de Salud identificar brechas e incorporarlas en una nueva estrategia nacional de laboratorio para 2026–2035. El memorando de salud con EE. UU. fija como visión para 2030 una red integrada de 529 laboratorios, programas de calidad alineados con normas ISO, incluida la ISO 15189, y el SIS-LAB como sistema de gestión de laboratorio.",
       "leitura": "Para o laboratório clínico, é compatível com um planeamento da rede baseado na capacidade instalada, com metas de qualidade (ISO 15189) e um sistema de informação laboratorial comum, num horizonte de dez anos.",
+      "leitura_fr": "Pour le laboratoire clinique, cela est compatible avec une planification du réseau fondée sur la capacité installée, avec des objectifs de qualité (ISO 15189) et un système d’information de laboratoire commun, sur un horizon de dix ans.",
+      "leitura_en": "For the clinical laboratory, this is consistent with network planning based on installed capacity, with quality targets (ISO 15189) and a common laboratory information system, over a ten-year horizon.",
+      "leitura_es": "Para el laboratorio clínico, es compatible con una planificación de la red basada en la capacidad instalada, con metas de calidad (ISO 15189) y un sistema de información de laboratorio común, en un horizonte de diez años.",
       "contra": "Não foi encontrada publicação formal do Plano Estratégico Nacional de Laboratório 2026–2035 e o título exato não está confirmado. O sinal passaria a consolidado com a publicação do plano e de um orçamento associado.",
+      "contra_fr": "Aucune publication formelle du Plan stratégique national de laboratoire 2026–2035 n’a été trouvée et le titre exact n’est pas confirmé. Le signal deviendrait consolidé avec la publication du plan et d’un budget associé.",
+      "contra_en": "No formal publication of the National Laboratory Strategic Plan 2026–2035 was found and the exact title is not confirmed. The signal would become consolidated with the publication of the plan and an associated budget.",
+      "contra_es": "No se encontró publicación formal del Plan Estratégico Nacional de Laboratorio 2026–2035 y el título exacto no está confirmado. La señal pasaría a consolidada con la publicación del plan y de un presupuesto asociado.",
       "forca": "emergente",
       "horizonte": "medio",
       "fontes": [
@@ -48,40 +108,70 @@
         {"nome": "GenPath Africa (análise)", "url": "https://www.genpath-africa.org/news/blog/mozambique-integrated-genomics-plan"}
       ],
       "indicios": [
-        {"data": "2025-12-15", "texto": "Visão 2030: rede integrada de 529 laboratórios; laboratórios de biossegurança de nível 2 e 3 com programas de qualidade alinhados com as normas ISO até 2030; SIS-LAB como sistema de gestão laboratorial da plataforma digital nacional.", "fonte": "Memorando EUA–Moçambique (cópia Public Citizen)", "url": "https://www.citizen.org/wp-content/uploads/2026-0008QN-Mozambique-Health-12.15.2025.pdf", "tipo": "documento oficial"},
-        {"data": "2025-11", "texto": "Lançamento do PLAGIM 2026–2035 pelo INS, um plano genómico paralelo à estratégia laboratorial.", "fonte": "GenPath Africa", "url": "https://www.genpath-africa.org/news/blog/mozambique-integrated-genomics-plan", "tipo": "análise"}
+        {"data": "2025-12-15", "texto": "Visão 2030: rede integrada de 529 laboratórios; laboratórios de biossegurança de nível 2 e 3 com programas de qualidade alinhados com as normas ISO até 2030; SIS-LAB como sistema de gestão laboratorial da plataforma digital nacional.", "texto_fr": "Vision 2030 : réseau intégré de 529 laboratoires ; laboratoires de biosécurité de niveau 2 et 3 dotés de programmes de qualité alignés sur les normes ISO d’ici 2030 ; SIS-LAB comme système de gestion de laboratoire de la plateforme numérique nationale.", "texto_en": "2030 vision: integrated network of 529 laboratories; biosafety level 2 and 3 laboratories with quality programmes aligned with ISO standards by 2030; SIS-LAB as the laboratory information management system of the national digital platform.", "texto_es": "Visión 2030: red integrada de 529 laboratorios; laboratorios de bioseguridad de nivel 2 y 3 con programas de calidad alineados con las normas ISO hasta 2030; SIS-LAB como sistema de gestión de laboratorio de la plataforma digital nacional.", "fonte": "Memorando EUA–Moçambique (cópia Public Citizen)", "url": "https://www.citizen.org/wp-content/uploads/2026-0008QN-Mozambique-Health-12.15.2025.pdf", "tipo": "documento oficial"},
+        {"data": "2025-11", "texto": "Lançamento do PLAGIM 2026–2035 pelo INS, um plano genómico paralelo à estratégia laboratorial.", "texto_fr": "Lancement du PLAGIM 2026–2035 par l’INS, un plan génomique parallèle à la stratégie de laboratoire.", "texto_en": "Launch of PLAGIM 2026–2035 by INS, a genomics plan parallel to the laboratory strategy.", "texto_es": "Lanzamiento del PLAGIM 2026–2035 por el INS, un plan genómico paralelo a la estrategia de laboratorio.", "fonte": "GenPath Africa", "url": "https://www.genpath-africa.org/news/blog/mozambique-integrated-genomics-plan", "tipo": "análise"}
       ]
     },
     {
       "id": "mz-financiamento",
       "titulo": "Moçambique assume gradualmente técnicos de laboratório no orçamento do Estado",
+      "titulo_fr": "Le Mozambique prend progressivement en charge les techniciens de laboratoire dans le budget de l’État",
+      "titulo_en": "Mozambique gradually takes laboratory technicians onto the State budget",
+      "titulo_es": "Mozambique asume gradualmente a los técnicos de laboratorio en el presupuesto del Estado",
       "paises": ["mocambique"],
       "data": "2025-12-15",
       "tipo": "Financiamento",
+      "tipo_fr": "Financement",
+      "tipo_en": "Financing",
+      "tipo_es": "Financiación",
       "sinal": "Na secção 2.2 («Laboratory Systems») do memorando de saúde com os EUA, o financiamento norte-americano de produtos laboratoriais (cerca de 32,2 milhões USD por ano) mantém-se de 2026 a 2030, sujeito à disponibilidade de fundos. Os técnicos de laboratório pagos pelos EUA descem de 105 em 2026 para 0 em 2030, e Moçambique compromete-se a integrar 10, 20, 30 e 45 técnicos entre 2027 e 2030, sobre uma base de 3 317 já pagos pelo Estado. O transporte de amostras transita para o Governo até 2030.",
+      "sinal_fr": "Dans la section 2.2 (« Laboratory Systems ») du mémorandum de santé avec les États-Unis, le financement américain des produits de laboratoire (environ 32,2 millions USD par an) est maintenu de 2026 à 2030, sous réserve de la disponibilité des fonds. Les techniciens de laboratoire payés par les États-Unis passent de 105 en 2026 à 0 en 2030, et le Mozambique s’engage à intégrer 10, 20, 30 et 45 techniciens entre 2027 et 2030, sur une base de 3 317 déjà payés par l’État. Le transport des échantillons passe au Gouvernement d’ici 2030.",
+      "sinal_en": "In section 2.2 (“Laboratory Systems”) of the health memorandum with the US, US funding of laboratory commodities (about USD 32.2 million per year) continues from 2026 to 2030, subject to the availability of funds. Laboratory technicians paid by the US fall from 105 in 2026 to 0 in 2030, and Mozambique commits to absorbing 10, 20, 30 and 45 technicians between 2027 and 2030, on top of a base of 3,317 already paid by the State. Specimen transport transitions to the Government by 2030.",
+      "sinal_es": "En la sección 2.2 («Laboratory Systems») del memorando de salud con EE. UU., la financiación estadounidense de productos de laboratorio (unos 32,2 millones USD al año) se mantiene de 2026 a 2030, sujeta a la disponibilidad de fondos. Los técnicos de laboratorio pagados por EE. UU. bajan de 105 en 2026 a 0 en 2030, y Mozambique se compromete a integrar 10, 20, 30 y 45 técnicos entre 2027 y 2030, sobre una base de 3 317 ya pagados por el Estado. El transporte de muestras pasa al Gobierno hasta 2030.",
       "leitura": "Para o laboratório clínico, pode indicar que os técnicos de laboratório e o transporte de amostras passam progressivamente para o orçamento do Estado até 2030, enquanto os reagentes e consumíveis continuam a depender de financiamento externo. A continuidade da rede ficaria dependente da inscrição orçamental dos técnicos.",
+      "leitura_fr": "Pour le laboratoire clinique, cela pourrait indiquer que les techniciens de laboratoire et le transport des échantillons passent progressivement au budget de l’État d’ici 2030, tandis que les réactifs et consommables continuent de dépendre d’un financement extérieur. La continuité du réseau dépendrait de l’inscription budgétaire des techniciens.",
+      "leitura_en": "For the clinical laboratory, this may indicate that laboratory technicians and specimen transport move progressively onto the State budget by 2030, while reagents and consumables continue to depend on external funding. The continuity of the network would depend on the technicians being included in the budget.",
+      "leitura_es": "Para el laboratorio clínico, podría indicar que los técnicos de laboratorio y el transporte de muestras pasan progresivamente al presupuesto del Estado hasta 2030, mientras que los reactivos y consumibles siguen dependiendo de financiación externa. La continuidad de la red dependería de la inscripción presupuestaria de los técnicos.",
       "contra": "O documento consultado é uma cópia divulgada por uma organização não governamental, não a versão oficial. Os compromissos são futuros e condicionados à disponibilidade de fundos. O Orçamento do Estado de 2027 foi aprovado, mas a inscrição dos técnicos de laboratório não foi verificada. As reduções do Fundo Global e dos EUA são estimativas de terceiros.",
+      "contra_fr": "Le document consulté est une copie diffusée par une organisation non gouvernementale, et non la version officielle. Les engagements sont futurs et conditionnés à la disponibilité des fonds. Le budget de l’État 2027 a été approuvé, mais l’inscription des techniciens de laboratoire n’a pas été vérifiée. Les réductions du Fonds mondial et des États-Unis sont des estimations de tiers.",
+      "contra_en": "The document consulted is a copy released by a non-governmental organisation, not the official version. The commitments are future and conditional on the availability of funds. The 2027 State Budget was approved, but the inclusion of laboratory technicians was not verified. The Global Fund and US reductions are third-party estimates.",
+      "contra_es": "El documento consultado es una copia difundida por una organización no gubernamental, no la versión oficial. Los compromisos son futuros y están condicionados a la disponibilidad de fondos. El Presupuesto del Estado de 2027 fue aprobado, pero la inscripción de los técnicos de laboratorio no se ha verificado. Las reducciones del Fondo Mundial y de EE. UU. son estimaciones de terceros.",
       "forca": "emergente",
       "horizonte": "medio",
       "fontes": [
         {"nome": "Memorando EUA–Moçambique, dez. 2025 (cópia Public Citizen)", "url": "https://www.citizen.org/wp-content/uploads/2026-0008QN-Mozambique-Health-12.15.2025.pdf"}
       ],
       "indicios": [
-        {"data": "2025-12-15", "texto": "Calendário do memorando: produtos laboratoriais financiados pelos EUA (cerca de 32,2 milhões USD/ano) até 2030; técnicos pagos pelos EUA de 105 (2026) para 95, 75, 45 e 0 (2030); integração de 10, 20, 30 e 45 técnicos pelo Estado entre 2027 e 2030; transporte de amostras transita para o Governo até 2030.", "fonte": "Memorando EUA–Moçambique, secção 2.2 (cópia Public Citizen)", "url": "https://www.citizen.org/wp-content/uploads/2026-0008QN-Mozambique-Health-12.15.2025.pdf", "tipo": "documento oficial"},
-        {"data": "2026-06-10", "texto": "Entre os países com memorando, Moçambique tem a segunda maior redução do Fundo Global no ciclo GC8 (89 milhões USD) e o segundo maior corte dos EUA (356 milhões USD).", "fonte": "KFF", "url": "https://www.kff.org/global-health-policy/analysis-of-u-s-and-global-fund-funding-reductions-in-mou-countries/", "tipo": "análise"},
-        {"data": "2026-12-03", "texto": "Concurso do INS para reagentes e consumíveis de laboratório com financiamento Gavi.", "fonte": "Diário Económico", "url": "https://www.diarioeconomico.co.mz/2026/12/03/concursos-publicos/instituto-nacional-de-saude-aquisicao-de-reagentes-e-consumiveis-do-laboratorio/", "tipo": "notícia"},
-        {"data": "2026-12-05", "texto": "Aprovado o Orçamento do Estado de 2027, com 16% para a saúde; a inscrição dos técnicos de laboratório não foi verificada.", "fonte": "Observador", "url": "https://observador.pt/2026/12/05/mocambique-parlamento-aprova-orcamento-com-votos-contra-da-oposicao/", "tipo": "notícia"}
+        {"data": "2025-12-15", "texto": "Calendário do memorando: produtos laboratoriais financiados pelos EUA (cerca de 32,2 milhões USD/ano) até 2030; técnicos pagos pelos EUA de 105 (2026) para 95, 75, 45 e 0 (2030); integração de 10, 20, 30 e 45 técnicos pelo Estado entre 2027 e 2030; transporte de amostras transita para o Governo até 2030.", "texto_fr": "Calendrier du mémorandum : produits de laboratoire financés par les États-Unis (environ 32,2 millions USD/an) jusqu’en 2030 ; techniciens payés par les États-Unis passant de 105 (2026) à 95, 75, 45 et 0 (2030) ; intégration de 10, 20, 30 et 45 techniciens par l’État entre 2027 et 2030 ; transfert du transport des échantillons au Gouvernement d’ici 2030.", "texto_en": "Memorandum timetable: laboratory commodities funded by the US (about USD 32.2 million/year) until 2030; US-paid technicians from 105 (2026) to 95, 75, 45 and 0 (2030); absorption of 10, 20, 30 and 45 technicians by the State between 2027 and 2030; specimen transport transitions to the Government by 2030.", "texto_es": "Calendario del memorando: productos de laboratorio financiados por EE. UU. (unos 32,2 millones USD/año) hasta 2030; técnicos pagados por EE. UU. de 105 (2026) a 95, 75, 45 y 0 (2030); integración de 10, 20, 30 y 45 técnicos por el Estado entre 2027 y 2030; el transporte de muestras pasa al Gobierno hasta 2030.", "fonte": "Memorando EUA–Moçambique, secção 2.2 (cópia Public Citizen)", "url": "https://www.citizen.org/wp-content/uploads/2026-0008QN-Mozambique-Health-12.15.2025.pdf", "tipo": "documento oficial"},
+        {"data": "2026-06-10", "texto": "Entre os países com memorando, Moçambique tem a segunda maior redução do Fundo Global no ciclo GC8 (89 milhões USD) e o segundo maior corte dos EUA (356 milhões USD).", "texto_fr": "Parmi les pays ayant un mémorandum, le Mozambique connaît la deuxième plus forte réduction du Fonds mondial dans le cycle GC8 (89 millions USD) et la deuxième plus forte coupe des États-Unis (356 millions USD).", "texto_en": "Among the countries with a memorandum, Mozambique has the second largest Global Fund reduction in the GC8 cycle (USD 89 million) and the second largest US cut (USD 356 million).", "texto_es": "Entre los países con memorando, Mozambique tiene la segunda mayor reducción del Fondo Mundial en el ciclo GC8 (89 millones USD) y el segundo mayor recorte de EE. UU. (356 millones USD).", "fonte": "KFF", "url": "https://www.kff.org/global-health-policy/analysis-of-u-s-and-global-fund-funding-reductions-in-mou-countries/", "tipo": "análise"},
+        {"data": "2026-12-03", "texto": "Concurso do INS para reagentes e consumíveis de laboratório com financiamento Gavi.", "texto_fr": "Appel d’offres de l’INS pour des réactifs et consommables de laboratoire financés par Gavi.", "texto_en": "INS tender for laboratory reagents and consumables funded by Gavi.", "texto_es": "Licitación del INS para reactivos y consumibles de laboratorio con financiación de Gavi.", "fonte": "Diário Económico", "url": "https://www.diarioeconomico.co.mz/2026/12/03/concursos-publicos/instituto-nacional-de-saude-aquisicao-de-reagentes-e-consumiveis-do-laboratorio/", "tipo": "notícia"},
+        {"data": "2026-12-05", "texto": "Aprovado o Orçamento do Estado de 2027, com 16% para a saúde; a inscrição dos técnicos de laboratório não foi verificada.", "texto_fr": "Approbation du budget de l’État 2027, avec 16 % pour la santé ; l’inscription des techniciens de laboratoire n’a pas été vérifiée.", "texto_en": "2027 State Budget approved, with 16% for health; the inclusion of laboratory technicians was not verified.", "texto_es": "Aprobado el Presupuesto del Estado de 2027, con un 16 % para la salud; la inscripción de los técnicos de laboratorio no se ha verificado.", "fonte": "Observador", "url": "https://observador.pt/2026/12/05/mocambique-parlamento-aprova-orcamento-com-votos-contra-da-oposicao/", "tipo": "notícia"}
       ]
     },
     {
       "id": "cv-seguranca-sanitaria",
       "titulo": "Cabo Verde coloca o laboratório no centro do custo previsto em segurança sanitária",
+      "titulo_fr": "Le Cap-Vert place le laboratoire au centre du coût prévu en sécurité sanitaire",
+      "titulo_en": "Cabo Verde places the laboratory at the centre of planned health security costs",
+      "titulo_es": "Cabo Verde sitúa el laboratorio en el centro del coste previsto en seguridad sanitaria",
       "paises": ["cabo-verde"],
       "data": "2024-02-01",
       "tipo": "Política",
+      "tipo_fr": "Politique",
+      "tipo_en": "Policy",
+      "tipo_es": "Política",
       "sinal": "No Plano Nacional de Ação para a Segurança Sanitária 2022–2026, o Sistema Nacional de Laboratório representa 42,5% de um custo total de 26,3 milhões USD, mas a elaboração do plano estratégico da Rede Nacional de Laboratório está registada como não iniciada. Em março de 2026 foram atribuídos a Cabo Verde 29 milhões USD do programa HeSP (Banco Mundial e Fundo Pandémico) para vigilância, capacidade laboratorial e coordenação. O Orçamento do Estado de 2027 prevê 247 contratações na saúde, sem técnicos de laboratório.",
+      "sinal_fr": "Dans le Plan national d’action pour la sécurité sanitaire 2022–2026, le Système national de laboratoire représente 42,5 % d’un coût total de 26,3 millions USD, mais l’élaboration du plan stratégique du Réseau national de laboratoire est enregistrée comme non commencée. En mars 2026, 29 millions USD du programme HeSP (Banque mondiale et Fonds de lutte contre les pandémies) ont été attribués au Cap-Vert pour la surveillance, la capacité de laboratoire et la coordination. Le budget de l’État 2027 prévoit 247 recrutements dans la santé, sans techniciens de laboratoire.",
+      "sinal_en": "In the National Action Plan for Health Security 2022–2026, the National Laboratory System accounts for 42.5% of a total cost of USD 26.3 million, but the drafting of the strategic plan for the National Laboratory Network is recorded as not started. In March 2026, Cabo Verde was allocated USD 29 million from the HeSP programme (World Bank and Pandemic Fund) for surveillance, laboratory capacity and coordination. The 2027 State Budget provides for 247 recruitments in health, with no laboratory technicians.",
+      "sinal_es": "En el Plan Nacional de Acción para la Seguridad Sanitaria 2022–2026, el Sistema Nacional de Laboratorio representa el 42,5 % de un coste total de 26,3 millones USD, pero la elaboración del plan estratégico de la Red Nacional de Laboratorio figura como no iniciada. En marzo de 2026 se asignaron a Cabo Verde 29 millones USD del programa HeSP (Banco Mundial y Fondo para Pandemias) para vigilancia, capacidad de laboratorio y coordinación. El Presupuesto del Estado de 2027 prevé 247 contrataciones en salud, sin técnicos de laboratorio.",
       "leitura": "Para o laboratório clínico, pode indicar que o financiamento laboratorial chega sobretudo através de instrumentos de segurança sanitária, enquanto a rede de laboratórios continua sem instrumento próprio publicado e sem reforço de técnicos no orçamento nacional.",
+      "leitura_fr": "Pour le laboratoire clinique, cela pourrait indiquer que le financement de laboratoire arrive surtout par des instruments de sécurité sanitaire, tandis que le réseau de laboratoires reste sans instrument propre publié et sans renfort de techniciens dans le budget national.",
+      "leitura_en": "For the clinical laboratory, this may indicate that laboratory funding arrives mainly through health security instruments, while the laboratory network still has no published instrument of its own and no additional technicians in the national budget.",
+      "leitura_es": "Para el laboratorio clínico, podría indicar que la financiación de laboratorio llega sobre todo a través de instrumentos de seguridad sanitaria, mientras que la red de laboratorios sigue sin instrumento propio publicado y sin refuerzo de técnicos en el presupuesto nacional.",
       "contra": "O PNASS 2022–2026 termina este ano sem sucessor publicado. Não é conhecida a parte do HeSP destinada aos laboratórios clínicos. Cabo Verde não consta dos 45 respondentes do inquérito OMS/AFRO de 2025 (inferido a partir da lista de respondentes).",
+      "contra_fr": "Le PNASS 2022–2026 se termine cette année sans successeur publié. La part du HeSP destinée aux laboratoires cliniques n’est pas connue. Le Cap-Vert ne figure pas parmi les 45 répondants de l’enquête OMS/AFRO de 2025 (déduit de la liste des répondants).",
+      "contra_en": "The PNASS 2022–2026 ends this year with no published successor. The share of HeSP earmarked for clinical laboratories is not known. Cabo Verde is not among the 45 respondents to the 2025 WHO/AFRO survey (inferred from the list of respondents).",
+      "contra_es": "El PNASS 2022–2026 termina este año sin sucesor publicado. No se conoce la parte del HeSP destinada a los laboratorios clínicos. Cabo Verde no figura entre los 45 respondentes de la encuesta OMS/AFRO de 2025 (inferido a partir de la lista de respondentes).",
       "forca": "emergente",
       "horizonte": "curto",
       "fontes": [
@@ -90,21 +180,36 @@
         {"nome": "Expresso das Ilhas, 4 mar. 2026 (notícia)", "url": "https://expressodasilhas.cv/pais/2026/03/04/planos-de-contingencia-dos-aeroportos-e-portos-vao-ser-atualizados/101702"}
       ],
       "indicios": [
-        {"data": "2026-03-04", "texto": "Programa HeSP (Banco Mundial e Fundo Pandémico), sucessor do REDISSE: 29 milhões USD para vigilância, capacidade laboratorial e coordenação.", "fonte": "Expresso das Ilhas", "url": "https://expressodasilhas.cv/pais/2026/03/04/planos-de-contingencia-dos-aeroportos-e-portos-vao-ser-atualizados/101702", "tipo": "notícia"},
-        {"data": "2026-06-03", "texto": "Cabo Verde não consta dos 45 respondentes do inquérito OMS/AFRO de 2025.", "fonte": "OMS/AFRO, AFR/RC76/INF.DOC/3", "url": "https://www.afro.who.int/sites/default/files/2026-06/AFR-RC76-INF-DOC-3%20Progress%20report%20on%20the%20Regional%20strategy%20on%20diagnostic%20and%20laboratory%20services%20and%20systems%202023-2032.pdf", "tipo": "documento oficial", "inferencia": true},
-        {"data": "2026-10-02", "texto": "Tomada de posse do novo Conselho Diretivo do INSP.", "fonte": "Expresso das Ilhas", "url": "https://expressodasilhas.cv/pais/2026/10/02/nova-presidente-quer-insp-mais-cientifico-e-capaz-de-antecipar-riscos-de-saude-publica/104901", "tipo": "notícia"},
-        {"data": "2026-11-29", "texto": "O Orçamento do Estado de 2027 prevê 247 contratações na saúde, sem técnicos de laboratório, e não tem linha laboratorial identificada.", "fonte": "Expresso das Ilhas", "url": "https://expressodasilhas.cv/economia/2026/11/29/oe27-estado-social-leva-quase-metade-do-orcamento/105740", "tipo": "notícia"}
+        {"data": "2026-03-04", "texto": "Programa HeSP (Banco Mundial e Fundo Pandémico), sucessor do REDISSE: 29 milhões USD para vigilância, capacidade laboratorial e coordenação.", "texto_fr": "Programme HeSP (Banque mondiale et Fonds de lutte contre les pandémies), successeur du REDISSE : 29 millions USD pour la surveillance, la capacité de laboratoire et la coordination.", "texto_en": "HeSP programme (World Bank and Pandemic Fund), successor to REDISSE: USD 29 million for surveillance, laboratory capacity and coordination.", "texto_es": "Programa HeSP (Banco Mundial y Fondo para Pandemias), sucesor del REDISSE: 29 millones USD para vigilancia, capacidad de laboratorio y coordinación.", "fonte": "Expresso das Ilhas", "url": "https://expressodasilhas.cv/pais/2026/03/04/planos-de-contingencia-dos-aeroportos-e-portos-vao-ser-atualizados/101702", "tipo": "notícia"},
+        {"data": "2026-06-03", "texto": "Cabo Verde não consta dos 45 respondentes do inquérito OMS/AFRO de 2025.", "texto_fr": "Le Cap-Vert ne figure pas parmi les 45 répondants de l’enquête OMS/AFRO de 2025.", "texto_en": "Cabo Verde is not among the 45 respondents to the 2025 WHO/AFRO survey.", "texto_es": "Cabo Verde no figura entre los 45 respondentes de la encuesta OMS/AFRO de 2025.", "fonte": "OMS/AFRO, AFR/RC76/INF.DOC/3", "url": "https://www.afro.who.int/sites/default/files/2026-06/AFR-RC76-INF-DOC-3%20Progress%20report%20on%20the%20Regional%20strategy%20on%20diagnostic%20and%20laboratory%20services%20and%20systems%202023-2032.pdf", "tipo": "documento oficial", "inferencia": true},
+        {"data": "2026-10-02", "texto": "Tomada de posse do novo Conselho Diretivo do INSP.", "texto_fr": "Entrée en fonctions du nouveau Conseil de direction de l’INSP.", "texto_en": "New INSP Board of Directors takes office.", "texto_es": "Toma de posesión del nuevo Consejo Directivo del INSP.", "fonte": "Expresso das Ilhas", "url": "https://expressodasilhas.cv/pais/2026/10/02/nova-presidente-quer-insp-mais-cientifico-e-capaz-de-antecipar-riscos-de-saude-publica/104901", "tipo": "notícia"},
+        {"data": "2026-11-29", "texto": "O Orçamento do Estado de 2027 prevê 247 contratações na saúde, sem técnicos de laboratório, e não tem linha laboratorial identificada.", "texto_fr": "Le budget de l’État 2027 prévoit 247 recrutements dans la santé, sans techniciens de laboratoire, et ne comporte pas de ligne de laboratoire identifiée.", "texto_en": "The 2027 State Budget provides for 247 recruitments in health, with no laboratory technicians, and has no identified laboratory line.", "texto_es": "El Presupuesto del Estado de 2027 prevé 247 contrataciones en salud, sin técnicos de laboratorio, y no tiene línea de laboratorio identificada.", "fonte": "Expresso das Ilhas", "url": "https://expressodasilhas.cv/economia/2026/11/29/oe27-estado-social-leva-quase-metade-do-orcamento/105740", "tipo": "notícia"}
       ]
     },
     {
       "id": "gb-politica-sem-orcamento",
       "titulo": "Guiné-Bissau: compromisso de planeamento laboratorial sem linha orçamental reportada",
+      "titulo_fr": "Guinée-Bissau : engagement de planification de laboratoire sans ligne budgétaire déclarée",
+      "titulo_en": "Guinea-Bissau: laboratory planning commitment without a reported budget line",
+      "titulo_es": "Guinea-Bisáu: compromiso de planificación de laboratorio sin línea presupuestaria notificada",
       "paises": ["guine-bissau"],
       "data": "2026-06-03",
       "tipo": "Política",
+      "tipo_fr": "Politique",
+      "tipo_en": "Policy",
+      "tipo_es": "Política",
       "sinal": "O PNDS III 2023–2028, aprovado pelo Decreto n.º 31/2024, inclui entre os produtos esperados um Plano Estratégico da Rede de Laboratórios de Saúde 2023–2028. No inquérito OMS/AFRO de 2025, o país reporta unidade de governação, política laboratorial aprovada, lista nacional de diagnósticos essenciais e sistema de transporte de amostras, mas não linha orçamental específica.",
+      "sinal_fr": "Le PNDS III 2023–2028, approuvé par le décret n° 31/2024, inclut parmi les produits attendus un Plan stratégique du réseau de laboratoires de santé 2023–2028. Dans l’enquête OMS/AFRO de 2025, le pays déclare une unité de gouvernance, une politique de laboratoire approuvée, une liste nationale des produits de diagnostic essentiels et un système de transport des échantillons, mais pas de ligne budgétaire spécifique.",
+      "sinal_en": "PNDS III 2023–2028, approved by Decree No. 31/2024, includes among its expected outputs a Strategic Plan for the Health Laboratory Network 2023–2028. In the 2025 WHO/AFRO survey, the country reports a governance unit, an approved laboratory policy, a national essential diagnostics list and a specimen referral and transport system, but no specific budget line.",
+      "sinal_es": "El PNDS III 2023–2028, aprobado por el Decreto n.º 31/2024, incluye entre los productos esperados un Plan Estratégico de la Red de Laboratorios de Salud 2023–2028. En la encuesta OMS/AFRO de 2025, el país notifica unidad de gobernanza, política de laboratorio aprobada, lista nacional de pruebas diagnósticas esenciales y sistema de transporte de muestras, pero no línea presupuestaria específica.",
       "leitura": "Para o laboratório clínico, é compatível com uma rede que tem política, lista de diagnósticos essenciais e transporte de amostras, mas sem linha orçamental própria: o funcionamento dos laboratórios (reagentes, manutenção, técnicos) tenderia a depender dos programas de doença e dos parceiros.",
+      "leitura_fr": "Pour le laboratoire clinique, cela est compatible avec un réseau qui dispose d’une politique, d’une liste des produits de diagnostic essentiels et d’un transport des échantillons, mais sans ligne budgétaire propre : le fonctionnement des laboratoires (réactifs, maintenance, techniciens) tendrait à dépendre des programmes de lutte contre les maladies et des partenaires.",
+      "leitura_en": "For the clinical laboratory, this is consistent with a network that has a policy, an essential diagnostics list and specimen transport, but no budget line of its own: the running of laboratories (reagents, maintenance, technicians) would tend to depend on disease programmes and partners.",
+      "leitura_es": "Para el laboratorio clínico, es compatible con una red que tiene política, lista de pruebas diagnósticas esenciales y transporte de muestras, pero sin línea presupuestaria propia: el funcionamiento de los laboratorios (reactivos, mantenimiento, técnicos) tendería a depender de los programas de enfermedades y de los socios.",
       "contra": "O texto do plano da rede de laboratórios não se encontra disponível em acesso público; pode existir a nível institucional.",
+      "contra_fr": "Le texte du plan du réseau de laboratoires n’est pas disponible en libre accès ; il peut exister au niveau institutionnel.",
+      "contra_en": "The text of the laboratory network plan is not publicly available; it may exist at institutional level.",
+      "contra_es": "El texto del plan de la red de laboratorios no está disponible en acceso público; puede existir a nivel institucional.",
       "forca": "emergente",
       "horizonte": "curto",
       "fontes": [
@@ -113,19 +218,34 @@
         {"nome": "OMS/AFRO, 4 jul. 2026", "url": "https://www.afro.who.int/countries/guinea-bissau/news/health-authorities-confirm-mpox-case-guinea-bissau"}
       ],
       "indicios": [
-        {"data": "2026-06-03", "texto": "A Guiné-Bissau reporta unidade de governação, política aprovada, lista de diagnósticos essenciais e transporte de amostras, mas não linha orçamental.", "fonte": "OMS/AFRO, AFR/RC76/INF.DOC/3", "url": "https://www.afro.who.int/sites/default/files/2026-06/AFR-RC76-INF-DOC-3%20Progress%20report%20on%20the%20Regional%20strategy%20on%20diagnostic%20and%20laboratory%20services%20and%20systems%202023-2032.pdf", "tipo": "documento oficial"},
-        {"data": "2026-07-04", "texto": "Primeiro caso de mpox confirmado no INASA, com controlo de qualidade externo no Institut Pasteur de Dakar.", "fonte": "OMS/AFRO", "url": "https://www.afro.who.int/countries/guinea-bissau/news/health-authorities-confirm-mpox-case-guinea-bissau", "tipo": "documento oficial"}
+        {"data": "2026-06-03", "texto": "A Guiné-Bissau reporta unidade de governação, política aprovada, lista de diagnósticos essenciais e transporte de amostras, mas não linha orçamental.", "texto_fr": "La Guinée-Bissau déclare une unité de gouvernance, une politique approuvée, une liste des produits de diagnostic essentiels et un transport des échantillons, mais pas de ligne budgétaire.", "texto_en": "Guinea-Bissau reports a governance unit, an approved policy, an essential diagnostics list and specimen transport, but no budget line.", "texto_es": "Guinea-Bisáu notifica unidad de gobernanza, política aprobada, lista de pruebas diagnósticas esenciales y transporte de muestras, pero no línea presupuestaria.", "fonte": "OMS/AFRO, AFR/RC76/INF.DOC/3", "url": "https://www.afro.who.int/sites/default/files/2026-06/AFR-RC76-INF-DOC-3%20Progress%20report%20on%20the%20Regional%20strategy%20on%20diagnostic%20and%20laboratory%20services%20and%20systems%202023-2032.pdf", "tipo": "documento oficial"},
+        {"data": "2026-07-04", "texto": "Primeiro caso de mpox confirmado no INASA, com controlo de qualidade externo no Institut Pasteur de Dakar.", "texto_fr": "Premier cas de mpox confirmé à l’INASA, avec contrôle de qualité externe à l’Institut Pasteur de Dakar.", "texto_en": "First mpox case confirmed at INASA, with external quality control at the Institut Pasteur de Dakar.", "texto_es": "Primer caso de mpox confirmado en el INASA, con control de calidad externo en el Institut Pasteur de Dakar.", "fonte": "OMS/AFRO", "url": "https://www.afro.who.int/countries/guinea-bissau/news/health-authorities-confirm-mpox-case-guinea-bissau", "tipo": "documento oficial"}
       ]
     },
     {
       "id": "ge-entrada-agenda",
       "titulo": "Guiné Equatorial: da agenda a projetos de infraestrutura de referência",
+      "titulo_fr": "Guinée équatoriale : de l’agenda aux projets d’infrastructure de référence",
+      "titulo_en": "Equatorial Guinea: from the agenda to reference infrastructure projects",
+      "titulo_es": "Guinea Ecuatorial: de la agenda a proyectos de infraestructura de referencia",
       "paises": ["guine-equatorial"],
       "data": "2024-05-29",
       "tipo": "Política",
+      "tipo_fr": "Politique",
+      "tipo_en": "Policy",
+      "tipo_es": "Política",
       "sinal": "Em maio de 2024 realizou-se em Malabo um atelier de elaboração da Política Nacional de Laboratorios, do Plan Nacional de Desarrollo Estratégico de Laboratorios e do Plan de Emergencia de Laboratorios. Em 2026 foi anunciado o projeto de um Complejo Nacional de Laboratorios de Referencia, com mais de 15 milhões USD e cooperação da Suíça, e houve formação em sequenciação molecular de malária.",
+      "sinal_fr": "En mai 2024 s’est tenu à Malabo un atelier d’élaboration de la Política Nacional de Laboratorios, du Plan Nacional de Desarrollo Estratégico de Laboratorios et du Plan de Emergencia de Laboratorios. En 2026 a été annoncé le projet d’un Complejo Nacional de Laboratorios de Referencia, pour plus de 15 millions USD et avec la coopération de la Suisse, et une formation au séquençage moléculaire du paludisme a eu lieu.",
+      "sinal_en": "In May 2024 a workshop was held in Malabo to draft the Política Nacional de Laboratorios, the Plan Nacional de Desarrollo Estratégico de Laboratorios and the Plan de Emergencia de Laboratorios. In 2026 a project for a Complejo Nacional de Laboratorios de Referencia was announced, worth more than USD 15 million and with cooperation from Switzerland, and training in malaria molecular sequencing took place.",
+      "sinal_es": "En mayo de 2024 se celebró en Malabo un taller de elaboración de la Política Nacional de Laboratorios, del Plan Nacional de Desarrollo Estratégico de Laboratorios y del Plan de Emergencia de Laboratorios. En 2026 se anunció el proyecto de un Complejo Nacional de Laboratorios de Referencia, con más de 15 millones USD y cooperación de Suiza, y hubo formación en secuenciación molecular de la malaria.",
       "leitura": "Para o laboratório clínico, pode indicar a passagem do planeamento para infraestrutura de referência e formação de técnicos. O efeito nos laboratórios dos hospitais dependeria da articulação entre o laboratório de referência e a rede clínica, ainda não documentada.",
+      "leitura_fr": "Pour le laboratoire clinique, cela pourrait indiquer le passage de la planification à une infrastructure de référence et à la formation de techniciens. L’effet sur les laboratoires des hôpitaux dépendrait de l’articulation entre le laboratoire de référence et le réseau clinique, qui n’est pas encore documentée.",
+      "leitura_en": "For the clinical laboratory, this may indicate a move from planning to reference infrastructure and technician training. The effect on hospital laboratories would depend on the link between the reference laboratory and the clinical network, which is not yet documented.",
+      "leitura_es": "Para el laboratorio clínico, podría indicar el paso de la planificación a una infraestructura de referencia y a la formación de técnicos. El efecto en los laboratorios de los hospitales dependería de la articulación entre el laboratorio de referencia y la red clínica, aún no documentada.",
       "contra": "Os textos da política e dos planos não se encontram disponíveis em acesso público. Os projetos de 2026 são noticiados por imprensa governamental, sem documento contratual nem orçamento publicado. O país não reporta lista nacional de diagnósticos essenciais. O sinal passaria a consolidado com contrato, orçamento ou política adotada.",
+      "contra_fr": "Les textes de la politique et des plans ne sont pas disponibles en libre accès. Les projets de 2026 sont rapportés par la presse gouvernementale, sans document contractuel ni budget publié. Le pays ne déclare pas de liste nationale des produits de diagnostic essentiels. Le signal deviendrait consolidé avec un contrat, un budget ou une politique adoptée.",
+      "contra_en": "The texts of the policy and plans are not publicly available. The 2026 projects are reported by government media, with no contractual document or published budget. The country does not report a national essential diagnostics list. The signal would become consolidated with a contract, a budget or an adopted policy.",
+      "contra_es": "Los textos de la política y de los planes no están disponibles en acceso público. Los proyectos de 2026 son difundidos por la prensa gubernamental, sin documento contractual ni presupuesto publicado. El país no notifica lista nacional de pruebas diagnósticas esenciales. La señal pasaría a consolidada con contrato, presupuesto o política adoptada.",
       "forca": "emergente",
       "horizonte": "medio",
       "fontes": [
@@ -134,20 +254,35 @@
         {"nome": "Ahora EG, 17 set. 2026 (notícia)", "url": "https://ahoraeg.com/politica/2026/09/17/guinea-ecuatorial-y-suiza-refuerzan-su-cooperacion-cientifica-y-sanitaria-con-un-nuevo-complejo-nacional-de-laboratorios-de-referencia/"}
       ],
       "indicios": [
-        {"data": "2026-02", "texto": "Segunda fase do plano de malária «Visión 2030»: laboratório regional de saúde pública para diagnóstico molecular, sob os auspícios do Africa CDC.", "fonte": "Swissinfo", "url": "https://www.swissinfo.ch/spa/guinea-ecuatorial-entra-en-la-segunda-fase-de-su-plan-para-erradicar-la-malaria-en-2030/91005625", "tipo": "notícia"},
-        {"data": "2026-08-05", "texto": "Formação em sequenciação molecular de malária (NOMADS, MCD Global Health, Swiss TPH).", "fonte": "Ahora EG", "url": "https://ahoraeg.com/politica/2026/08/05/el-ministerio-de-sanidad-fortalece-la-capacidad-nacional-para-mejorar-la-vigilancia-molecular-del-paludismo/", "tipo": "notícia"},
-        {"data": "2026-09-17", "texto": "Projeto de Complejo Nacional de Laboratorios de Referencia, com mais de 15 milhões USD e cooperação da Suíça.", "fonte": "Ahora EG", "url": "https://ahoraeg.com/politica/2026/09/17/guinea-ecuatorial-y-suiza-refuerzan-su-cooperacion-cientifica-y-sanitaria-con-un-nuevo-complejo-nacional-de-laboratorios-de-referencia/", "tipo": "notícia"}
+        {"data": "2026-02", "texto": "Segunda fase do plano de malária «Visión 2030»: laboratório regional de saúde pública para diagnóstico molecular, sob os auspícios do Africa CDC.", "texto_fr": "Deuxième phase du plan paludisme « Visión 2030 » : laboratoire régional de santé publique pour le diagnostic moléculaire, sous les auspices d’Africa CDC.", "texto_en": "Second phase of the “Visión 2030” malaria plan: regional public health laboratory for molecular diagnostics, under the auspices of Africa CDC.", "texto_es": "Segunda fase del plan de malaria «Visión 2030»: laboratorio regional de salud pública para diagnóstico molecular, bajo los auspicios de Africa CDC.", "fonte": "Swissinfo", "url": "https://www.swissinfo.ch/spa/guinea-ecuatorial-entra-en-la-segunda-fase-de-su-plan-para-erradicar-la-malaria-en-2030/91005625", "tipo": "notícia"},
+        {"data": "2026-08-05", "texto": "Formação em sequenciação molecular de malária (NOMADS, MCD Global Health, Swiss TPH).", "texto_fr": "Formation au séquençage moléculaire du paludisme (NOMADS, MCD Global Health, Swiss TPH).", "texto_en": "Training in malaria molecular sequencing (NOMADS, MCD Global Health, Swiss TPH).", "texto_es": "Formación en secuenciación molecular de la malaria (NOMADS, MCD Global Health, Swiss TPH).", "fonte": "Ahora EG", "url": "https://ahoraeg.com/politica/2026/08/05/el-ministerio-de-sanidad-fortalece-la-capacidad-nacional-para-mejorar-la-vigilancia-molecular-del-paludismo/", "tipo": "notícia"},
+        {"data": "2026-09-17", "texto": "Projeto de Complejo Nacional de Laboratorios de Referencia, com mais de 15 milhões USD e cooperação da Suíça.", "texto_fr": "Projet de Complejo Nacional de Laboratorios de Referencia, pour plus de 15 millions USD et avec la coopération de la Suisse.", "texto_en": "Project for a Complejo Nacional de Laboratorios de Referencia, worth more than USD 15 million and with cooperation from Switzerland.", "texto_es": "Proyecto de Complejo Nacional de Laboratorios de Referencia, con más de 15 millones USD y cooperación de Suiza.", "fonte": "Ahora EG", "url": "https://ahoraeg.com/politica/2026/09/17/guinea-ecuatorial-y-suiza-refuerzan-su-cooperacion-cientifica-y-sanitaria-con-un-nuevo-complejo-nacional-de-laboratorios-de-referencia/", "tipo": "notícia"}
       ]
     },
     {
       "id": "stp-estrategia-integrada",
       "titulo": "São Tomé e Príncipe: recomendação externa para uma estratégia laboratorial integrada",
+      "titulo_fr": "Sao Tomé-et-Principe : recommandation externe en faveur d’une stratégie de laboratoire intégrée",
+      "titulo_en": "Sao Tome and Principe: external recommendation for an integrated laboratory strategy",
+      "titulo_es": "Santo Tomé y Príncipe: recomendación externa para una estrategia de laboratorio integrada",
       "paises": ["sao-tome"],
       "data": "2025",
       "tipo": "Avaliação",
+      "tipo_fr": "Évaluation",
+      "tipo_en": "Evaluation",
+      "tipo_es": "Evaluación",
       "sinal": "A Avaliação Externa Conjunta de 2025 recomenda desenvolver uma estratégia integrada para o Sistema Nacional de Laboratório. O plano estratégico de TB, VIH, hepatites e IST 2023–2027 regista a inexistência de um plano estratégico de laboratório.",
+      "sinal_fr": "L’Évaluation externe conjointe de 2025 recommande d’élaborer une stratégie intégrée pour le Système national de laboratoire. Le plan stratégique TB, VIH, hépatites et IST 2023–2027 constate l’absence d’un plan stratégique de laboratoire.",
+      "sinal_en": "The 2025 Joint External Evaluation recommends developing an integrated strategy for the National Laboratory System. The 2023–2027 strategic plan for TB, HIV, hepatitis and STIs records the absence of a laboratory strategic plan.",
+      "sinal_es": "La Evaluación Externa Conjunta de 2025 recomienda desarrollar una estrategia integrada para el Sistema Nacional de Laboratorio. El plan estratégico de TB, VIH, hepatitis e ITS 2023–2027 registra la inexistencia de un plan estratégico de laboratorio.",
       "leitura": "Pode antecipar a elaboração de um instrumento laboratorial nacional nos próximos anos, possivelmente associado à transformação do Centro Nacional de Endemias num Instituto Nacional de Saúde Pública.",
+      "leitura_fr": "Cela pourrait annoncer l’élaboration d’un instrument national de laboratoire dans les prochaines années, éventuellement associée à la transformation du Centre national des endémies en Institut national de santé publique.",
+      "leitura_en": "This may anticipate the drafting of a national laboratory instrument in the coming years, possibly linked to the transformation of the National Endemic Diseases Centre into a National Public Health Institute.",
+      "leitura_es": "Podría anticipar la elaboración de un instrumento nacional de laboratorio en los próximos años, posiblemente asociado a la transformación del Centro Nacional de Endemias en un Instituto Nacional de Salud Pública.",
       "contra": "No inquérito OMS/AFRO de 2025 o país reporta linha orçamental laboratorial, mas não unidade nacional de laboratório nem política laboratorial aprovada. Não foi encontrada nova política ou estratégia laboratorial em 2026. A data exata da avaliação de 2025 está por confirmar.",
+      "contra_fr": "Dans l’enquête OMS/AFRO de 2025, le pays déclare une ligne budgétaire pour le laboratoire, mais ni unité nationale de laboratoire ni politique de laboratoire approuvée. Aucune nouvelle politique ou stratégie de laboratoire n’a été trouvée en 2026. La date exacte de l’évaluation de 2025 reste à confirmer.",
+      "contra_en": "In the 2025 WHO/AFRO survey the country reports a laboratory budget line, but neither a national laboratory unit nor an approved laboratory policy. No new laboratory policy or strategy was found in 2026. The exact date of the 2025 evaluation is to be confirmed.",
+      "contra_es": "En la encuesta OMS/AFRO de 2025 el país notifica línea presupuestaria de laboratorio, pero no unidad nacional de laboratorio ni política de laboratorio aprobada. No se encontró nueva política o estrategia de laboratorio en 2026. La fecha exacta de la evaluación de 2025 está por confirmar.",
       "forca": "fraco",
       "horizonte": "medio",
       "fontes": [
@@ -155,19 +290,37 @@
         {"nome": "PEN TB/VIH/Hepatites/IST 2023–2027", "url": "https://minsaude.st/wp-content/uploads/2023/05/PLANO-ESTRATEGICO-NACIONAL-DE-LUTA-CONTRA-A-TUBERCULOSE-VIH_SIDA-HEPATITES-VIRAIS-E-IST-2023_2027.pdf"}
       ],
       "indicios": [
-        {"data": "2026-06-03", "texto": "São Tomé e Príncipe reporta linha orçamental laboratorial, mas não unidade de governação nem política laboratorial aprovada.", "fonte": "OMS/AFRO, AFR/RC76/INF.DOC/3", "url": "https://www.afro.who.int/sites/default/files/2026-06/AFR-RC76-INF-DOC-3%20Progress%20report%20on%20the%20Regional%20strategy%20on%20diagnostic%20and%20laboratory%20services%20and%20systems%202023-2032.pdf", "tipo": "documento oficial"}
+        {"data": "2026-06-03", "texto": "São Tomé e Príncipe reporta linha orçamental laboratorial, mas não unidade de governação nem política laboratorial aprovada.", "texto_fr": "Sao Tomé-et-Principe déclare une ligne budgétaire pour le laboratoire, mais ni unité de gouvernance ni politique de laboratoire approuvée.", "texto_en": "Sao Tome and Principe reports a laboratory budget line, but neither a governance unit nor an approved laboratory policy.", "texto_es": "Santo Tomé y Príncipe notifica línea presupuestaria de laboratorio, pero no unidad de gobernanza ni política de laboratorio aprobada.", "fonte": "OMS/AFRO, AFR/RC76/INF.DOC/3", "url": "https://www.afro.who.int/sites/default/files/2026-06/AFR-RC76-INF-DOC-3%20Progress%20report%20on%20the%20Regional%20strategy%20on%20diagnostic%20and%20laboratory%20services%20and%20systems%202023-2032.pdf", "tipo": "documento oficial"}
       ]
     },
     {
       "id": "ao-atualizacao",
       "titulo": "Angola: planeamento laboratorial com recursos associados documentados",
+      "titulo_fr": "Angola : planification de laboratoire avec des ressources associées documentées",
+      "titulo_en": "Angola: laboratory planning with documented associated resources",
+      "titulo_es": "Angola: planificación de laboratorio con recursos asociados documentados",
       "paises": ["angola"],
       "data": "2024-02-28",
       "tipo": "Política",
+      "tipo_fr": "Politique",
+      "tipo_en": "Policy",
+      "tipo_es": "Política",
       "sinal": "Angola é o único PALOP que reporta à OMS sistema nacional de gestão da qualidade laboratorial, parcerias público-privadas e reporte regular, além de linha orçamental. O Plano Estratégico Nacional de Laboratórios de Saúde 2024–2028 foi atualizado no âmbito do REDISSE. Em 2026, o memorando de saúde com os EUA (121 milhões USD, dos quais 50 milhões de Angola) destina 30% da contrapartida angolana a laboratório e produtos de saúde e 5 milhões USD à capacidade laboratorial em zonas remotas.",
+      "sinal_fr": "L’Angola est le seul PALOP à déclarer à l’OMS un système national de gestion de la qualité des laboratoires, des partenariats public-privé et des rapports réguliers, en plus d’une ligne budgétaire. Le Plan stratégique national des laboratoires de santé 2024–2028 a été mis à jour dans le cadre du REDISSE. En 2026, le mémorandum de santé avec les États-Unis (121 millions USD, dont 50 millions de l’Angola) affecte 30 % de la contrepartie angolaise au laboratoire et aux produits de santé et 5 millions USD à la capacité de laboratoire dans les zones reculées.",
+      "sinal_en": "Angola is the only PALOP country reporting to WHO a national laboratory quality management system, public–private partnerships and regular reporting, in addition to a budget line. The National Strategic Plan for Health Laboratories 2024–2028 was updated under REDISSE. In 2026, the health memorandum with the US (USD 121 million, of which 50 million from Angola) earmarks 30% of the Angolan counterpart funding for laboratory and health products and USD 5 million for laboratory capacity in remote areas.",
+      "sinal_es": "Angola es el único PALOP que notifica a la OMS sistema nacional de gestión de la calidad de laboratorio, asociaciones público-privadas y notificación regular, además de línea presupuestaria. El Plan Estratégico Nacional de Laboratorios de Salud 2024–2028 se actualizó en el marco del REDISSE. En 2026, el memorando de salud con EE. UU. (121 millones USD, de los cuales 50 millones de Angola) destina el 30 % de la contrapartida angoleña a laboratorio y productos de salud y 5 millones USD a la capacidad de laboratorio en zonas remotas.",
       "leitura": "Para o laboratório clínico, é compatível com uma rede com governação e gestão da qualidade formalizadas e com recursos associados a reagentes e produtos laboratoriais (contrapartida angolana do memorando, incentivo do Fundo Global ao pagamento de testes pelo Estado).",
+      "leitura_fr": "Pour le laboratoire clinique, cela est compatible avec un réseau doté d’une gouvernance et d’une gestion de la qualité formalisées, avec des ressources associées aux réactifs et aux produits de laboratoire (contrepartie angolaise du mémorandum, incitation du Fonds mondial à ce que l’État paie les tests).",
+      "leitura_en": "For the clinical laboratory, this is consistent with a network with formalised governance and quality management and with resources linked to reagents and laboratory commodities (Angolan counterpart funding under the memorandum, Global Fund incentive for the State to pay for tests).",
+      "leitura_es": "Para el laboratorio clínico, es compatible con una red con gobernanza y gestión de la calidad formalizadas y con recursos asociados a reactivos y productos de laboratorio (contrapartida angoleña del memorando, incentivo del Fondo Mundial al pago de pruebas por el Estado).",
       "contra": "A versão final do PEN-LAB 2024–2028 e o texto integral do memorando não se encontram disponíveis em acesso público. Os montantes dependem da disponibilidade de fundos. Os valores do Fundo Global vêm de uma análise de terceiros. Os indicadores do inquérito OMS/AFRO são autodeclarados.",
+      "contra_fr": "La version finale du PEN-LAB 2024–2028 et le texte intégral du mémorandum ne sont pas disponibles en libre accès. Les montants dépendent de la disponibilité des fonds. Les valeurs du Fonds mondial proviennent d’une analyse de tiers. Les indicateurs de l’enquête OMS/AFRO sont autodéclarés.",
+      "contra_en": "The final version of PEN-LAB 2024–2028 and the full text of the memorandum are not publicly available. The amounts depend on the availability of funds. The Global Fund figures come from a third-party analysis. The WHO/AFRO survey indicators are self-reported.",
+      "contra_es": "La versión final del PEN-LAB 2024–2028 y el texto íntegro del memorando no están disponibles en acceso público. Los importes dependen de la disponibilidad de fondos. Los valores del Fondo Mundial proceden de un análisis de terceros. Los indicadores de la encuesta OMS/AFRO son autodeclarados.",
       "justificacao": "Instrumento de planeamento laboratorial (PEN-LAB 2024–2028) com recursos associados documentados.",
+      "justificacao_fr": "Instrument de planification de laboratoire (PEN-LAB 2024–2028) avec des ressources associées documentées.",
+      "justificacao_en": "Laboratory planning instrument (PEN-LAB 2024–2028) with documented associated resources.",
+      "justificacao_es": "Instrumento de planificación de laboratorio (PEN-LAB 2024–2028) con recursos asociados documentados.",
       "forca": "consolidado",
       "horizonte": "curto",
       "fontes": [
@@ -176,21 +329,36 @@
         {"nome": "Departamento de Estado dos EUA, 19 mar. 2026", "url": "https://www.state.gov/releases/office-of-the-spokesperson/2026/03/implementing-the-trump-administrations-america-first-global-health-strategy-in-angola/"}
       ],
       "indicios": [
-        {"data": "2026-03-19", "texto": "Memorando de saúde EUA–Angola: 121 milhões USD no total (71 milhões dos EUA e 50 milhões de Angola); 30% da contrapartida angolana para laboratório e produtos de saúde; 5 milhões USD para capacidade laboratorial em zonas remotas.", "fonte": "Departamento de Estado dos EUA", "url": "https://www.state.gov/releases/office-of-the-spokesperson/2026/03/implementing-the-trump-administrations-america-first-global-health-strategy-in-angola/", "tipo": "documento oficial"},
-        {"data": "2026-04-09", "texto": "Fundo Global, ciclo GC8: mais de 151 milhões USD para Angola, incluindo reforço de sistemas laboratoriais, com incentivo a que o Estado pague testes e reagentes.", "fonte": "Aidspan", "url": "https://aidspan.org/Blog/view/32613/transition_is_the_word_what_the_global_fund_s_new_allocation_letters_really_mean", "tipo": "análise"},
-        {"data": "2026-06-03", "texto": "Angola é o único PALOP que reporta sistema nacional de gestão da qualidade laboratorial, parcerias público-privadas e reporte regular à OMS.", "fonte": "OMS/AFRO, AFR/RC76/INF.DOC/3", "url": "https://www.afro.who.int/sites/default/files/2026-06/AFR-RC76-INF-DOC-3%20Progress%20report%20on%20the%20Regional%20strategy%20on%20diagnostic%20and%20laboratory%20services%20and%20systems%202023-2032.pdf", "tipo": "documento oficial"},
-        {"data": "2026-09", "texto": "Missão da OMS ao laboratório de Imunologia do INIS com vista à acreditação.", "fonte": "Pan African Visions", "url": "https://panafricanvisions.com/2026/10/angola-takes-another-step-towards-the-accreditation-of-its-laboratories/", "tipo": "notícia"}
+        {"data": "2026-03-19", "texto": "Memorando de saúde EUA–Angola: 121 milhões USD no total (71 milhões dos EUA e 50 milhões de Angola); 30% da contrapartida angolana para laboratório e produtos de saúde; 5 milhões USD para capacidade laboratorial em zonas remotas.", "texto_fr": "Mémorandum de santé États-Unis–Angola : 121 millions USD au total (71 millions des États-Unis et 50 millions de l’Angola) ; 30 % de la contrepartie angolaise pour le laboratoire et les produits de santé ; 5 millions USD pour la capacité de laboratoire dans les zones reculées.", "texto_en": "US–Angola health memorandum: USD 121 million in total (71 million from the US and 50 million from Angola); 30% of the Angolan counterpart funding for laboratory and health products; USD 5 million for laboratory capacity in remote areas.", "texto_es": "Memorando de salud EE. UU.–Angola: 121 millones USD en total (71 millones de EE. UU. y 50 millones de Angola); 30 % de la contrapartida angoleña para laboratorio y productos de salud; 5 millones USD para capacidad de laboratorio en zonas remotas.", "fonte": "Departamento de Estado dos EUA", "url": "https://www.state.gov/releases/office-of-the-spokesperson/2026/03/implementing-the-trump-administrations-america-first-global-health-strategy-in-angola/", "tipo": "documento oficial"},
+        {"data": "2026-04-09", "texto": "Fundo Global, ciclo GC8: mais de 151 milhões USD para Angola, incluindo reforço de sistemas laboratoriais, com incentivo a que o Estado pague testes e reagentes.", "texto_fr": "Fonds mondial, cycle GC8 : plus de 151 millions USD pour l’Angola, y compris le renforcement des systèmes de laboratoire, avec une incitation à ce que l’État paie les tests et les réactifs.", "texto_en": "Global Fund, GC8 cycle: more than USD 151 million for Angola, including strengthening of laboratory systems, with an incentive for the State to pay for tests and reagents.", "texto_es": "Fondo Mundial, ciclo GC8: más de 151 millones USD para Angola, incluido el refuerzo de los sistemas de laboratorio, con incentivo a que el Estado pague pruebas y reactivos.", "fonte": "Aidspan", "url": "https://aidspan.org/Blog/view/32613/transition_is_the_word_what_the_global_fund_s_new_allocation_letters_really_mean", "tipo": "análise"},
+        {"data": "2026-06-03", "texto": "Angola é o único PALOP que reporta sistema nacional de gestão da qualidade laboratorial, parcerias público-privadas e reporte regular à OMS.", "texto_fr": "L’Angola est le seul PALOP à déclarer un système national de gestion de la qualité des laboratoires, des partenariats public-privé et des rapports réguliers à l’OMS.", "texto_en": "Angola is the only PALOP country reporting a national laboratory quality management system, public–private partnerships and regular reporting to WHO.", "texto_es": "Angola es el único PALOP que notifica sistema nacional de gestión de la calidad de laboratorio, asociaciones público-privadas y notificación regular a la OMS.", "fonte": "OMS/AFRO, AFR/RC76/INF.DOC/3", "url": "https://www.afro.who.int/sites/default/files/2026-06/AFR-RC76-INF-DOC-3%20Progress%20report%20on%20the%20Regional%20strategy%20on%20diagnostic%20and%20laboratory%20services%20and%20systems%202023-2032.pdf", "tipo": "documento oficial"},
+        {"data": "2026-09", "texto": "Missão da OMS ao laboratório de Imunologia do INIS com vista à acreditação.", "texto_fr": "Mission de l’OMS au laboratoire d’immunologie de l’INIS en vue de l’accréditation.", "texto_en": "WHO mission to the INIS immunology laboratory with a view to accreditation.", "texto_es": "Misión de la OMS al laboratorio de inmunología del INIS con vistas a la acreditación.", "fonte": "Pan African Visions", "url": "https://panafricanvisions.com/2026/10/angola-takes-another-step-towards-the-accreditation-of-its-laboratories/", "tipo": "notícia"}
       ]
     },
     {
       "id": "palop-verticais",
       "titulo": "Nos PALOP, o diagnóstico em vigor está sobretudo dentro dos programas de doença",
+      "titulo_fr": "Dans les PALOP, le diagnostic en vigueur se situe surtout au sein des programmes de lutte contre les maladies",
+      "titulo_en": "In the PALOP countries, diagnostics in force sit mainly within disease programmes",
+      "titulo_es": "En los PALOP, el diagnóstico en vigor está sobre todo dentro de los programas de enfermedades",
       "paises": ["angola", "cabo-verde", "guine-bissau", "guine-equatorial", "mocambique", "sao-tome"],
       "data": "2026-11-26",
       "tipo": "Padrão transversal",
+      "tipo_fr": "Tendance transversale",
+      "tipo_en": "Cross-cutting pattern",
+      "tipo_es": "Patrón transversal",
       "sinal": "Entre os instrumentos em vigor com componente laboratorial explícita, predominam planos de programas de doença e de segurança sanitária. Que o financiamento siga sobretudo estas vias é uma hipótese que requer dados orçamentais.",
+      "sinal_fr": "Parmi les instruments en vigueur comportant une composante de laboratoire explicite, prédominent les plans de programmes de lutte contre les maladies et de sécurité sanitaire. Que le financement suive surtout ces voies est une hypothèse qui nécessite des données budgétaires.",
+      "sinal_en": "Among the instruments in force with an explicit laboratory component, disease programme and health security plans predominate. That funding mainly follows these channels is a hypothesis that requires budget data.",
+      "sinal_es": "Entre los instrumentos en vigor con componente de laboratorio explícito, predominan los planes de programas de enfermedades y de seguridad sanitaria. Que la financiación siga sobre todo estas vías es una hipótesis que requiere datos presupuestarios.",
       "leitura": "Pode indicar que o laboratório clínico de rotina (hematologia, bioquímica, microbiologia hospitalar, urgência) não tem ainda um enquadramento político próprio, ficando a sua organização dependente de programas e financiamentos verticais.",
+      "leitura_fr": "Cela pourrait indiquer que le laboratoire clinique de routine (hématologie, biochimie, microbiologie hospitalière, urgences) n’a pas encore de cadre politique propre, son organisation dépendant des programmes et financements verticaux.",
+      "leitura_en": "This may indicate that the routine clinical laboratory (haematology, biochemistry, hospital microbiology, emergency) does not yet have its own policy framework, with its organisation depending on vertical programmes and funding.",
+      "leitura_es": "Podría indicar que el laboratorio clínico de rutina (hematología, bioquímica, microbiología hospitalaria, urgencias) no tiene todavía un marco político propio, por lo que su organización depende de programas y financiaciones verticales.",
       "contra": "Instrumentos laboratoriais gerais podem existir a nível institucional sem publicação. Quatro dos seis países reportam à OMS política laboratorial aprovada.",
+      "contra_fr": "Des instruments de laboratoire généraux peuvent exister au niveau institutionnel sans publication. Quatre des six pays déclarent à l’OMS une politique de laboratoire approuvée.",
+      "contra_en": "General laboratory instruments may exist at institutional level without publication. Four of the six countries report an approved laboratory policy to WHO.",
+      "contra_es": "Pueden existir instrumentos de laboratorio generales a nivel institucional sin publicación. Cuatro de los seis países notifican a la OMS política de laboratorio aprobada.",
       "forca": "emergente",
       "horizonte": "medio",
       "fontes": [
@@ -198,18 +366,33 @@
         {"nome": "OMS/AFRO, AFR/RC76/INF.DOC/3", "url": "https://www.afro.who.int/sites/default/files/2026-06/AFR-RC76-INF-DOC-3%20Progress%20report%20on%20the%20Regional%20strategy%20on%20diagnostic%20and%20laboratory%20services%20and%20systems%202023-2032.pdf"}
       ],
       "indicios": [
-        {"data": "2026-03-25", "texto": "Fundo Global, investimentos catalíticos do GC8: 20 milhões USD para «Integrated lab & surveillance systems».", "fonte": "Fundo Global", "url": "https://resources.theglobalfund.org/media/wypmxeia/cr_2026-03-25-gc8-allocation-catalytic-investments-outcomes_presentation_en.pdf", "tipo": "documento oficial"}
+        {"data": "2026-03-25", "texto": "Fundo Global, investimentos catalíticos do GC8: 20 milhões USD para «Integrated lab & surveillance systems».", "texto_fr": "Fonds mondial, investissements catalytiques du GC8 : 20 millions USD pour « Integrated lab & surveillance systems ».", "texto_en": "Global Fund, GC8 catalytic investments: USD 20 million for “Integrated lab & surveillance systems”.", "texto_es": "Fondo Mundial, inversiones catalíticas del GC8: 20 millones USD para «Integrated lab & surveillance systems».", "fonte": "Fundo Global", "url": "https://resources.theglobalfund.org/media/wypmxeia/cr_2026-03-25-gc8-allocation-catalytic-investments-outcomes_presentation_en.pdf", "tipo": "documento oficial"}
       ]
     },
     {
       "id": "mz-tb-supranacional",
       "titulo": "Moçambique: laboratório de referência de TB integra a rede supranacional da OMS",
+      "titulo_fr": "Mozambique : le laboratoire de référence de la TB rejoint le réseau supranational de l’OMS",
+      "titulo_en": "Mozambique: TB reference laboratory joins the WHO supranational network",
+      "titulo_es": "Mozambique: el laboratorio de referencia de TB se integra en la red supranacional de la OMS",
       "paises": ["mocambique"],
       "data": "2026-10-20",
       "tipo": "Capacidade laboratorial",
+      "tipo_fr": "Capacité de laboratoire",
+      "tipo_en": "Laboratory capacity",
+      "tipo_es": "Capacidad de laboratorio",
       "sinal": "Segundo a imprensa moçambicana, a OMS integrou o Laboratório Nacional de Referência de Tuberculose do Instituto Nacional de Saúde na Rede Global de Laboratórios Supranacionais de TB. O anúncio foi feito pelo Ministro da Saúde em Maputo, a 19 de outubro de 2026. Antes desta designação, África contava com quatro laboratórios supranacionais.",
+      "sinal_fr": "Selon la presse mozambicaine, l’OMS a intégré le Laboratoire national de référence de la tuberculose de l’Institut national de la santé au Réseau mondial des laboratoires supranationaux de référence de la TB. L’annonce a été faite par le ministre de la Santé à Maputo, le 19 octobre 2026. Avant cette désignation, l’Afrique comptait quatre laboratoires supranationaux.",
+      "sinal_en": "According to the Mozambican press, WHO has included the National Tuberculosis Reference Laboratory of the National Institute of Health in the Global Network of TB Supranational Reference Laboratories. The announcement was made by the Minister of Health in Maputo on 19 October 2026. Before this designation, Africa had four supranational laboratories.",
+      "sinal_es": "Según la prensa mozambiqueña, la OMS integró el Laboratorio Nacional de Referencia de Tuberculosis del Instituto Nacional de Salud en la Red Mundial de Laboratorios Supranacionales de TB. El anuncio lo hizo el ministro de Salud en Maputo, el 19 de octubre de 2026. Antes de esta designación, África contaba con cuatro laboratorios supranacionales.",
       "leitura": "Para o laboratório clínico, pode indicar capacidade laboratorial de referência para a tuberculose e um laboratório de biologia molecular com certificação ISO 15189, que podem apoiar a qualidade do diagnóstico na rede nacional de laboratórios.",
+      "leitura_fr": "Pour le laboratoire clinique, cela pourrait indiquer une capacité de laboratoire de référence pour la tuberculose et un laboratoire de biologie moléculaire certifié ISO 15189, qui pourraient soutenir la qualité du diagnostic dans le réseau national de laboratoires.",
+      "leitura_en": "For the clinical laboratory, this may indicate reference laboratory capacity for tuberculosis and an ISO 15189-certified molecular biology laboratory, which could support the quality of diagnostics in the national laboratory network.",
+      "leitura_es": "Para el laboratorio clínico, podría indicar capacidad de laboratorio de referencia para la tuberculosis y un laboratorio de biología molecular con certificación ISO 15189, que podrían apoyar la calidad del diagnóstico en la red nacional de laboratorios.",
       "contra": "O documento primário da OMS sobre a designação não foi localizado; as fontes são de imprensa. A designação diz respeito a um laboratório de referência de tuberculose e não indica, por si, reforço do laboratório clínico de rotina.",
+      "contra_fr": "Le document primaire de l’OMS sur la désignation n’a pas été trouvé ; les sources sont des articles de presse. La désignation concerne un laboratoire de référence de la tuberculose et n’indique pas, à elle seule, un renforcement du laboratoire clinique de routine.",
+      "contra_en": "The primary WHO document on the designation was not found; the sources are press reports. The designation concerns a tuberculosis reference laboratory and does not, on its own, indicate strengthening of the routine clinical laboratory.",
+      "contra_es": "No se localizó el documento primario de la OMS sobre la designación; las fuentes son de prensa. La designación se refiere a un laboratorio de referencia de tuberculosis y no indica, por sí sola, un refuerzo del laboratorio clínico de rutina.",
       "forca": "emergente",
       "horizonte": "curto",
       "fontes": [
@@ -217,20 +400,35 @@
         {"nome": "Jornal Notícias, 20 out. 2026 (notícia)", "url": "https://www.jornalnoticias.co.mz/ciencia-e-ambiente/laboratorio-de-tb-aberto-a-outros-paises/"}
       ],
       "indicios": [
-        {"data": "2026-10-19", "texto": "Anúncio da integração do laboratório na rede supranacional, noticiado pela AIM.", "fonte": "AIM", "url": null, "tipo": "notícia"},
-        {"data": "2026-10-20", "texto": "O laboratório passa a integrar a rede supranacional e fica aberto a outros países.", "fonte": "Jornal Notícias", "url": "https://www.jornalnoticias.co.mz/ciencia-e-ambiente/laboratorio-de-tb-aberto-a-outros-paises/", "tipo": "notícia"},
-        {"data": "2026-07-03", "texto": "O Laboratório Nacional de Referência de Biologia Molecular do INS tem certificação ISO 15189 e capacidade para 300 testes de ébola por dia.", "fonte": "AIM", "url": "https://aimnews.org/2026/07/03/mocambique-dispoe-de-capacidade-para-realizar-ate-300-testes-de-ebola/", "tipo": "notícia"}
+        {"data": "2026-10-19", "texto": "Anúncio da integração do laboratório na rede supranacional, noticiado pela AIM.", "texto_fr": "Annonce de l’intégration du laboratoire au réseau supranational, rapportée par l’AIM.", "texto_en": "Announcement of the laboratory joining the supranational network, reported by AIM.", "texto_es": "Anuncio de la integración del laboratorio en la red supranacional, difundido por la AIM.", "fonte": "AIM", "url": null,"tipo": "notícia"},
+        {"data": "2026-10-20", "texto": "O laboratório passa a integrar a rede supranacional e fica aberto a outros países.", "texto_fr": "Le laboratoire rejoint le réseau supranational et devient ouvert à d’autres pays.", "texto_en": "The laboratory joins the supranational network and becomes open to other countries.", "texto_es": "El laboratorio pasa a integrar la red supranacional y queda abierto a otros países.", "fonte": "Jornal Notícias", "url": "https://www.jornalnoticias.co.mz/ciencia-e-ambiente/laboratorio-de-tb-aberto-a-outros-paises/", "tipo": "notícia"},
+        {"data": "2026-07-03", "texto": "O Laboratório Nacional de Referência de Biologia Molecular do INS tem certificação ISO 15189 e capacidade para 300 testes de ébola por dia.", "texto_fr": "Le Laboratoire national de référence de biologie moléculaire de l’INS est certifié ISO 15189 et a une capacité de 300 tests Ebola par jour.", "texto_en": "The INS National Molecular Biology Reference Laboratory is ISO 15189-certified and has capacity for 300 Ebola tests per day.", "texto_es": "El Laboratorio Nacional de Referencia de Biología Molecular del INS tiene certificación ISO 15189 y capacidad para 300 pruebas de ébola al día.", "fonte": "AIM", "url": "https://aimnews.org/2026/07/03/mocambique-dispoe-de-capacidade-para-realizar-ate-300-testes-de-ebola/", "tipo": "notícia"}
       ]
     },
     {
       "id": "stp-anatomia-patologica",
       "titulo": "São Tomé e Príncipe passa a ter diagnóstico de anatomia patológica no país",
+      "titulo_fr": "Sao Tomé-et-Principe dispose désormais d’un diagnostic d’anatomopathologie dans le pays",
+      "titulo_en": "Sao Tome and Principe gains in-country anatomical pathology diagnostics",
+      "titulo_es": "Santo Tomé y Príncipe pasa a tener diagnóstico de anatomía patológica en el país",
       "paises": ["sao-tome"],
       "data": "2026-05-09",
       "tipo": "Capacidade laboratorial",
+      "tipo_fr": "Capacité de laboratoire",
+      "tipo_en": "Laboratory capacity",
+      "tipo_es": "Capacidad de laboratorio",
       "sinal": "A 8 de maio de 2026 foi inaugurado no Hospital Dr. Ayres de Menezes o primeiro laboratório de anatomia patológica de São Tomé e Príncipe, destinado ao diagnóstico oncológico. A instalação e a formação de técnicos santomenses foram asseguradas pela Fundação Calouste Gulbenkian, com apoio técnico do IPO-Porto e da Universidade Fernando Pessoa. O ministro associou o laboratório ao fim do envio de amostras para Portugal.",
+      "sinal_fr": "Le 8 mai 2026 a été inauguré à l’Hôpital Dr. Ayres de Menezes le premier laboratoire d’anatomopathologie de Sao Tomé-et-Principe, destiné au diagnostic oncologique. L’installation et la formation de techniciens santoméens ont été assurées par la Fondation Calouste Gulbenkian, avec l’appui technique de l’IPO-Porto et de l’Université Fernando Pessoa. Le ministre a associé le laboratoire à la fin de l’envoi d’échantillons au Portugal.",
+      "sinal_en": "On 8 May 2026 the first anatomical pathology laboratory in Sao Tome and Principe, intended for cancer diagnosis, was inaugurated at the Dr. Ayres de Menezes Hospital. The installation and the training of Santomean technicians were provided by the Calouste Gulbenkian Foundation, with technical support from IPO-Porto and Fernando Pessoa University. The minister linked the laboratory to ending the shipment of specimens to Portugal.",
+      "sinal_es": "El 8 de mayo de 2026 se inauguró en el Hospital Dr. Ayres de Menezes el primer laboratorio de anatomía patológica de Santo Tomé y Príncipe, destinado al diagnóstico oncológico. La instalación y la formación de técnicos santotomenses corrieron a cargo de la Fundación Calouste Gulbenkian, con apoyo técnico del IPO-Porto y de la Universidad Fernando Pessoa. El ministro asoció el laboratorio al fin del envío de muestras a Portugal.",
       "leitura": "Pode indicar um alargamento da capacidade de diagnóstico clínico para além das doenças transmissíveis, apoiado pela cooperação bilateral e não enquadrado, para já, num instrumento nacional de planeamento laboratorial.",
+      "leitura_fr": "Cela pourrait indiquer un élargissement de la capacité de diagnostic clinique au-delà des maladies transmissibles, soutenu par la coopération bilatérale et non inscrit, pour l’instant, dans un instrument national de planification de laboratoire.",
+      "leitura_en": "This may indicate an expansion of clinical diagnostic capacity beyond communicable diseases, supported by bilateral cooperation and not, for now, framed within a national laboratory planning instrument.",
+      "leitura_es": "Podría indicar una ampliación de la capacidad de diagnóstico clínico más allá de las enfermedades transmisibles, apoyada por la cooperación bilateral y no enmarcada, por ahora, en un instrumento nacional de planificación de laboratorio.",
       "contra": "Não foi identificado financiamento nacional para o funcionamento do laboratório (pessoal, reagentes, manutenção). No inquérito OMS/AFRO de 2025 o país não reporta política laboratorial aprovada.",
+      "contra_fr": "Aucun financement national pour le fonctionnement du laboratoire (personnel, réactifs, maintenance) n’a été identifié. Dans l’enquête OMS/AFRO de 2025, le pays ne déclare pas de politique de laboratoire approuvée.",
+      "contra_en": "No national funding for running the laboratory (staff, reagents, maintenance) has been identified. In the 2025 WHO/AFRO survey the country does not report an approved laboratory policy.",
+      "contra_es": "No se ha identificado financiación nacional para el funcionamiento del laboratorio (personal, reactivos, mantenimiento). En la encuesta OMS/AFRO de 2025 el país no notifica política de laboratorio aprobada.",
       "forca": "emergente",
       "horizonte": "curto",
       "fontes": [
@@ -238,19 +436,34 @@
         {"nome": "RTP (notícia)", "url": "https://www.rtp.pt/noticias/mundo/sao-tome-e-principe-inaugura-primeiro-laboratorio-de-rastreio-do-cancro_n1740022"}
       ],
       "indicios": [
-        {"data": "2026-05-08", "texto": "Inauguração do laboratório; o ministro associou-o ao fim do envio de amostras para Portugal.", "fonte": "Téla Nón", "url": "https://www.telanon.info/sociedade/2026/05/09/52848/primeiro-laboratorio-de-anatomia-patologica-marca-novo-capitulo-na-saude-nacional/", "tipo": "notícia"},
-        {"data": "2026-05-29", "texto": "Reagentes entregues a laboratórios distritais pelo projeto Saúde para Todos.", "fonte": "Téla Nón", "url": "https://www.telanon.info/sociedade/2026/05/29/53084/reagentes-fortalecem-diagnostico-e-vigilancia-no-sistema-de-saude-santomense/", "tipo": "notícia"}
+        {"data": "2026-05-08", "texto": "Inauguração do laboratório; o ministro associou-o ao fim do envio de amostras para Portugal.", "texto_fr": "Inauguration du laboratoire ; le ministre l’a associé à la fin de l’envoi d’échantillons au Portugal.", "texto_en": "Inauguration of the laboratory; the minister linked it to ending the shipment of specimens to Portugal.", "texto_es": "Inauguración del laboratorio; el ministro lo asoció al fin del envío de muestras a Portugal.", "fonte": "Téla Nón", "url": "https://www.telanon.info/sociedade/2026/05/09/52848/primeiro-laboratorio-de-anatomia-patologica-marca-novo-capitulo-na-saude-nacional/", "tipo": "notícia"},
+        {"data": "2026-05-29", "texto": "Reagentes entregues a laboratórios distritais pelo projeto Saúde para Todos.", "texto_fr": "Réactifs livrés aux laboratoires de district par le projet Saúde para Todos.", "texto_en": "Reagents delivered to district laboratories by the Saúde para Todos project.", "texto_es": "Reactivos entregados a laboratorios de distrito por el proyecto Saúde para Todos.", "fonte": "Téla Nón", "url": "https://www.telanon.info/sociedade/2026/05/29/53084/reagentes-fortalecem-diagnostico-e-vigilancia-no-sistema-de-saude-santomense/", "tipo": "notícia"}
       ]
     },
     {
       "id": "palop-transicao-bilateral",
       "titulo": "Transição laboratorial com calendário fixado em acordos bilaterais com os EUA",
+      "titulo_fr": "Transition de laboratoire avec un calendrier fixé dans des accords bilatéraux avec les États-Unis",
+      "titulo_en": "Laboratory transition with a timetable set in bilateral agreements with the US",
+      "titulo_es": "Transición de laboratorio con calendario fijado en acuerdos bilaterales con EE. UU.",
       "paises": ["mocambique", "angola"],
       "data": "2026-03-19",
       "tipo": "Financiamento",
+      "tipo_fr": "Financement",
+      "tipo_en": "Financing",
+      "tipo_es": "Financiación",
       "sinal": "Os memorandos de saúde com os EUA fixam calendários de transferência de encargos laboratoriais para os Estados. Em Moçambique, os técnicos de laboratório, o transporte de amostras e a otimização da rede transitam para o Governo até 2030, enquanto os produtos laboratoriais continuam financiados pelos EUA até essa data. Em Angola, o memorando fixa uma contrapartida nacional com uma quota de 30% para laboratório e produtos de saúde.",
+      "sinal_fr": "Les mémorandums de santé avec les États-Unis fixent des calendriers de transfert des charges de laboratoire aux États. Au Mozambique, les techniciens de laboratoire, le transport des échantillons et l’optimisation du réseau passent au Gouvernement d’ici 2030, tandis que les produits de laboratoire restent financés par les États-Unis jusqu’à cette date. En Angola, le mémorandum fixe une contrepartie nationale avec une part de 30 % pour le laboratoire et les produits de santé.",
+      "sinal_en": "The health memoranda with the US set timetables for transferring laboratory costs to the States. In Mozambique, laboratory technicians, specimen transport and network optimisation transition to the Government by 2030, while laboratory commodities remain funded by the US until then. In Angola, the memorandum sets national counterpart funding with a 30% share for laboratory and health products.",
+      "sinal_es": "Los memorandos de salud con EE. UU. fijan calendarios de transferencia de cargas de laboratorio a los Estados. En Mozambique, los técnicos de laboratorio, el transporte de muestras y la optimización de la red pasan al Gobierno hasta 2030, mientras que los productos de laboratorio siguen financiados por EE. UU. hasta esa fecha. En Angola, el memorando fija una contrapartida nacional con una cuota del 30 % para laboratorio y productos de salud.",
       "leitura": "Pode indicar que a transição começa pelos recursos humanos e pela logística, e não pelos reagentes (inferência a partir dos calendários). É compatível com uma mudança do financiamento laboratorial de projeto para compromissos orçamentais nacionais com prazos.",
+      "leitura_fr": "Cela pourrait indiquer que la transition commence par les ressources humaines et la logistique, et non par les réactifs (inférence à partir des calendriers). C’est compatible avec un passage du financement de laboratoire par projet à des engagements budgétaires nationaux assortis d’échéances.",
+      "leitura_en": "This may indicate that the transition starts with human resources and logistics, not with reagents (inference from the timetables). It is consistent with a shift of laboratory funding from projects to national budget commitments with deadlines.",
+      "leitura_es": "Podría indicar que la transición empieza por los recursos humanos y la logística, y no por los reactivos (inferencia a partir de los calendarios). Es compatible con un cambio de la financiación de laboratorio por proyecto a compromisos presupuestarios nacionales con plazos.",
       "contra": "O texto do memorando de Moçambique é uma cópia não oficial e o de Angola não foi publicado. Os montantes dependem da disponibilidade de fundos. A execução dos compromissos nacionais ainda não começou.",
+      "contra_fr": "Le texte du mémorandum du Mozambique est une copie non officielle et celui de l’Angola n’a pas été publié. Les montants dépendent de la disponibilité des fonds. L’exécution des engagements nationaux n’a pas encore commencé.",
+      "contra_en": "The text of the Mozambique memorandum is an unofficial copy and that of Angola has not been published. The amounts depend on the availability of funds. Implementation of the national commitments has not yet started.",
+      "contra_es": "El texto del memorando de Mozambique es una copia no oficial y el de Angola no se ha publicado. Los importes dependen de la disponibilidad de fondos. La ejecución de los compromisos nacionales aún no ha comenzado.",
       "forca": "emergente",
       "horizonte": "curto",
       "horizonte_fim": "medio",
@@ -260,21 +473,36 @@
         {"nome": "Departamento de Estado dos EUA, set. 2026", "url": "https://www.state.gov/releases/bureau-of-global-health-security-and-diplomacy/2026/09/one-year-of-delivering-results-through-the-trump-administrations-america-first-global-health-strategy/"}
       ],
       "indicios": [
-        {"data": "2025-12-15", "texto": "Moçambique: transição de técnicos de laboratório, transporte de amostras e otimização da rede para o Governo até 2030; produtos laboratoriais financiados pelos EUA até 2030.", "fonte": "Memorando EUA–Moçambique (cópia Public Citizen)", "url": "https://www.citizen.org/wp-content/uploads/2026-0008QN-Mozambique-Health-12.15.2025.pdf", "tipo": "documento oficial"},
-        {"data": "2026-03-19", "texto": "Angola: contrapartida nacional de 50 milhões USD, com 30% para laboratório e produtos de saúde.", "fonte": "Departamento de Estado dos EUA", "url": "https://www.state.gov/releases/office-of-the-spokesperson/2026/03/implementing-the-trump-administrations-america-first-global-health-strategy-in-angola/", "tipo": "documento oficial"},
-        {"data": "2026-09", "texto": "35 memorandos assinados no âmbito da estratégia de saúde global dos EUA.", "fonte": "Departamento de Estado dos EUA", "url": "https://www.state.gov/releases/bureau-of-global-health-security-and-diplomacy/2026/09/one-year-of-delivering-results-through-the-trump-administrations-america-first-global-health-strategy/", "tipo": "documento oficial"},
-        {"data": "2026", "texto": "A transição começa pelos recursos humanos e pela logística, não pelos produtos laboratoriais.", "fonte": "Leitura dos calendários dos memorandos", "url": null, "tipo": "inferência", "inferencia": true}
+        {"data": "2025-12-15", "texto": "Moçambique: transição de técnicos de laboratório, transporte de amostras e otimização da rede para o Governo até 2030; produtos laboratoriais financiados pelos EUA até 2030.", "texto_fr": "Mozambique : transfert des techniciens de laboratoire, du transport des échantillons et de l’optimisation du réseau au Gouvernement d’ici 2030 ; produits de laboratoire financés par les États-Unis jusqu’en 2030.", "texto_en": "Mozambique: transition of laboratory technicians, specimen transport and network optimisation to the Government by 2030; laboratory commodities funded by the US until 2030.", "texto_es": "Mozambique: transición de técnicos de laboratorio, transporte de muestras y optimización de la red al Gobierno hasta 2030; productos de laboratorio financiados por EE. UU. hasta 2030.", "fonte": "Memorando EUA–Moçambique (cópia Public Citizen)", "url": "https://www.citizen.org/wp-content/uploads/2026-0008QN-Mozambique-Health-12.15.2025.pdf", "tipo": "documento oficial"},
+        {"data": "2026-03-19", "texto": "Angola: contrapartida nacional de 50 milhões USD, com 30% para laboratório e produtos de saúde.", "texto_fr": "Angola : contrepartie nationale de 50 millions USD, dont 30 % pour le laboratoire et les produits de santé.", "texto_en": "Angola: national counterpart funding of USD 50 million, with 30% for laboratory and health products.", "texto_es": "Angola: contrapartida nacional de 50 millones USD, con un 30 % para laboratorio y productos de salud.", "fonte": "Departamento de Estado dos EUA", "url": "https://www.state.gov/releases/office-of-the-spokesperson/2026/03/implementing-the-trump-administrations-america-first-global-health-strategy-in-angola/", "tipo": "documento oficial"},
+        {"data": "2026-09", "texto": "35 memorandos assinados no âmbito da estratégia de saúde global dos EUA.", "texto_fr": "35 mémorandums signés dans le cadre de la stratégie de santé mondiale des États-Unis.", "texto_en": "35 memoranda signed under the US global health strategy.", "texto_es": "35 memorandos firmados en el marco de la estrategia de salud global de EE. UU.", "fonte": "Departamento de Estado dos EUA", "url": "https://www.state.gov/releases/bureau-of-global-health-security-and-diplomacy/2026/09/one-year-of-delivering-results-through-the-trump-administrations-america-first-global-health-strategy/", "tipo": "documento oficial"},
+        {"data": "2026", "texto": "A transição começa pelos recursos humanos e pela logística, não pelos produtos laboratoriais.", "texto_fr": "La transition commence par les ressources humaines et la logistique, et non par les produits de laboratoire.", "texto_en": "The transition starts with human resources and logistics, not with laboratory commodities.", "texto_es": "La transición empieza por los recursos humanos y la logística, no por los productos de laboratorio.", "fonte": "Leitura dos calendários dos memorandos", "url": null,"tipo": "inferência", "inferencia": true}
       ]
     },
     {
       "id": "palop-gc8-reagentes",
       "titulo": "Fundo Global GC8: redução das alocações e co-financiamento dirigido a testes e reagentes",
+      "titulo_fr": "Fonds mondial GC8 : réduction des allocations et cofinancement orienté vers les tests et les réactifs",
+      "titulo_en": "Global Fund GC8: reduced allocations and co-financing directed at tests and reagents",
+      "titulo_es": "Fondo Mundial GC8: reducción de las asignaciones y cofinanciación dirigida a pruebas y reactivos",
       "paises": ["angola", "mocambique", "guine-bissau"],
       "data": "2026-04-09",
       "tipo": "Financiamento",
+      "tipo_fr": "Financement",
+      "tipo_en": "Financing",
+      "tipo_es": "Financiación",
       "sinal": "As cartas de alocação do ciclo GC8 do Fundo Global, enviadas a partir de 13 de março de 2026, reduzem os envelopes para 2027–2029. O acesso a 15–20% da alocação fica ligado ao cumprimento dos compromissos de co-financiamento. Em Angola, o Fundo Global incentiva o Estado a assumir o pagamento de testes e reagentes.",
+      "sinal_fr": "Les lettres d’allocation du cycle GC8 du Fonds mondial, envoyées à partir du 13 mars 2026, réduisent les enveloppes pour 2027–2029. L’accès à 15–20 % de l’allocation est lié au respect des engagements de cofinancement. En Angola, le Fonds mondial incite l’État à prendre en charge le paiement des tests et des réactifs.",
+      "sinal_en": "The Global Fund GC8 allocation letters, sent from 13 March 2026, reduce the envelopes for 2027–2029. Access to 15–20% of the allocation is tied to meeting co-financing commitments. In Angola, the Global Fund encourages the State to take over paying for tests and reagents.",
+      "sinal_es": "Las cartas de asignación del ciclo GC8 del Fondo Mundial, enviadas a partir del 13 de marzo de 2026, reducen las asignaciones para 2027–2029. El acceso al 15–20 % de la asignación queda ligado al cumplimiento de los compromisos de cofinanciación. En Angola, el Fondo Mundial incentiva al Estado a asumir el pago de pruebas y reactivos.",
       "leitura": "Pode indicar uma pressão para que os orçamentos nacionais passem a financiar consumíveis laboratoriais dos programas de VIH, tuberculose e malária.",
+      "leitura_fr": "Cela pourrait indiquer une pression pour que les budgets nationaux financent désormais les consommables de laboratoire des programmes VIH, tuberculose et paludisme.",
+      "leitura_en": "This may indicate pressure for national budgets to start funding laboratory consumables for HIV, tuberculosis and malaria programmes.",
+      "leitura_es": "Podría indicar una presión para que los presupuestos nacionales pasen a financiar consumibles de laboratorio de los programas de VIH, tuberculosis y malaria.",
       "contra": "Os valores para Angola e Moçambique vêm de análises de terceiros (Aidspan, KFF), não das cartas de alocação. Os montantes para a Guiné-Bissau não foram localizados.",
+      "contra_fr": "Les valeurs pour l’Angola et le Mozambique proviennent d’analyses de tiers (Aidspan, KFF), et non des lettres d’allocation. Les montants pour la Guinée-Bissau n’ont pas été trouvés.",
+      "contra_en": "The figures for Angola and Mozambique come from third-party analyses (Aidspan, KFF), not from the allocation letters. The amounts for Guinea-Bissau were not found.",
+      "contra_es": "Los valores para Angola y Mozambique proceden de análisis de terceros (Aidspan, KFF), no de las cartas de asignación. No se localizaron los importes para Guinea-Bisáu.",
       "forca": "emergente",
       "horizonte": "curto",
       "fontes": [
@@ -283,21 +511,36 @@
         {"nome": "Fundo Global, GC8 Transition Timelines, abr. 2026", "url": "https://www.theglobalfund.org/media/hvkncr4j/cr_gc8-transition-timelines_list_en.pdf"}
       ],
       "indicios": [
-        {"data": "2026-03-13", "texto": "Início do envio das cartas de alocação do GC8, com envelopes reduzidos para 2027–2029 e acesso a 15–20% da alocação dependente do co-financiamento.", "fonte": "Aidspan", "url": "https://aidspan.org/Blog/view/32613/transition_is_the_word_what_the_global_fund_s_new_allocation_letters_really_mean", "tipo": "análise"},
-        {"data": "2026-04", "texto": "Calendários de transição do GC8 publicados pelo Fundo Global.", "fonte": "Fundo Global", "url": "https://www.theglobalfund.org/media/hvkncr4j/cr_gc8-transition-timelines_list_en.pdf", "tipo": "documento oficial"},
-        {"data": "2026-04-09", "texto": "Angola: incentivo a que o Estado pague testes e reagentes.", "fonte": "Aidspan", "url": "https://aidspan.org/Blog/view/32613/transition_is_the_word_what_the_global_fund_s_new_allocation_letters_really_mean", "tipo": "análise"},
-        {"data": "2026-06-10", "texto": "Moçambique: segunda maior redução do Fundo Global entre os países com memorando EUA (89 milhões USD).", "fonte": "KFF", "url": "https://www.kff.org/global-health-policy/analysis-of-u-s-and-global-fund-funding-reductions-in-mou-countries/", "tipo": "análise"}
+        {"data": "2026-03-13", "texto": "Início do envio das cartas de alocação do GC8, com envelopes reduzidos para 2027–2029 e acesso a 15–20% da alocação dependente do co-financiamento.", "texto_fr": "Début de l’envoi des lettres d’allocation du GC8, avec des enveloppes réduites pour 2027–2029 et un accès à 15–20 % de l’allocation dépendant du cofinancement.", "texto_en": "Start of GC8 allocation letters, with reduced envelopes for 2027–2029 and access to 15–20% of the allocation dependent on co-financing.", "texto_es": "Inicio del envío de las cartas de asignación del GC8, con asignaciones reducidas para 2027–2029 y acceso al 15–20 % de la asignación dependiente de la cofinanciación.", "fonte": "Aidspan", "url": "https://aidspan.org/Blog/view/32613/transition_is_the_word_what_the_global_fund_s_new_allocation_letters_really_mean", "tipo": "análise"},
+        {"data": "2026-04", "texto": "Calendários de transição do GC8 publicados pelo Fundo Global.", "texto_fr": "Calendriers de transition du GC8 publiés par le Fonds mondial.", "texto_en": "GC8 transition timetables published by the Global Fund.", "texto_es": "Calendarios de transición del GC8 publicados por el Fondo Mundial.", "fonte": "Fundo Global", "url": "https://www.theglobalfund.org/media/hvkncr4j/cr_gc8-transition-timelines_list_en.pdf", "tipo": "documento oficial"},
+        {"data": "2026-04-09", "texto": "Angola: incentivo a que o Estado pague testes e reagentes.", "texto_fr": "Angola : incitation à ce que l’État paie les tests et les réactifs.", "texto_en": "Angola: incentive for the State to pay for tests and reagents.", "texto_es": "Angola: incentivo a que el Estado pague pruebas y reactivos.", "fonte": "Aidspan", "url": "https://aidspan.org/Blog/view/32613/transition_is_the_word_what_the_global_fund_s_new_allocation_letters_really_mean", "tipo": "análise"},
+        {"data": "2026-06-10", "texto": "Moçambique: segunda maior redução do Fundo Global entre os países com memorando EUA (89 milhões USD).", "texto_fr": "Mozambique : deuxième plus forte réduction du Fonds mondial parmi les pays ayant un mémorandum avec les États-Unis (89 millions USD).", "texto_en": "Mozambique: second largest Global Fund reduction among the countries with a US memorandum (USD 89 million).", "texto_es": "Mozambique: segunda mayor reducción del Fondo Mundial entre los países con memorando con EE. UU. (89 millones USD).", "fonte": "KFF", "url": "https://www.kff.org/global-health-policy/analysis-of-u-s-and-global-fund-funding-reductions-in-mou-countries/", "tipo": "análise"}
       ]
     },
     {
       "id": "palop-surtos-teste",
       "titulo": "Surtos de 2026 e a capacidade de confirmação dos laboratórios nacionais",
+      "titulo_fr": "Flambées de 2026 et capacité de confirmation des laboratoires nationaux",
+      "titulo_en": "2026 outbreaks and the confirmation capacity of national laboratories",
+      "titulo_es": "Brotes de 2026 y capacidad de confirmación de los laboratorios nacionales",
       "paises": ["angola", "guine-bissau", "cabo-verde", "mocambique"],
       "data": "2026-09-18",
       "tipo": "Capacidade laboratorial",
+      "tipo_fr": "Capacité de laboratoire",
+      "tipo_en": "Laboratory capacity",
+      "tipo_es": "Capacidad de laboratorio",
       "sinal": "Em 2026, os casos de mpox em Angola (desde abril) e na Guiné-Bissau (desde junho) foram confirmados em laboratórios nacionais: em Angola no INIS, com sequenciação, e na Guiné-Bissau no INASA, com controlo de qualidade externo no Institut Pasteur de Dacar. Em Moçambique, o laboratório de biologia molecular do INS reportou capacidade para 300 testes de ébola por dia. Cabo Verde atualizou o plano de contingência.",
+      "sinal_fr": "En 2026, les cas de mpox en Angola (depuis avril) et en Guinée-Bissau (depuis juin) ont été confirmés dans des laboratoires nationaux : en Angola à l’INIS, avec séquençage, et en Guinée-Bissau à l’INASA, avec contrôle de qualité externe à l’Institut Pasteur de Dakar. Au Mozambique, le laboratoire de biologie moléculaire de l’INS a fait état d’une capacité de 300 tests Ebola par jour. Le Cap-Vert a mis à jour son plan de contingence.",
+      "sinal_en": "In 2026, mpox cases in Angola (since April) and Guinea-Bissau (since June) were confirmed in national laboratories: in Angola at INIS, with sequencing, and in Guinea-Bissau at INASA, with external quality control at the Institut Pasteur de Dakar. In Mozambique, the INS molecular biology laboratory reported capacity for 300 Ebola tests per day. Cabo Verde updated its contingency plan.",
+      "sinal_es": "En 2026, los casos de mpox en Angola (desde abril) y en Guinea-Bisáu (desde junio) se confirmaron en laboratorios nacionales: en Angola en el INIS, con secuenciación, y en Guinea-Bisáu en el INASA, con control de calidad externo en el Institut Pasteur de Dakar. En Mozambique, el laboratorio de biología molecular del INS notificó capacidad para 300 pruebas de ébola al día. Cabo Verde actualizó el plan de contingencia.",
       "leitura": "Para o laboratório clínico, pode indicar que os laboratórios nacionais de referência dispõem de equipamento de biologia molecular e de técnicos formados que podem ser mobilizados para confirmar casos. É compatível com uma capacidade concentrada a nível central, cuja extensão aos laboratórios dos hospitais e dos distritos estes factos não documentam.",
+      "leitura_fr": "Pour le laboratoire clinique, cela pourrait indiquer que les laboratoires nationaux de référence disposent d’équipements de biologie moléculaire et de techniciens formés pouvant être mobilisés pour confirmer des cas. C’est compatible avec une capacité concentrée au niveau central, dont l’extension aux laboratoires des hôpitaux et des districts n’est pas documentée par ces faits.",
+      "leitura_en": "For the clinical laboratory, this may indicate that national reference laboratories have molecular biology equipment and trained technicians who can be mobilised to confirm cases. It is consistent with capacity concentrated at central level, whose extension to hospital and district laboratories these facts do not document.",
+      "leitura_es": "Para el laboratorio clínico, podría indicar que los laboratorios nacionales de referencia disponen de equipamiento de biología molecular y de técnicos formados que pueden movilizarse para confirmar casos. Es compatible con una capacidad concentrada a nivel central, cuya extensión a los laboratorios de los hospitales y los distritos estos hechos no documentan.",
       "contra": "Os factos vêm sobretudo de imprensa. A confirmação de casos em surtos não indica, por si, a capacidade do laboratório clínico de rotina nem o acesso aos testes fora dos laboratórios de referência. Na Guiné-Bissau mantém-se a dependência de controlo de qualidade externo.",
+      "contra_fr": "Les faits proviennent surtout de la presse. La confirmation de cas lors de flambées n’indique pas, à elle seule, la capacité du laboratoire clinique de routine ni l’accès aux tests en dehors des laboratoires de référence. En Guinée-Bissau, la dépendance au contrôle de qualité externe persiste.",
+      "contra_en": "The facts come mainly from the press. Confirming cases in outbreaks does not, on its own, indicate the capacity of the routine clinical laboratory or access to tests outside reference laboratories. In Guinea-Bissau, dependence on external quality control remains.",
+      "contra_es": "Los hechos proceden sobre todo de la prensa. La confirmación de casos en brotes no indica, por sí sola, la capacidad del laboratorio clínico de rutina ni el acceso a las pruebas fuera de los laboratorios de referencia. En Guinea-Bisáu se mantiene la dependencia del control de calidad externo.",
       "forca": "emergente",
       "horizonte": "curto",
       "fontes": [
@@ -307,21 +550,36 @@
         {"nome": "AIM, 3 jul. 2026 (notícia)", "url": "https://aimnews.org/2026/07/03/mocambique-dispoe-de-capacidade-para-realizar-ate-300-testes-de-ebola/"}
       ],
       "indicios": [
-        {"data": "2026-07-03", "texto": "Moçambique: capacidade para 300 testes de ébola por dia no laboratório de biologia molecular do INS.", "fonte": "AIM", "url": "https://aimnews.org/2026/07/03/mocambique-dispoe-de-capacidade-para-realizar-ate-300-testes-de-ebola/", "tipo": "notícia"},
-        {"data": "2026-07-04", "texto": "Guiné-Bissau: primeiro caso de mpox confirmado no INASA, com controlo externo no Institut Pasteur de Dakar.", "fonte": "OMS/AFRO", "url": "https://www.afro.who.int/countries/guinea-bissau/news/health-authorities-confirm-mpox-case-guinea-bissau", "tipo": "documento oficial"},
-        {"data": "2026-08-26", "texto": "Cabo Verde: o INSP reforça a vigilância e atualiza o plano de contingência perante o surto de mpox na Guiné-Bissau.", "fonte": "Expresso das Ilhas", "url": "https://expressodasilhas.cv/pais/2026/08/26/instituto-nacional-de-saude-publica-reforca-vigilancia-perante-surto-de-mpox-na-guine-bissau/104285", "tipo": "notícia"},
-        {"data": "2026-09-18", "texto": "Angola: mpox desde abril de 2026, com sequenciação no INIS.", "fonte": "Jornal de Angola", "url": "https://www.pressreader.com/angola/jornal-de-angola/20260918/282187952922433", "tipo": "notícia"}
+        {"data": "2026-07-03", "texto": "Moçambique: capacidade para 300 testes de ébola por dia no laboratório de biologia molecular do INS.", "texto_fr": "Mozambique : capacité de 300 tests Ebola par jour au laboratoire de biologie moléculaire de l’INS.", "texto_en": "Mozambique: capacity for 300 Ebola tests per day at the INS molecular biology laboratory.", "texto_es": "Mozambique: capacidad para 300 pruebas de ébola al día en el laboratorio de biología molecular del INS.", "fonte": "AIM", "url": "https://aimnews.org/2026/07/03/mocambique-dispoe-de-capacidade-para-realizar-ate-300-testes-de-ebola/", "tipo": "notícia"},
+        {"data": "2026-07-04", "texto": "Guiné-Bissau: primeiro caso de mpox confirmado no INASA, com controlo externo no Institut Pasteur de Dakar.", "texto_fr": "Guinée-Bissau : premier cas de mpox confirmé à l’INASA, avec contrôle externe à l’Institut Pasteur de Dakar.", "texto_en": "Guinea-Bissau: first mpox case confirmed at INASA, with external control at the Institut Pasteur de Dakar.", "texto_es": "Guinea-Bisáu: primer caso de mpox confirmado en el INASA, con control externo en el Institut Pasteur de Dakar.", "fonte": "OMS/AFRO", "url": "https://www.afro.who.int/countries/guinea-bissau/news/health-authorities-confirm-mpox-case-guinea-bissau", "tipo": "documento oficial"},
+        {"data": "2026-08-26", "texto": "Cabo Verde: o INSP reforça a vigilância e atualiza o plano de contingência perante o surto de mpox na Guiné-Bissau.", "texto_fr": "Cap-Vert : l’INSP renforce la surveillance et met à jour son plan de contingence face à la flambée de mpox en Guinée-Bissau.", "texto_en": "Cabo Verde: INSP strengthens surveillance and updates its contingency plan in view of the mpox outbreak in Guinea-Bissau.", "texto_es": "Cabo Verde: el INSP refuerza la vigilancia y actualiza el plan de contingencia ante el brote de mpox en Guinea-Bisáu.", "fonte": "Expresso das Ilhas", "url": "https://expressodasilhas.cv/pais/2026/08/26/instituto-nacional-de-saude-publica-reforca-vigilancia-perante-surto-de-mpox-na-guine-bissau/104285", "tipo": "notícia"},
+        {"data": "2026-09-18", "texto": "Angola: mpox desde abril de 2026, com sequenciação no INIS.", "texto_fr": "Angola : mpox depuis avril 2026, avec séquençage à l’INIS.", "texto_en": "Angola: mpox since April 2026, with sequencing at INIS.", "texto_es": "Angola: mpox desde abril de 2026, con secuenciación en el INIS.", "fonte": "Jornal de Angola", "url": "https://www.pressreader.com/angola/jornal-de-angola/20260918/282187952922433", "tipo": "notícia"}
       ]
     },
     {
       "id": "palop-genomica",
       "titulo": "Biologia molecular e sequenciação nos laboratórios de referência",
+      "titulo_fr": "Biologie moléculaire et séquençage dans les laboratoires de référence",
+      "titulo_en": "Molecular biology and sequencing in reference laboratories",
+      "titulo_es": "Biología molecular y secuenciación en los laboratorios de referencia",
       "paises": ["mocambique", "guine-equatorial", "angola"],
       "data": "2026-09",
       "tipo": "Capacidade laboratorial",
+      "tipo_fr": "Capacité de laboratoire",
+      "tipo_en": "Laboratory capacity",
+      "tipo_es": "Capacidad de laboratorio",
       "sinal": "Moçambique adotou o Plano Estratégico da Genómica Integrada (PLAGIM) 2026–2035. Na Guiné Equatorial houve formação em sequenciação molecular de malária e estão projetados laboratórios com vigilância genómica. Em Angola, o INIS usou sequenciação na resposta à mpox.",
+      "sinal_fr": "Le Mozambique a adopté le Plan stratégique de génomique intégrée (PLAGIM) 2026–2035. En Guinée équatoriale, une formation au séquençage moléculaire du paludisme a eu lieu et des laboratoires dotés de surveillance génomique sont en projet. En Angola, l’INIS a utilisé le séquençage dans la riposte à la mpox.",
+      "sinal_en": "Mozambique adopted the Integrated Genomics Strategic Plan (PLAGIM) 2026–2035. In Equatorial Guinea there was training in malaria molecular sequencing and laboratories with genomic surveillance are planned. In Angola, INIS used sequencing in the mpox response.",
+      "sinal_es": "Mozambique adoptó el Plan Estratégico de Genómica Integrada (PLAGIM) 2026–2035. En Guinea Ecuatorial hubo formación en secuenciación molecular de la malaria y están proyectados laboratorios con vigilancia genómica. En Angola, el INIS utilizó secuenciación en la respuesta a la mpox.",
       "leitura": "Do ponto de vista do laboratório clínico, pode indicar investimento em equipamento de biologia molecular e na formação de técnicos nos laboratórios de referência. Poderia reforçar também o diagnóstico molecular de rotina se o equipamento e os técnicos forem partilhados com a rede clínica, o que estes factos não documentam.",
+      "leitura_fr": "Du point de vue du laboratoire clinique, cela pourrait indiquer un investissement dans les équipements de biologie moléculaire et la formation de techniciens dans les laboratoires de référence. Cela pourrait aussi renforcer le diagnostic moléculaire de routine si les équipements et les techniciens étaient partagés avec le réseau clinique, ce que ces faits ne documentent pas.",
+      "leitura_en": "From the clinical laboratory point of view, this may indicate investment in molecular biology equipment and technician training in reference laboratories. It could also strengthen routine molecular diagnostics if the equipment and technicians were shared with the clinical network, which these facts do not document.",
+      "leitura_es": "Desde el punto de vista del laboratorio clínico, podría indicar inversión en equipamiento de biología molecular y en la formación de técnicos en los laboratorios de referencia. Podría reforzar también el diagnóstico molecular de rutina si el equipamiento y los técnicos se compartieran con la red clínica, lo que estos hechos no documentan.",
       "contra": "Só Moçambique tem um instrumento formal; nos outros dois países os indícios são de imprensa e referem-se a atividades e projetos. O objetivo declarado destes instrumentos é a vigilância, não o diagnóstico clínico. As fontes sobre o PLAGIM consultadas para este sinal são secundárias.",
+      "contra_fr": "Seul le Mozambique dispose d’un instrument formel ; dans les deux autres pays, les indices proviennent de la presse et concernent des activités et des projets. L’objectif déclaré de ces instruments est la surveillance, et non le diagnostic clinique. Les sources sur le PLAGIM consultées pour ce signal sont secondaires.",
+      "contra_en": "Only Mozambique has a formal instrument; in the other two countries the evidence comes from the press and concerns activities and projects. The stated aim of these instruments is surveillance, not clinical diagnosis. The sources on PLAGIM consulted for this signal are secondary.",
+      "contra_es": "Solo Mozambique tiene un instrumento formal; en los otros dos países los indicios son de prensa y se refieren a actividades y proyectos. El objetivo declarado de estos instrumentos es la vigilancia, no el diagnóstico clínico. Las fuentes sobre el PLAGIM consultadas para esta señal son secundarias.",
       "forca": "emergente",
       "horizonte": "medio",
       "fontes": [
@@ -330,20 +588,35 @@
         {"nome": "Rádio Zango 8000, set. 2026 (notícia)", "url": "https://www.radiozango8000.com/2026/09/inis-reforca-resposta-de-angola-as.html"}
       ],
       "indicios": [
-        {"data": "2025-11", "texto": "Moçambique: lançamento do PLAGIM 2026–2035 pelo INS.", "fonte": "GenPath Africa", "url": "https://www.genpath-africa.org/news/blog/mozambique-integrated-genomics-plan", "tipo": "análise"},
-        {"data": "2026-08-05", "texto": "Guiné Equatorial: formação em sequenciação molecular de malária; laboratórios com vigilância genómica projetados.", "fonte": "Ahora EG", "url": "https://ahoraeg.com/politica/2026/08/05/el-ministerio-de-sanidad-fortalece-la-capacidad-nacional-para-mejorar-la-vigilancia-molecular-del-paludismo/", "tipo": "notícia"},
-        {"data": "2026-09", "texto": "Angola: sequenciação usada pelo INIS na resposta à mpox.", "fonte": "Rádio Zango 8000", "url": "https://www.radiozango8000.com/2026/09/inis-reforca-resposta-de-angola-as.html", "tipo": "notícia"}
+        {"data": "2025-11", "texto": "Moçambique: lançamento do PLAGIM 2026–2035 pelo INS.", "texto_fr": "Mozambique : lancement du PLAGIM 2026–2035 par l’INS.", "texto_en": "Mozambique: launch of PLAGIM 2026–2035 by INS.", "texto_es": "Mozambique: lanzamiento del PLAGIM 2026–2035 por el INS.", "fonte": "GenPath Africa", "url": "https://www.genpath-africa.org/news/blog/mozambique-integrated-genomics-plan", "tipo": "análise"},
+        {"data": "2026-08-05", "texto": "Guiné Equatorial: formação em sequenciação molecular de malária; laboratórios com vigilância genómica projetados.", "texto_fr": "Guinée équatoriale : formation au séquençage moléculaire du paludisme ; laboratoires dotés de surveillance génomique en projet.", "texto_en": "Equatorial Guinea: training in malaria molecular sequencing; laboratories with genomic surveillance planned.", "texto_es": "Guinea Ecuatorial: formación en secuenciación molecular de la malaria; laboratorios con vigilancia genómica proyectados.", "fonte": "Ahora EG", "url": "https://ahoraeg.com/politica/2026/08/05/el-ministerio-de-sanidad-fortalece-la-capacidad-nacional-para-mejorar-la-vigilancia-molecular-del-paludismo/", "tipo": "notícia"},
+        {"data": "2026-09", "texto": "Angola: sequenciação usada pelo INIS na resposta à mpox.", "texto_fr": "Angola : séquençage utilisé par l’INIS dans la riposte à la mpox.", "texto_en": "Angola: sequencing used by INIS in the mpox response.", "texto_es": "Angola: secuenciación utilizada por el INIS en la respuesta a la mpox.", "fonte": "Rádio Zango 8000", "url": "https://www.radiozango8000.com/2026/09/inis-reforca-resposta-de-angola-as.html", "tipo": "notícia"}
       ]
     },
     {
       "id": "cv-ram-laboratorial",
       "titulo": "Microbiologia clínica e antibiograma em Cabo Verde",
+      "titulo_fr": "Microbiologie clinique et antibiogramme au Cap-Vert",
+      "titulo_en": "Clinical microbiology and susceptibility testing in Cabo Verde",
+      "titulo_es": "Microbiología clínica y antibiograma en Cabo Verde",
       "paises": ["cabo-verde"],
       "data": "2026-06-15",
       "tipo": "Capacidade laboratorial",
+      "tipo_fr": "Capacité de laboratoire",
+      "tipo_en": "Laboratory capacity",
+      "tipo_es": "Capacidad de laboratorio",
       "sinal": "O INSP produziu uma carta microbiológica (2023/24) e reporta resistência à penicilina. O projeto PREPARA-M.CV, financiado pela Fundação Calouste Gulbenkian (179 920 EUR) e executado pela Universidade de Cabo Verde, pelo INSP, pelo Hospital Universitário Agostinho Neto e pelo IHMT-NOVA, inclui vigilância laboratorial da resistência antimicrobiana em crianças.",
+      "sinal_fr": "L’INSP a produit une carte microbiologique (2023/24) et fait état d’une résistance à la pénicilline. Le projet PREPARA-M.CV, financé par la Fondation Calouste Gulbenkian (179 920 EUR) et mis en œuvre par l’Université du Cap-Vert, l’INSP, l’Hôpital universitaire Agostinho Neto et l’IHMT-NOVA, comprend une surveillance de laboratoire de la résistance aux antimicrobiens chez les enfants.",
+      "sinal_en": "INSP produced a microbiological map (2023/24) and reports penicillin resistance. The PREPARA-M.CV project, funded by the Calouste Gulbenkian Foundation (EUR 179,920) and implemented by the University of Cabo Verde, INSP, Agostinho Neto University Hospital and IHMT-NOVA, includes laboratory surveillance of antimicrobial resistance in children.",
+      "sinal_es": "El INSP elaboró un mapa microbiológico (2023/24) y notifica resistencia a la penicilina. El proyecto PREPARA-M.CV, financiado por la Fundación Calouste Gulbenkian (179 920 EUR) y ejecutado por la Universidad de Cabo Verde, el INSP, el Hospital Universitario Agostinho Neto y el IHMT-NOVA, incluye vigilancia de laboratorio de la resistencia a los antimicrobianos en niños.",
       "leitura": "Para o laboratório clínico, pode indicar capacidade de cultura e antibiograma em uso, que sustenta a carta microbiológica e a escolha de antibióticos. Com um hospital universitário entre os executores, o projeto PREPARA-M.CV pode vir a reforçar a microbiologia clínica hospitalar.",
+      "leitura_fr": "Pour le laboratoire clinique, cela pourrait indiquer une capacité de culture et d’antibiogramme en usage, qui sous-tend la carte microbiologique et le choix des antibiotiques. Avec un hôpital universitaire parmi les partenaires d’exécution, le projet PREPARA-M.CV pourrait renforcer la microbiologie clinique hospitalière.",
+      "leitura_en": "For the clinical laboratory, this may indicate culture and susceptibility testing capacity in use, underpinning the microbiological map and the choice of antibiotics. With a university hospital among the implementers, the PREPARA-M.CV project could strengthen hospital clinical microbiology.",
+      "leitura_es": "Para el laboratorio clínico, podría indicar capacidad de cultivo y antibiograma en uso, que sustenta el mapa microbiológico y la elección de antibióticos. Con un hospital universitario entre los ejecutores, el proyecto PREPARA-M.CV podría reforzar la microbiología clínica hospitalaria.",
       "contra": "Trata-se de um projeto de investigação com financiamento externo e duração limitada. As fontes são de imprensa e institucionais.",
+      "contra_fr": "Il s’agit d’un projet de recherche à financement extérieur et de durée limitée. Les sources sont des articles de presse et des sources institutionnelles.",
+      "contra_en": "This is a research project with external funding and a limited duration. The sources are press and institutional.",
+      "contra_es": "Se trata de un proyecto de investigación con financiación externa y duración limitada. Las fuentes son de prensa e institucionales.",
       "forca": "emergente",
       "horizonte": "curto",
       "horizonte_fim": "medio",
@@ -353,20 +626,35 @@
         {"nome": "Forbes África Lusófona, 15 jun. 2026 (notícia)", "url": "https://forbesafricalusofona.com/uni-cv-lanca-projecto-de-resistencia-aos-antibioticos-nas-criancas-cabo-verdianas/"}
       ],
       "indicios": [
-        {"data": "2026-02-19", "texto": "O INSP refere uma carta microbiológica (2023/24) e resistência à penicilina.", "fonte": "Expresso das Ilhas", "url": "https://expressodasilhas.cv/pais/2026/02/19/cabo-verde-tem-constatado-resistencia-a-penicilina-presidente-do-insp/101491", "tipo": "notícia"},
-        {"data": "2026-03-10", "texto": "O IHMT-NOVA integra o consórcio do projeto PREPARA-M.CV.", "fonte": "IHMT-NOVA", "url": "https://www.ihmt.unl.pt/ihmt-nova-integra-consorcio-internacional-para-estudar-infecoes-respiratorias-pediatricas-e-resistencia-antimicrobiana-em-cabo-verde/", "tipo": "notícia"},
-        {"data": "2026-06-15", "texto": "Lançamento do PREPARA-M.CV pela Uni-CV, com financiamento Gulbenkian de 179 920 EUR.", "fonte": "Forbes África Lusófona", "url": "https://forbesafricalusofona.com/uni-cv-lanca-projecto-de-resistencia-aos-antibioticos-nas-criancas-cabo-verdianas/", "tipo": "notícia"}
+        {"data": "2026-02-19", "texto": "O INSP refere uma carta microbiológica (2023/24) e resistência à penicilina.", "texto_fr": "L’INSP mentionne une carte microbiologique (2023/24) et une résistance à la pénicilline.", "texto_en": "INSP refers to a microbiological map (2023/24) and penicillin resistance.", "texto_es": "El INSP menciona un mapa microbiológico (2023/24) y resistencia a la penicilina.", "fonte": "Expresso das Ilhas", "url": "https://expressodasilhas.cv/pais/2026/02/19/cabo-verde-tem-constatado-resistencia-a-penicilina-presidente-do-insp/101491", "tipo": "notícia"},
+        {"data": "2026-03-10", "texto": "O IHMT-NOVA integra o consórcio do projeto PREPARA-M.CV.", "texto_fr": "L’IHMT-NOVA fait partie du consortium du projet PREPARA-M.CV.", "texto_en": "IHMT-NOVA is part of the PREPARA-M.CV project consortium.", "texto_es": "El IHMT-NOVA forma parte del consorcio del proyecto PREPARA-M.CV.", "fonte": "IHMT-NOVA", "url": "https://www.ihmt.unl.pt/ihmt-nova-integra-consorcio-internacional-para-estudar-infecoes-respiratorias-pediatricas-e-resistencia-antimicrobiana-em-cabo-verde/", "tipo": "notícia"},
+        {"data": "2026-06-15", "texto": "Lançamento do PREPARA-M.CV pela Uni-CV, com financiamento Gulbenkian de 179 920 EUR.", "texto_fr": "Lancement du PREPARA-M.CV par l’Uni-CV, avec un financement Gulbenkian de 179 920 EUR.", "texto_en": "Launch of PREPARA-M.CV by Uni-CV, with Gulbenkian funding of EUR 179,920.", "texto_es": "Lanzamiento del PREPARA-M.CV por la Uni-CV, con financiación Gulbenkian de 179 920 EUR.", "fonte": "Forbes África Lusófona", "url": "https://forbesafricalusofona.com/uni-cv-lanca-projecto-de-resistencia-aos-antibioticos-nas-criancas-cabo-verdianas/", "tipo": "notícia"}
       ]
     },
     {
       "id": "regional-regulacao-diagnosticos",
       "titulo": "A regulação de dispositivos de diagnóstico in vitro ganha estratégia regional",
+      "titulo_fr": "La réglementation des dispositifs de diagnostic in vitro se dote d’une stratégie régionale",
+      "titulo_en": "Regulation of in vitro diagnostic devices gains a regional strategy",
+      "titulo_es": "La regulación de los dispositivos de diagnóstico in vitro gana una estrategia regional",
       "paises": ["angola", "cabo-verde", "guine-bissau", "guine-equatorial", "mocambique", "sao-tome"],
       "data": "2026-08-26",
       "tipo": "Enquadramento regional",
+      "tipo_fr": "Cadre régional",
+      "tipo_en": "Regional framework",
+      "tipo_es": "Marco regional",
       "sinal": "O Comité Regional da OMS para África adotou a 26 de agosto de 2026 (Resolução AFR/RC76/R4) a estratégia regional de regulação de produtos médicos 2026–2035 (AFR/RC76/7), que abrange os dispositivos de diagnóstico e os laboratórios nacionais de controlo de qualidade.",
+      "sinal_fr": "Le Comité régional de l’OMS pour l’Afrique a adopté le 26 août 2026 (Résolution AFR/RC76/R4) la stratégie régionale de réglementation des produits médicaux 2026–2035 (AFR/RC76/7), qui couvre les dispositifs de diagnostic et les laboratoires nationaux de contrôle de la qualité.",
+      "sinal_en": "On 26 August 2026 the WHO Regional Committee for Africa adopted (Resolution AFR/RC76/R4) the regional strategy on the regulation of medical products 2026–2035 (AFR/RC76/7), which covers diagnostic devices and national quality control laboratories.",
+      "sinal_es": "El Comité Regional de la OMS para África adoptó el 26 de agosto de 2026 (Resolución AFR/RC76/R4) la estrategia regional de regulación de productos médicos 2026–2035 (AFR/RC76/7), que abarca los dispositivos de diagnóstico y los laboratorios nacionales de control de calidad.",
       "leitura": "Para o laboratório clínico, pode vir a enquadrar o controlo da qualidade dos testes e reagentes usados pelos laboratórios nos PALOP.",
+      "leitura_fr": "Pour le laboratoire clinique, cela pourrait encadrer à terme le contrôle de la qualité des tests et réactifs utilisés par les laboratoires dans les PALOP.",
+      "leitura_en": "For the clinical laboratory, this could come to frame the quality control of tests and reagents used by laboratories in the PALOP countries.",
+      "leitura_es": "Para el laboratorio clínico, podría llegar a enmarcar el control de la calidad de las pruebas y reactivos utilizados por los laboratorios en los PALOP.",
       "contra": "A tradução nacional nos PALOP ainda não está documentada. Uma estratégia regional não obriga, por si, a medidas nacionais.",
+      "contra_fr": "La transposition nationale dans les PALOP n’est pas encore documentée. Une stratégie régionale n’impose pas, à elle seule, de mesures nationales.",
+      "contra_en": "National uptake in the PALOP countries is not yet documented. A regional strategy does not, on its own, require national measures.",
+      "contra_es": "La traslación nacional en los PALOP aún no está documentada. Una estrategia regional no obliga, por sí sola, a medidas nacionales.",
       "forca": "fraco",
       "horizonte": "medio",
       "horizonte_fim": "longo",
@@ -374,7 +662,7 @@
         {"nome": "OMS/AFRO, AFR/RC76/7", "url": "https://www.afro.who.int/sites/default/files/2026-07/AFR-RC76-7%20Regional%20strategy%20on%20regulation%20of%20medical%20products%20in%20the%20African%20Region.pdf"}
       ],
       "indicios": [
-        {"data": "2026-08-26", "texto": "Adoção da estratégia regional de regulação de produtos médicos 2026–2035 (Resolução AFR/RC76/R4).", "fonte": "OMS/AFRO, AFR/RC76/7", "url": "https://www.afro.who.int/sites/default/files/2026-07/AFR-RC76-7%20Regional%20strategy%20on%20regulation%20of%20medical%20products%20in%20the%20African%20Region.pdf", "tipo": "documento oficial"}
+        {"data": "2026-08-26", "texto": "Adoção da estratégia regional de regulação de produtos médicos 2026–2035 (Resolução AFR/RC76/R4).", "texto_fr": "Adoption de la stratégie régionale de réglementation des produits médicaux 2026–2035 (Résolution AFR/RC76/R4).", "texto_en": "Adoption of the regional strategy on the regulation of medical products 2026–2035 (Resolution AFR/RC76/R4).", "texto_es": "Adopción de la estrategia regional de regulación de productos médicos 2026–2035 (Resolución AFR/RC76/R4).", "fonte": "OMS/AFRO, AFR/RC76/7", "url": "https://www.afro.who.int/sites/default/files/2026-07/AFR-RC76-7%20Regional%20strategy%20on%20regulation%20of%20medical%20products%20in%20the%20African%20Region.pdf", "tipo": "documento oficial"}
       ]
     }
   ]

@@ -8,13 +8,55 @@
     "mocambique": "Nova estratégia laboratorial 2026–2035",
     "sao-tome": "Primeiro laboratório de anatomia patológica (2026)"
   },
+  "destaques_fr": {
+    "angola": "Plan stratégique national des laboratoires 2024–2028",
+    "cabo-verde": "Réseau national de laboratoires sans instrument propre publié",
+    "guine-bissau": "Plan du réseau de laboratoires 2023–2028",
+    "guine-equatorial": "Politique nationale des laboratoires en préparation",
+    "mocambique": "Nouvelle stratégie de laboratoire 2026–2035",
+    "sao-tome": "Premier laboratoire d’anatomopathologie (2026)"
+  },
+  "destaques_en": {
+    "angola": "National Laboratory Strategic Plan 2024–2028",
+    "cabo-verde": "National Laboratory Network with no published instrument of its own",
+    "guine-bissau": "Laboratory network plan 2023–2028",
+    "guine-equatorial": "National Laboratory Policy in preparation",
+    "mocambique": "New laboratory strategy 2026–2035",
+    "sao-tome": "First anatomical pathology laboratory (2026)"
+  },
+  "destaques_es": {
+    "angola": "Plan Estratégico Nacional de Laboratorios 2024–2028",
+    "cabo-verde": "Red Nacional de Laboratorios sin instrumento propio publicado",
+    "guine-bissau": "Plan de la red de laboratorios 2023–2028",
+    "guine-equatorial": "Política Nacional de Laboratorios en preparación",
+    "mocambique": "Nueva estrategia de laboratorio 2026–2035",
+    "sao-tome": "Primer laboratorio de anatomía patológica (2026)"
+  },
   "novidades": {
     "data": "2026-12-07",
     "mes": "dezembro",
+    "mes_fr": "décembre",
+    "mes_en": "December",
+    "mes_es": "diciembre",
     "itens": [
       "Sinais: 6 novos e 11 revistos, incluindo os acordos de saúde com os EUA e o ciclo GC8 do Fundo Global.",
       "Registo: 4 documentos novos, entre eles os memorandos de saúde EUA–Moçambique e EUA–Angola.",
       "Atores: 6 atores novos e 18 ligações novas, incluindo Gavi, FHI 360 e GenPath Africa."
+    ],
+    "itens_fr": [
+      "Signaux : 6 nouveaux et 11 révisés, dont les accords de santé avec les États-Unis et le cycle GC8 du Fonds mondial.",
+      "Registre : 4 nouveaux documents, dont les mémorandums de santé États-Unis–Mozambique et États-Unis–Angola.",
+      "Acteurs : 6 nouveaux acteurs et 18 nouveaux liens, dont Gavi, FHI 360 et GenPath Africa."
+    ],
+    "itens_en": [
+      "Signals: 6 new and 11 revised, including the health agreements with the US and the Global Fund GC8 cycle.",
+      "Register: 4 new documents, including the US–Mozambique and US–Angola health memoranda.",
+      "Actors: 6 new actors and 18 new links, including Gavi, FHI 360 and GenPath Africa."
+    ],
+    "itens_es": [
+      "Señales: 6 nuevas y 11 revisadas, entre ellas los acuerdos de salud con EE. UU. y el ciclo GC8 del Fondo Mundial.",
+      "Registro: 4 documentos nuevos, entre ellos los memorandos de salud EE. UU.–Mozambique y EE. UU.–Angola.",
+      "Actores: 6 actores nuevos y 18 vínculos nuevos, entre ellos Gavi, FHI 360 y GenPath Africa."
     ]
   },
   "mapa": {

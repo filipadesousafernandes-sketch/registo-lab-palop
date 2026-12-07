@@ -6,7 +6,7 @@
   "scripts": {
     "build": "node scripts/construir.mjs",
     "mapa": "node scripts/gerar-mapa.mjs",
-    "verificar": "node scripts/verificar-atores.mjs && node scripts/verificar-sistemas.mjs && node scripts/verificar-inicio.mjs && node scripts/verificar-radar.mjs"
+    "verificar": "node scripts/verificar-atores.mjs && node scripts/verificar-sistemas.mjs && node scripts/verificar-inicio.mjs && node scripts/verificar-radar.mjs && node scripts/verificar-linguas.mjs"
   },
   "devDependencies": {
     "d3-geo": "^3.1.0",

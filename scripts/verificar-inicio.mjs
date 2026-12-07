@@ -11,8 +11,8 @@ const ler = f => JSON.parse(readFileSync('data/' + f, 'utf8'));
 const P = ler('paises.json'), AT = ler('atores.json'), SN = ler('sinais.json'), SY = ler('sistemas.json'), SITE = ler('site.json');
 const BASE = process.argv[2] || pathToFileURL(resolve('dist/index.html')).href;
 const REV = (readFileSync('src/template.html', 'utf8').match(/const REV='(\d{4}-\d{2}-\d{2})'/) || [])[1];
-const MES = ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
-const longa = s => { const [a, m, d] = s.split('-'); return `${+d} ${MES[m - 1]} ${a}`; };
+const MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const longa = s => { const [a, m, d] = s.split('-'); return `${+d} de ${MES[m - 1]} de ${a}`; };
 
 let n = 0;
 const dif = [];

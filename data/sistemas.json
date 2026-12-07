@@ -1,24 +1,39 @@
 {
  "revisto": "2026-12-07",
  "nota": "Organização dos cuidados segundo documentação pública. Indicadores de financiamento, contexto e carga de doença de bases internacionais, com o ano de cada valor. Estimativas modeladas, não registos administrativos. As etiquetas de laboratório marcadas como não confirmadas aguardam fonte específica (por exemplo, o plano da rede de laboratórios).",
+ "nota_fr": "Organisation des soins selon la documentation publique. Indicateurs de financement, de contexte et de charge de morbidité issus de bases internationales, avec l’année de chaque valeur. Estimations modélisées, et non registres administratifs. Les étiquettes de laboratoire marquées comme non confirmées attendent une source spécifique (par exemple, le plan du réseau de laboratoires).",
+ "nota_en": "Organisation of care according to public documentation. Financing, context and burden of disease indicators from international databases, with the year of each value. Modelled estimates, not administrative records. Laboratory tags marked as unconfirmed await a specific source (for example, the laboratory network plan).",
+ "nota_es": "Organización de la atención según documentación pública. Indicadores de financiación, contexto y carga de enfermedad de bases internacionales, con el año de cada valor. Estimaciones modelizadas, no registros administrativos. Las etiquetas de laboratorio marcadas como no confirmadas esperan una fuente específica (por ejemplo, el plan de la red de laboratorios).",
  "fontes_indicadores": {
   "financiamento": {
    "nome": "OMS, Global Health Expenditure Database (via Banco Mundial, WDI, atualização de 11 nov. 2026)",
+   "nome_fr": "OMS, Global Health Expenditure Database (via Banque mondiale, WDI, mise à jour du 11 novembre 2026)",
+   "nome_en": "WHO, Global Health Expenditure Database (via World Bank, WDI, update of 11 November 2026)",
+   "nome_es": "OMS, Global Health Expenditure Database (vía Banco Mundial, WDI, actualización del 11 de noviembre de 2026)",
    "url": "https://api.worldbank.org/v2/country/AGO;CPV;GNB;GNQ;MOZ;STP/indicator/SH.XPD.CHEX.PC.CD;SH.XPD.CHEX.GD.ZS;SH.XPD.GHED.CH.ZS;SH.XPD.EHEX.CH.ZS;SH.XPD.OOPC.CH.ZS?source=2&format=json&date=2023",
    "ano": 2023
   },
   "contexto": {
    "nome": "Banco Mundial, WDI (esperança de vida; mortalidade < 5 anos, UN IGME; população)",
+   "nome_fr": "Banque mondiale, WDI (espérance de vie ; mortalité des moins de 5 ans, UN IGME ; population)",
+   "nome_en": "World Bank, WDI (life expectancy; under-five mortality, UN IGME; population)",
+   "nome_es": "Banco Mundial, WDI (esperanza de vida; mortalidad de menores de 5 años, UN IGME; población)",
    "url": "https://data.worldbank.org/",
    "ano": 2024
   },
   "uhc": {
    "nome": "OMS, Global Health Observatory, índice de cobertura de serviços de CUS (UHC_INDEX_REPORTED)",
+   "nome_fr": "OMS, Observatoire mondial de la santé, indice de couverture des services de la CSU (UHC_INDEX_REPORTED)",
+   "nome_en": "WHO, Global Health Observatory, UHC service coverage index (UHC_INDEX_REPORTED)",
+   "nome_es": "OMS, Observatorio Mundial de la Salud, índice de cobertura de servicios de la CSU (UHC_INDEX_REPORTED)",
    "url": "https://ghoapi.azureedge.net/api/UHC_INDEX_REPORTED",
    "ano": 2023
   },
   "dalys": {
    "nome": "IHME, Global Burden of Disease 2023, perfis de país (DALYs, todas as idades). Uso não comercial com citação.",
+   "nome_fr": "IHME, Global Burden of Disease 2023, profils de pays (AVCI, tous âges). Usage non commercial avec citation.",
+   "nome_en": "IHME, Global Burden of Disease 2023, country profiles (DALYs, all ages). Non-commercial use with citation.",
+   "nome_es": "IHME, Global Burden of Disease 2023, perfiles de país (AVAD, todas las edades). Uso no comercial con cita.",
    "url": "https://www.healthdata.org/research-analysis/health-by-location/profiles",
    "ano": 2023
   }
@@ -43,45 +58,117 @@
    "niveis": [
     {
      "nivel": "Terciário",
+     "nivel_fr": "Tertiaire",
+     "nivel_en": "Tertiary",
+     "nivel_es": "Terciario",
      "descricao": "Rede hospitalar diferenciada: o Complexo Hospitalar Nacional, com os hospitais centrais e os estabelecimentos especializados de referência nacional.",
+     "descricao_fr": "Réseau hospitalier spécialisé : le Complexe hospitalier national, avec les hôpitaux centraux et les établissements spécialisés de référence nationale.",
+     "descricao_en": "Specialised hospital network: the National Hospital Complex, with the central hospitals and specialised national referral facilities.",
+     "descricao_es": "Red hospitalaria diferenciada: el Complejo Hospitalario Nacional, con los hospitales centrales y los establecimientos especializados de referencia nacional.",
      "estruturas": [
       "Hospitais centrais",
       "Estabelecimentos e serviços especializados de referência nacional",
       "INIS — Instituto Nacional de Investigação em Saúde",
       "CECOMA — central de compras de medicamentos e meios médicos"
      ],
+     "estruturas_fr": [
+      "Hôpitaux centraux",
+      "Établissements et services spécialisés de référence nationale",
+      "INIS — Institut national de recherche en santé",
+      "CECOMA — centrale d’achat de médicaments et de fournitures médicales"
+     ],
+     "estruturas_en": [
+      "Central hospitals",
+      "Specialised national referral facilities and services",
+      "INIS — National Institute for Health Research",
+      "CECOMA — central medical stores for medicines and medical supplies"
+     ],
+     "estruturas_es": [
+      "Hospitales centrales",
+      "Establecimientos y servicios especializados de referencia nacional",
+      "INIS — Instituto Nacional de Investigación en Salud",
+      "CECOMA — central de compras de medicamentos y suministros médicos"
+     ],
      "laboratorio": [
       {
        "t": "INIS — laboratórios nacionais de referência",
+       "t_fr": "INIS — laboratoires nationaux de référence",
+       "t_en": "INIS — national reference laboratories",
+       "t_es": "INIS — laboratorios nacionales de referencia",
        "confirmado": 1
       }
      ]
     },
     {
      "nivel": "Secundário",
+     "nivel_fr": "Secondaire",
+     "nivel_en": "Secondary",
+     "nivel_es": "Secundario",
      "descricao": "Rede hospitalar polivalente, de âmbito provincial: hospitais gerais (o hospital geral é o hospital provincial nas províncias com uma só região sanitária).",
+     "descricao_fr": "Réseau hospitalier polyvalent, de niveau provincial : hôpitaux généraux (l’hôpital général est l’hôpital provincial dans les provinces comptant une seule région sanitaire).",
+     "descricao_en": "General hospital network, at provincial level: general hospitals (the general hospital is the provincial hospital in provinces with a single health region).",
+     "descricao_es": "Red hospitalaria polivalente, de ámbito provincial: hospitales generales (el hospital general es el hospital provincial en las provincias con una sola región sanitaria).",
      "estruturas": [
       "Hospitais gerais / hospitais provinciais",
       "Regiões sanitárias (coincidem com as províncias)"
      ],
+     "estruturas_fr": [
+      "Hôpitaux généraux / hôpitaux provinciaux",
+      "Régions sanitaires (coïncident avec les provinces)"
+     ],
+     "estruturas_en": [
+      "General hospitals / provincial hospitals",
+      "Health regions (coinciding with the provinces)"
+     ],
+     "estruturas_es": [
+      "Hospitales generales / hospitales provinciales",
+      "Regiones sanitarias (coinciden con las provincias)"
+     ],
      "laboratorio": [
       {
        "t": "Laboratórios dos hospitais gerais",
+       "t_fr": "Laboratoires des hôpitaux généraux",
+       "t_en": "General hospital laboratories",
+       "t_es": "Laboratorios de los hospitales generales",
        "confirmado": 0
       }
      ]
     },
     {
      "nivel": "Primário",
+     "nivel_fr": "Primaire",
+     "nivel_en": "Primary",
+     "nivel_es": "Primario",
      "descricao": "Rede de cuidados primários, organizada por área de saúde, que tende a coincidir com o município.",
+     "descricao_fr": "Réseau de soins primaires, organisé par aire de santé, qui tend à coïncider avec la commune.",
+     "descricao_en": "Primary care network, organised by health area, which tends to coincide with the municipality.",
+     "descricao_es": "Red de atención primaria, organizada por área de salud, que tiende a coincidir con el municipio.",
      "estruturas": [
       "Centros de saúde de referência / hospitais municipais",
       "Centros de saúde",
       "Postos de saúde"
      ],
+     "estruturas_fr": [
+      "Centres de santé de référence / hôpitaux municipaux",
+      "Centres de santé",
+      "Postes de santé"
+     ],
+     "estruturas_en": [
+      "Referral health centres / municipal hospitals",
+      "Health centres",
+      "Health posts"
+     ],
+     "estruturas_es": [
+      "Centros de salud de referencia / hospitales municipales",
+      "Centros de salud",
+      "Puestos de salud"
+     ],
      "laboratorio": [
       {
        "t": "Laboratórios municipais e testes rápidos",
+       "t_fr": "Laboratoires municipaux et tests rapides",
+       "t_en": "Municipal laboratories and rapid tests",
+       "t_es": "Laboratorios municipales y pruebas rápidas",
        "confirmado": 0
       }
      ]
@@ -105,26 +192,41 @@
    "dalys_2023": [
     {
      "causa": "Doenças neonatais",
+     "causa_fr": "Affections néonatales",
+     "causa_en": "Neonatal disorders",
+     "causa_es": "Trastornos neonatales",
      "dalys": 1870064,
      "grupo": "transmissíveis, maternas, neonatais e nutricionais"
     },
     {
      "causa": "Acidentes rodoviários",
+     "causa_fr": "Accidents de la route",
+     "causa_en": "Road injuries",
+     "causa_es": "Accidentes de tráfico",
      "dalys": 1391144,
      "grupo": "lesões"
     },
     {
      "causa": "Infeções respiratórias inferiores",
+     "causa_fr": "Infections des voies respiratoires inférieures",
+     "causa_en": "Lower respiratory infections",
+     "causa_es": "Infecciones respiratorias de las vías inferiores",
      "dalys": 1116841,
      "grupo": "transmissíveis, maternas, neonatais e nutricionais"
     },
     {
      "causa": "Malária",
+     "causa_fr": "Paludisme",
+     "causa_en": "Malaria",
+     "causa_es": "Malaria",
      "dalys": 1108687,
      "grupo": "transmissíveis, maternas, neonatais e nutricionais"
     },
     {
      "causa": "VIH/SIDA",
+     "causa_fr": "VIH/sida",
+     "causa_en": "HIV/AIDS",
+     "causa_es": "VIH/sida",
      "dalys": 1097877,
      "grupo": "transmissíveis, maternas, neonatais e nutricionais"
     }
@@ -150,57 +252,144 @@
    "niveis": [
     {
      "nivel": "Central",
+     "nivel_fr": "Central",
+     "nivel_en": "Central",
+     "nivel_es": "Central",
      "descricao": "Hospitais centrais e instituições nacionais; a Carta Sanitária 2025 prevê um Hospital Nacional.",
+     "descricao_fr": "Hôpitaux centraux et institutions nationales ; la Carte sanitaire 2025 prévoit un Hôpital national.",
+     "descricao_en": "Central hospitals and national institutions; the 2025 Health Map foresees a National Hospital.",
+     "descricao_es": "Hospitales centrales e instituciones nacionales; el Mapa Sanitario 2025 prevé un Hospital Nacional.",
      "estruturas": [
       "Hospital Dr. Agostinho Neto (Praia)",
       "Hospital Dr. Baptista de Sousa (Mindelo)",
       "INSP — Instituto Nacional de Saúde Pública"
      ],
+     "estruturas_fr": [
+      "Hôpital Dr. Agostinho Neto (Praia)",
+      "Hôpital Dr. Baptista de Sousa (Mindelo)",
+      "INSP — Institut national de santé publique"
+     ],
+     "estruturas_en": [
+      "Dr. Agostinho Neto Hospital (Praia)",
+      "Dr. Baptista de Sousa Hospital (Mindelo)",
+      "INSP — National Public Health Institute"
+     ],
+     "estruturas_es": [
+      "Hospital Dr. Agostinho Neto (Praia)",
+      "Hospital Dr. Baptista de Sousa (Mindelo)",
+      "INSP — Instituto Nacional de Salud Pública"
+     ],
      "laboratorio": [
       {
        "t": "INSP — coordena a Rede Nacional de Laboratórios",
+       "t_fr": "INSP — coordonne le Réseau national de laboratoires",
+       "t_en": "INSP — coordinates the National Laboratory Network",
+       "t_es": "INSP — coordina la Red Nacional de Laboratorios",
        "confirmado": 1
       }
      ]
     },
     {
      "nivel": "Regional",
+     "nivel_fr": "Régional",
+     "nivel_en": "Regional",
+     "nivel_es": "Regional",
      "descricao": "Regiões sanitárias e hospitais regionais, como unidades de planeamento territorial.",
+     "descricao_fr": "Régions sanitaires et hôpitaux régionaux, comme unités de planification territoriale.",
+     "descricao_en": "Health regions and regional hospitals, as territorial planning units.",
+     "descricao_es": "Regiones sanitarias y hospitales regionales, como unidades de planificación territorial.",
      "estruturas": [
       "Regiões sanitárias",
       "Hospitais regionais (por exemplo, Santa Rita Vieira, São Francisco de Assis)"
      ],
+     "estruturas_fr": [
+      "Régions sanitaires",
+      "Hôpitaux régionaux (par exemple, Santa Rita Vieira, São Francisco de Assis)"
+     ],
+     "estruturas_en": [
+      "Health regions",
+      "Regional hospitals (for example, Santa Rita Vieira, São Francisco de Assis)"
+     ],
+     "estruturas_es": [
+      "Regiones sanitarias",
+      "Hospitales regionales (por ejemplo, Santa Rita Vieira, São Francisco de Assis)"
+     ],
      "laboratorio": [
       {
        "t": "Laboratórios dos hospitais regionais",
+       "t_fr": "Laboratoires des hôpitaux régionaux",
+       "t_en": "Regional hospital laboratories",
+       "t_es": "Laboratorios de los hospitales regionales",
        "confirmado": 0
       }
      ]
     },
     {
      "nivel": "Local",
+     "nivel_fr": "Local",
+     "nivel_en": "Local",
+     "nivel_es": "Local",
      "descricao": "Delegacias de saúde por concelho ou ilha.",
+     "descricao_fr": "Délégations de santé par commune ou île.",
+     "descricao_en": "Health delegations by municipality or island.",
+     "descricao_es": "Delegaciones de salud por municipio o isla.",
      "estruturas": [
       "Delegacias de saúde",
       "Centros de saúde"
      ],
+     "estruturas_fr": [
+      "Délégations de santé",
+      "Centres de santé"
+     ],
+     "estruturas_en": [
+      "Health delegations",
+      "Health centres"
+     ],
+     "estruturas_es": [
+      "Delegaciones de salud",
+      "Centros de salud"
+     ],
      "laboratorio": [
       {
        "t": "Laboratórios dos centros de saúde",
+       "t_fr": "Laboratoires des centres de santé",
+       "t_en": "Health centre laboratories",
+       "t_es": "Laboratorios de los centros de salud",
        "confirmado": 0
       }
      ]
     },
     {
      "nivel": "Comunitário",
+     "nivel_fr": "Communautaire",
+     "nivel_en": "Community",
+     "nivel_es": "Comunitario",
      "descricao": "Unidades periféricas de proximidade.",
+     "descricao_fr": "Unités périphériques de proximité.",
+     "descricao_en": "Peripheral local units.",
+     "descricao_es": "Unidades periféricas de proximidad.",
      "estruturas": [
       "Postos sanitários",
       "Unidades sanitárias de base"
      ],
+     "estruturas_fr": [
+      "Postes sanitaires",
+      "Unités sanitaires de base"
+     ],
+     "estruturas_en": [
+      "Health posts",
+      "Basic health units"
+     ],
+     "estruturas_es": [
+      "Puestos sanitarios",
+      "Unidades sanitarias básicas"
+     ],
      "laboratorio": [
       {
        "t": "Colheita e envio de amostras",
+       "t_fr": "Prélèvement et envoi des échantillons",
+       "t_en": "Specimen collection and referral",
+       "t_es": "Toma y envío de muestras",
        "confirmado": 0
       }
      ]
@@ -224,26 +413,41 @@
    "dalys_2023": [
     {
      "causa": "Doenças neonatais",
+     "causa_fr": "Affections néonatales",
+     "causa_en": "Neonatal disorders",
+     "causa_es": "Trastornos neonatales",
      "dalys": 8219,
      "grupo": "transmissíveis, maternas, neonatais e nutricionais"
     },
     {
      "causa": "Doença cardíaca isquémica",
+     "causa_fr": "Cardiopathie ischémique",
+     "causa_en": "Ischaemic heart disease",
+     "causa_es": "Cardiopatía isquémica",
      "dalys": 7281,
      "grupo": "não transmissíveis"
     },
     {
      "causa": "AVC",
+     "causa_fr": "AVC",
+     "causa_en": "Stroke",
+     "causa_es": "ACV",
      "dalys": 6279,
      "grupo": "não transmissíveis"
     },
     {
      "causa": "Infeções respiratórias inferiores",
+     "causa_fr": "Infections des voies respiratoires inférieures",
+     "causa_en": "Lower respiratory infections",
+     "causa_es": "Infecciones respiratorias de las vías inferiores",
      "dalys": 6064,
      "grupo": "transmissíveis, maternas, neonatais e nutricionais"
     },
     {
      "causa": "Perturbações de ansiedade",
+     "causa_fr": "Troubles anxieux",
+     "causa_en": "Anxiety disorders",
+     "causa_es": "Trastornos de ansiedad",
      "dalys": 4962,
      "grupo": "não transmissíveis"
     }
@@ -265,57 +469,144 @@
    "niveis": [
     {
      "nivel": "Central",
+     "nivel_fr": "Central",
+     "nivel_en": "Central",
+     "nivel_es": "Central",
      "descricao": "Hospital Nacional e centros de referência de âmbito nacional.",
+     "descricao_fr": "Hôpital national et centres de référence de niveau national.",
+     "descricao_en": "National Hospital and national referral centres.",
+     "descricao_es": "Hospital Nacional y centros de referencia de ámbito nacional.",
      "estruturas": [
       "Hospital Nacional Simão Mendes",
       "Centros de referência nacionais",
       "INASA — Instituto Nacional de Saúde Pública",
       "CECOME — central de compra de medicamentos essenciais"
      ],
+     "estruturas_fr": [
+      "Hôpital national Simão Mendes",
+      "Centres de référence nationaux",
+      "INASA — Institut national de santé publique",
+      "CECOME — centrale d’achat de médicaments essentiels"
+     ],
+     "estruturas_en": [
+      "Simão Mendes National Hospital",
+      "National referral centres",
+      "INASA — National Public Health Institute",
+      "CECOME — central purchasing for essential medicines"
+     ],
+     "estruturas_es": [
+      "Hospital Nacional Simão Mendes",
+      "Centros de referencia nacionales",
+      "INASA — Instituto Nacional de Salud Pública",
+      "CECOME — central de compra de medicamentos esenciales"
+     ],
      "laboratorio": [
       {
        "t": "LNSP — Laboratório Nacional de Saúde Pública (INASA)",
+       "t_fr": "LNSP — Laboratoire national de santé publique (INASA)",
+       "t_en": "LNSP — National Public Health Laboratory (INASA)",
+       "t_es": "LNSP — Laboratorio Nacional de Salud Pública (INASA)",
        "confirmado": 1
       }
      ]
     },
     {
      "nivel": "Regional",
+     "nivel_fr": "Régional",
+     "nivel_en": "Regional",
+     "nivel_es": "Regional",
      "descricao": "11 regiões sanitárias (incluindo o Setor Autónomo de Bissau) e 5 hospitais regionais.",
+     "descricao_fr": "11 régions sanitaires (y compris le Secteur autonome de Bissau) et 5 hôpitaux régionaux.",
+     "descricao_en": "11 health regions (including the Autonomous Sector of Bissau) and 5 regional hospitals.",
+     "descricao_es": "11 regiones sanitarias (incluido el Sector Autónomo de Bisáu) y 5 hospitales regionales.",
      "estruturas": [
       "11 regiões sanitárias",
       "5 hospitais regionais"
      ],
+     "estruturas_fr": [
+      "11 régions sanitaires",
+      "5 hôpitaux régionaux"
+     ],
+     "estruturas_en": [
+      "11 health regions",
+      "5 regional hospitals"
+     ],
+     "estruturas_es": [
+      "11 regiones sanitarias",
+      "5 hospitales regionales"
+     ],
      "laboratorio": [
       {
        "t": "Laboratórios dos hospitais regionais",
+       "t_fr": "Laboratoires des hôpitaux régionaux",
+       "t_en": "Regional hospital laboratories",
+       "t_es": "Laboratorios de los hospitales regionales",
        "confirmado": 0
       }
      ]
     },
     {
      "nivel": "Local",
+     "nivel_fr": "Local",
+     "nivel_en": "Local",
+     "nivel_es": "Local",
      "descricao": "114 áreas sanitárias, cada uma com um centro de saúde de referência.",
+     "descricao_fr": "114 aires sanitaires, chacune avec un centre de santé de référence.",
+     "descricao_en": "114 health areas, each with a referral health centre.",
+     "descricao_es": "114 áreas sanitarias, cada una con un centro de salud de referencia.",
      "estruturas": [
       "114 áreas sanitárias (14 no SAB)",
       "Centros de saúde"
      ],
+     "estruturas_fr": [
+      "114 aires sanitaires (14 dans le SAB)",
+      "Centres de santé"
+     ],
+     "estruturas_en": [
+      "114 health areas (14 in the SAB)",
+      "Health centres"
+     ],
+     "estruturas_es": [
+      "114 áreas sanitarias (14 en el SAB)",
+      "Centros de salud"
+     ],
      "laboratorio": [
       {
        "t": "Microscopia e testes de diagnóstico rápido",
+       "t_fr": "Microscopie et tests de diagnostic rapide",
+       "t_en": "Microscopy and rapid diagnostic tests",
+       "t_es": "Microscopía y pruebas de diagnóstico rápido",
        "confirmado": 0
       }
      ]
     },
     {
      "nivel": "Comunitário",
+     "nivel_fr": "Communautaire",
+     "nivel_en": "Community",
+     "nivel_es": "Comunitario",
      "descricao": "Agentes de saúde comunitários ligados aos centros de saúde.",
+     "descricao_fr": "Agents de santé communautaires rattachés aux centres de santé.",
+     "descricao_en": "Community health workers linked to health centres.",
+     "descricao_es": "Agentes de salud comunitarios vinculados a los centros de salud.",
      "estruturas": [
       "Agentes de saúde comunitários (ASC)"
+     ],
+     "estruturas_fr": [
+      "Agents de santé communautaires (ASC)"
+     ],
+     "estruturas_en": [
+      "Community health workers (CHWs)"
+     ],
+     "estruturas_es": [
+      "Agentes de salud comunitarios (ASC)"
      ],
      "laboratorio": [
       {
        "t": "Testes de diagnóstico rápido",
+       "t_fr": "Tests de diagnostic rapide",
+       "t_en": "Rapid diagnostic tests",
+       "t_es": "Pruebas de diagnóstico rápido",
        "confirmado": 0
       }
      ]
@@ -339,26 +630,41 @@
    "dalys_2023": [
     {
      "causa": "Doenças neonatais",
+     "causa_fr": "Affections néonatales",
+     "causa_en": "Neonatal disorders",
+     "causa_es": "Trastornos neonatales",
      "dalys": 200613,
      "grupo": "transmissíveis, maternas, neonatais e nutricionais"
     },
     {
      "causa": "Infeções respiratórias inferiores",
+     "causa_fr": "Infections des voies respiratoires inférieures",
+     "causa_en": "Lower respiratory infections",
+     "causa_es": "Infecciones respiratorias de las vías inferiores",
      "dalys": 77729,
      "grupo": "transmissíveis, maternas, neonatais e nutricionais"
     },
     {
      "causa": "VIH/SIDA",
+     "causa_fr": "VIH/sida",
+     "causa_en": "HIV/AIDS",
+     "causa_es": "VIH/sida",
      "dalys": 73067,
      "grupo": "transmissíveis, maternas, neonatais e nutricionais"
     },
     {
      "causa": "Tuberculose",
+     "causa_fr": "Tuberculose",
+     "causa_en": "Tuberculosis",
+     "causa_es": "Tuberculosis",
      "dalys": 56476,
      "grupo": "transmissíveis, maternas, neonatais e nutricionais"
     },
     {
      "causa": "Doenças diarreicas",
+     "causa_fr": "Maladies diarrhéiques",
+     "causa_en": "Diarrhoeal diseases",
+     "causa_es": "Enfermedades diarreicas",
      "dalys": 55303,
      "grupo": "transmissíveis, maternas, neonatais e nutricionais"
     }
@@ -380,60 +686,147 @@
    "niveis": [
     {
      "nivel": "Terciário",
+     "nivel_fr": "Tertiaire",
+     "nivel_en": "Tertiary",
+     "nivel_es": "Terciario",
      "descricao": "Hospitais nacionais, concentrados nas cidades principais; existe também uma rede hospitalar do Instituto Nacional de Seguridad Social (INSESO).",
+     "descricao_fr": "Hôpitaux nationaux, concentrés dans les principales villes ; il existe aussi un réseau hospitalier de l’Instituto Nacional de Seguridad Social (INSESO).",
+     "descricao_en": "National hospitals, concentrated in the main cities; there is also a hospital network of the Instituto Nacional de Seguridad Social (INSESO).",
+     "descricao_es": "Hospitales nacionales, concentrados en las ciudades principales; existe también una red hospitalaria del Instituto Nacional de Seguridad Social (INSESO).",
      "estruturas": [
       "Hospitais nacionais",
       "Rede hospitalar do INSESO"
      ],
+     "estruturas_fr": [
+      "Hôpitaux nationaux",
+      "Réseau hospitalier de l’INSESO"
+     ],
+     "estruturas_en": [
+      "National hospitals",
+      "INSESO hospital network"
+     ],
+     "estruturas_es": [
+      "Hospitales nacionales",
+      "Red hospitalaria del INSESO"
+     ],
      "laboratorio": [
       {
        "t": "Laboratorio de Investigación en Salud Pública de Baney (com ISCIII/FCSAI)",
+       "t_fr": "Laboratorio de Investigación en Salud Pública de Baney (avec ISCIII/FCSAI)",
+       "t_en": "Laboratorio de Investigación en Salud Pública de Baney (with ISCIII/FCSAI)",
+       "t_es": "Laboratorio de Investigación en Salud Pública de Baney (con ISCIII/FCSAI)",
        "confirmado": 1
       },
       {
        "t": "Complejo Nacional de Laboratorios de Referencia (projeto, 2026)",
+       "t_fr": "Complejo Nacional de Laboratorios de Referencia (projet, 2026)",
+       "t_en": "Complejo Nacional de Laboratorios de Referencia (project, 2026)",
+       "t_es": "Complejo Nacional de Laboratorios de Referencia (proyecto, 2026)",
        "confirmado": 1
       }
      ]
     },
     {
      "nivel": "Intermédio",
+     "nivel_fr": "Intermédiaire",
+     "nivel_en": "Intermediate",
+     "nivel_es": "Intermedio",
      "descricao": "Hospitais regionais e centros de saúde materno-infantil.",
+     "descricao_fr": "Hôpitaux régionaux et centres de santé maternelle et infantile.",
+     "descricao_en": "Regional hospitals and maternal and child health centres.",
+     "descricao_es": "Hospitales regionales y centros de salud maternoinfantil.",
      "estruturas": [
       "Hospitais regionais",
       "Centros de saúde materno-infantil"
      ],
+     "estruturas_fr": [
+      "Hôpitaux régionaux",
+      "Centres de santé maternelle et infantile"
+     ],
+     "estruturas_en": [
+      "Regional hospitals",
+      "Maternal and child health centres"
+     ],
+     "estruturas_es": [
+      "Hospitales regionales",
+      "Centros de salud maternoinfantil"
+     ],
      "laboratorio": [
       {
        "t": "Laboratórios dos hospitais regionais",
+       "t_fr": "Laboratoires des hôpitaux régionaux",
+       "t_en": "Regional hospital laboratories",
+       "t_es": "Laboratorios de los hospitales regionales",
        "confirmado": 0
       }
      ]
     },
     {
      "nivel": "Operativo",
+     "nivel_fr": "Opérationnel",
+     "nivel_en": "Operational",
+     "nivel_es": "Operativo",
      "descricao": "Distritos sanitários, em reforma desde 2020.",
+     "descricao_fr": "Districts sanitaires, en réforme depuis 2020.",
+     "descricao_en": "Health districts, under reform since 2020.",
+     "descricao_es": "Distritos sanitarios, en reforma desde 2020.",
      "estruturas": [
       "Hospitais distritais",
       "Centros de saúde integrados"
      ],
+     "estruturas_fr": [
+      "Hôpitaux de district",
+      "Centres de santé intégrés"
+     ],
+     "estruturas_en": [
+      "District hospitals",
+      "Integrated health centres"
+     ],
+     "estruturas_es": [
+      "Hospitales de distrito",
+      "Centros de salud integrados"
+     ],
      "laboratorio": [
       {
        "t": "Laboratórios distritais",
+       "t_fr": "Laboratoires de district",
+       "t_en": "District laboratories",
+       "t_es": "Laboratorios de distrito",
        "confirmado": 0
       }
      ]
     },
     {
      "nivel": "Comunitário",
+     "nivel_fr": "Communautaire",
+     "nivel_en": "Community",
+     "nivel_es": "Comunitario",
      "descricao": "Unidades de base nas aldeias.",
+     "descricao_fr": "Unités de base dans les villages.",
+     "descricao_en": "Basic units in villages.",
+     "descricao_es": "Unidades básicas en las aldeas.",
      "estruturas": [
       "Postos de saúde (casetas sanitarias)",
       "Comités de saúde"
      ],
+     "estruturas_fr": [
+      "Postes de santé (casetas sanitarias)",
+      "Comités de santé"
+     ],
+     "estruturas_en": [
+      "Health posts (casetas sanitarias)",
+      "Health committees"
+     ],
+     "estruturas_es": [
+      "Puestos de salud (casetas sanitarias)",
+      "Comités de salud"
+     ],
      "laboratorio": [
       {
        "t": "Testes de diagnóstico rápido",
+       "t_fr": "Tests de diagnostic rapide",
+       "t_en": "Rapid diagnostic tests",
+       "t_es": "Pruebas de diagnóstico rápido",
        "confirmado": 0
       }
      ]
@@ -457,26 +850,41 @@
    "dalys_2023": [
     {
      "causa": "VIH/SIDA",
+     "causa_fr": "VIH/sida",
+     "causa_en": "HIV/AIDS",
+     "causa_es": "VIH/sida",
      "dalys": 146700,
      "grupo": "transmissíveis, maternas, neonatais e nutricionais"
     },
     {
      "causa": "Malária",
+     "causa_fr": "Paludisme",
+     "causa_en": "Malaria",
+     "causa_es": "Malaria",
      "dalys": 86938,
      "grupo": "transmissíveis, maternas, neonatais e nutricionais"
     },
     {
      "causa": "Acidentes rodoviários",
+     "causa_fr": "Accidents de la route",
+     "causa_en": "Road injuries",
+     "causa_es": "Accidentes de tráfico",
      "dalys": 52310,
      "grupo": "lesões"
     },
     {
      "causa": "Doenças neonatais",
+     "causa_fr": "Affections néonatales",
+     "causa_en": "Neonatal disorders",
+     "causa_es": "Trastornos neonatales",
      "dalys": 47926,
      "grupo": "transmissíveis, maternas, neonatais e nutricionais"
     },
     {
      "causa": "Infeções respiratórias inferiores",
+     "causa_fr": "Infections des voies respiratoires inférieures",
+     "causa_en": "Lower respiratory infections",
+     "causa_es": "Infecciones respiratorias de las vías inferiores",
      "dalys": 27543,
      "grupo": "transmissíveis, maternas, neonatais e nutricionais"
     }
@@ -502,57 +910,144 @@
    "niveis": [
     {
      "nivel": "Quaternário",
+     "nivel_fr": "Quaternaire",
+     "nivel_en": "Quaternary",
+     "nivel_es": "Cuaternario",
      "descricao": "Hospitais centrais, referência para os restantes níveis.",
+     "descricao_fr": "Hôpitaux centraux, référence pour les autres niveaux.",
+     "descricao_en": "Central hospitals, referral for the other levels.",
+     "descricao_es": "Hospitales centrales, referencia para los demás niveles.",
      "estruturas": [
       "Hospitais centrais",
       "INS — Instituto Nacional de Saúde",
       "CMAM — Central de Medicamentos e Artigos Médicos"
      ],
+     "estruturas_fr": [
+      "Hôpitaux centraux",
+      "INS — Institut national de la santé",
+      "CMAM — Centrale des médicaments et articles médicaux"
+     ],
+     "estruturas_en": [
+      "Central hospitals",
+      "INS — National Institute of Health",
+      "CMAM — Central Medical Stores"
+     ],
+     "estruturas_es": [
+      "Hospitales centrales",
+      "INS — Instituto Nacional de Salud",
+      "CMAM — Central de Medicamentos y Artículos Médicos"
+     ],
      "laboratorio": [
       {
        "t": "INS — laboratórios nacionais de referência (TB, biologia molecular com ISO 15189)",
+       "t_fr": "INS — laboratoires nationaux de référence (TB, biologie moléculaire avec ISO 15189)",
+       "t_en": "INS — national reference laboratories (TB, molecular biology with ISO 15189)",
+       "t_es": "INS — laboratorios nacionales de referencia (TB, biología molecular con ISO 15189)",
        "confirmado": 1
       }
      ]
     },
     {
      "nivel": "Terciário",
+     "nivel_fr": "Tertiaire",
+     "nivel_en": "Tertiary",
+     "nivel_es": "Terciario",
      "descricao": "Hospitais provinciais.",
+     "descricao_fr": "Hôpitaux provinciaux.",
+     "descricao_en": "Provincial hospitals.",
+     "descricao_es": "Hospitales provinciales.",
      "estruturas": [
       "Hospitais provinciais",
       "Direções provinciais de saúde"
      ],
+     "estruturas_fr": [
+      "Hôpitaux provinciaux",
+      "Directions provinciales de la santé"
+     ],
+     "estruturas_en": [
+      "Provincial hospitals",
+      "Provincial health directorates"
+     ],
+     "estruturas_es": [
+      "Hospitales provinciales",
+      "Direcciones provinciales de salud"
+     ],
      "laboratorio": [
       {
        "t": "Laboratórios provinciais de saúde pública",
+       "t_fr": "Laboratoires provinciaux de santé publique",
+       "t_en": "Provincial public health laboratories",
+       "t_es": "Laboratorios provinciales de salud pública",
        "confirmado": 1
       }
      ]
     },
     {
      "nivel": "Secundário",
+     "nivel_fr": "Secondaire",
+     "nivel_en": "Secondary",
+     "nivel_es": "Secundario",
      "descricao": "Hospitais distritais, rurais e gerais.",
+     "descricao_fr": "Hôpitaux de district, ruraux et généraux.",
+     "descricao_en": "District, rural and general hospitals.",
+     "descricao_es": "Hospitales de distrito, rurales y generales.",
      "estruturas": [
       "Hospitais distritais, rurais e gerais",
       "Serviços distritais de saúde"
      ],
+     "estruturas_fr": [
+      "Hôpitaux de district, ruraux et généraux",
+      "Services de santé de district"
+     ],
+     "estruturas_en": [
+      "District, rural and general hospitals",
+      "District health services"
+     ],
+     "estruturas_es": [
+      "Hospitales de distrito, rurales y generales",
+      "Servicios de salud de distrito"
+     ],
      "laboratorio": [
       {
        "t": "Laboratórios dos hospitais distritais e rurais",
+       "t_fr": "Laboratoires des hôpitaux de district et ruraux",
+       "t_en": "District and rural hospital laboratories",
+       "t_es": "Laboratorios de los hospitales de distrito y rurales",
        "confirmado": 0
       }
      ]
     },
     {
      "nivel": "Primário",
+     "nivel_fr": "Primaire",
+     "nivel_en": "Primary",
+     "nivel_es": "Primario",
      "descricao": "Centros de saúde (1 725 em 2025) e agentes polivalentes elementares (APE).",
+     "descricao_fr": "Centres de santé (1 725 en 2025) et agents polyvalents élémentaires (APE).",
+     "descricao_en": "Health centres (1,725 in 2025) and elementary multipurpose agents (APEs).",
+     "descricao_es": "Centros de salud (1 725 en 2025) y agentes polivalentes elementales (APE).",
      "estruturas": [
       "Centros de saúde",
       "Agentes polivalentes elementares (APE)"
      ],
+     "estruturas_fr": [
+      "Centres de santé",
+      "Agents polyvalents élémentaires (APE)"
+     ],
+     "estruturas_en": [
+      "Health centres",
+      "Elementary multipurpose agents (APEs)"
+     ],
+     "estruturas_es": [
+      "Centros de salud",
+      "Agentes polivalentes elementales (APE)"
+     ],
      "laboratorio": [
       {
        "t": "Testes de diagnóstico rápido e POC",
+       "t_fr": "Tests de diagnostic rapide et POC",
+       "t_en": "Rapid diagnostic tests and point-of-care tests",
+       "t_es": "Pruebas de diagnóstico rápido y POC",
        "confirmado": 0
       }
      ]
@@ -576,26 +1071,41 @@
    "dalys_2023": [
     {
      "causa": "VIH/SIDA",
+     "causa_fr": "VIH/sida",
+     "causa_en": "HIV/AIDS",
+     "causa_es": "VIH/sida",
      "dalys": 2852585,
      "grupo": "transmissíveis, maternas, neonatais e nutricionais"
     },
     {
      "causa": "Doenças neonatais",
+     "causa_fr": "Affections néonatales",
+     "causa_en": "Neonatal disorders",
+     "causa_es": "Trastornos neonatales",
      "dalys": 2125102,
      "grupo": "transmissíveis, maternas, neonatais e nutricionais"
     },
     {
      "causa": "Malária",
+     "causa_fr": "Paludisme",
+     "causa_en": "Malaria",
+     "causa_es": "Malaria",
      "dalys": 1226036,
      "grupo": "transmissíveis, maternas, neonatais e nutricionais"
     },
     {
      "causa": "Infeções respiratórias inferiores",
+     "causa_fr": "Infections des voies respiratoires inférieures",
+     "causa_en": "Lower respiratory infections",
+     "causa_es": "Infecciones respiratorias de las vías inferiores",
      "dalys": 975603,
      "grupo": "transmissíveis, maternas, neonatais e nutricionais"
     },
     {
      "causa": "Doenças diarreicas",
+     "causa_fr": "Maladies diarrhéiques",
+     "causa_en": "Diarrhoeal diseases",
+     "causa_es": "Enfermedades diarreicas",
      "dalys": 789072,
      "grupo": "transmissíveis, maternas, neonatais e nutricionais"
     }
@@ -617,61 +1127,151 @@
    "niveis": [
     {
      "nivel": "Central",
+     "nivel_fr": "Central",
+     "nivel_en": "Central",
+     "nivel_es": "Central",
      "descricao": "Hospital Dr. Ayres de Menezes, hospital de referência nacional, e instituições nacionais.",
+     "descricao_fr": "Hôpital Dr. Ayres de Menezes, hôpital de référence nationale, et institutions nationales.",
+     "descricao_en": "Dr. Ayres de Menezes Hospital, the national referral hospital, and national institutions.",
+     "descricao_es": "Hospital Dr. Ayres de Menezes, hospital de referencia nacional, e instituciones nacionales.",
      "estruturas": [
       "Hospital Dr. Ayres de Menezes (HAM)",
       "CNE — Centro Nacional de Endemias",
       "Fundo Nacional de Medicamentos"
      ],
+     "estruturas_fr": [
+      "Hôpital Dr. Ayres de Menezes (HAM)",
+      "CNE — Centre national des endémies",
+      "Fonds national des médicaments"
+     ],
+     "estruturas_en": [
+      "Dr. Ayres de Menezes Hospital (HAM)",
+      "CNE — National Endemic Diseases Centre",
+      "National Medicines Fund"
+     ],
+     "estruturas_es": [
+      "Hospital Dr. Ayres de Menezes (HAM)",
+      "CNE — Centro Nacional de Endemias",
+      "Fondo Nacional de Medicamentos"
+     ],
      "laboratorio": [
       {
        "t": "Laboratórios do HAM, incluindo anatomia patológica (2026)",
+       "t_fr": "Laboratoires du HAM, y compris l’anatomopathologie (2026)",
+       "t_en": "HAM laboratories, including anatomical pathology (2026)",
+       "t_es": "Laboratorios del HAM, incluida la anatomía patológica (2026)",
        "confirmado": 1
       },
       {
        "t": "Laboratório Nacional de Referência da Tuberculose",
+       "t_fr": "Laboratoire national de référence de la tuberculose",
+       "t_en": "National Tuberculosis Reference Laboratory",
+       "t_es": "Laboratorio Nacional de Referencia de la Tuberculosis",
        "confirmado": 1
       }
      ]
     },
     {
      "nivel": "Regional",
+     "nivel_fr": "Régional",
+     "nivel_en": "Regional",
+     "nivel_es": "Regional",
      "descricao": "Região Autónoma do Príncipe, com hospital e delegação regional próprios.",
+     "descricao_fr": "Région autonome de Principe, avec son propre hôpital et sa propre délégation régionale.",
+     "descricao_en": "Autonomous Region of Principe, with its own hospital and regional delegation.",
+     "descricao_es": "Región Autónoma de Príncipe, con hospital y delegación regional propios.",
      "estruturas": [
       "Hospital Dr. Manuel Quaresma Dias da Graça",
       "Delegação Regional de Saúde"
      ],
+     "estruturas_fr": [
+      "Hôpital Dr. Manuel Quaresma Dias da Graça",
+      "Délégation régionale de la santé"
+     ],
+     "estruturas_en": [
+      "Dr. Manuel Quaresma Dias da Graça Hospital",
+      "Regional Health Delegation"
+     ],
+     "estruturas_es": [
+      "Hospital Dr. Manuel Quaresma Dias da Graça",
+      "Delegación Regional de Salud"
+     ],
      "laboratorio": [
       {
        "t": "Laboratório do hospital regional",
+       "t_fr": "Laboratoire de l’hôpital régional",
+       "t_en": "Regional hospital laboratory",
+       "t_es": "Laboratorio del hospital regional",
        "confirmado": 0
       }
      ]
     },
     {
      "nivel": "Distrital",
+     "nivel_fr": "District",
+     "nivel_en": "District",
+     "nivel_es": "Distrital",
      "descricao": "Distritos sanitários da ilha de São Tomé, com centros de saúde.",
+     "descricao_fr": "Districts sanitaires de l’île de Sao Tomé, avec des centres de santé.",
+     "descricao_en": "Health districts of the island of Sao Tome, with health centres.",
+     "descricao_es": "Distritos sanitarios de la isla de Santo Tomé, con centros de salud.",
      "estruturas": [
       "Distritos sanitários",
       "Centros de saúde distritais"
      ],
+     "estruturas_fr": [
+      "Districts sanitaires",
+      "Centres de santé de district"
+     ],
+     "estruturas_en": [
+      "Health districts",
+      "District health centres"
+     ],
+     "estruturas_es": [
+      "Distritos sanitarios",
+      "Centros de salud de distrito"
+     ],
      "laboratorio": [
       {
        "t": "Laboratórios distritais (reagentes do projeto Saúde para Todos, 2026)",
+       "t_fr": "Laboratoires de district (réactifs du projet Saúde para Todos, 2026)",
+       "t_en": "District laboratories (reagents from the Saúde para Todos project, 2026)",
+       "t_es": "Laboratorios de distrito (reactivos del proyecto Saúde para Todos, 2026)",
        "confirmado": 1
       }
      ]
     },
     {
      "nivel": "Comunitário",
+     "nivel_fr": "Communautaire",
+     "nivel_en": "Community",
+     "nivel_es": "Comunitario",
      "descricao": "Postos de saúde e postos de saúde comunitários.",
+     "descricao_fr": "Postes de santé et postes de santé communautaires.",
+     "descricao_en": "Health posts and community health posts.",
+     "descricao_es": "Puestos de salud y puestos de salud comunitarios.",
      "estruturas": [
       "Postos de saúde",
       "Postos de saúde comunitários"
      ],
+     "estruturas_fr": [
+      "Postes de santé",
+      "Postes de santé communautaires"
+     ],
+     "estruturas_en": [
+      "Health posts",
+      "Community health posts"
+     ],
+     "estruturas_es": [
+      "Puestos de salud",
+      "Puestos de salud comunitarios"
+     ],
      "laboratorio": [
       {
        "t": "Testes de diagnóstico rápido",
+       "t_fr": "Tests de diagnostic rapide",
+       "t_en": "Rapid diagnostic tests",
+       "t_es": "Pruebas de diagnóstico rápido",
        "confirmado": 0
       }
      ]
@@ -695,26 +1295,41 @@
    "dalys_2023": [
     {
      "causa": "Infeções respiratórias inferiores",
+     "causa_fr": "Infections des voies respiratoires inférieures",
+     "causa_en": "Lower respiratory infections",
+     "causa_es": "Infecciones respiratorias de las vías inferiores",
      "dalys": 4696,
      "grupo": "transmissíveis, maternas, neonatais e nutricionais"
     },
     {
      "causa": "Doenças neonatais",
+     "causa_fr": "Affections néonatales",
+     "causa_en": "Neonatal disorders",
+     "causa_es": "Trastornos neonatales",
      "dalys": 4017,
      "grupo": "transmissíveis, maternas, neonatais e nutricionais"
     },
     {
      "causa": "Acidentes rodoviários",
+     "causa_fr": "Accidents de la route",
+     "causa_en": "Road injuries",
+     "causa_es": "Accidentes de tráfico",
      "dalys": 3377,
      "grupo": "lesões"
     },
     {
      "causa": "AVC",
+     "causa_fr": "AVC",
+     "causa_en": "Stroke",
+     "causa_es": "ACV",
      "dalys": 3077,
      "grupo": "não transmissíveis"
     },
     {
      "causa": "Cirrose",
+     "causa_fr": "Cirrhose",
+     "causa_en": "Cirrhosis",
+     "causa_es": "Cirrosis",
      "dalys": 2667,
      "grupo": "não transmissíveis"
     }
