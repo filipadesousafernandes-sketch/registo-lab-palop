@@ -27,16 +27,6 @@
         "f": "PNCM, apresentação de outubro de 2023"
       },
       {
-        "t": "Estratégia Nacional de Imunização",
-        "per": "2026–2030",
-        "es": "Aprovada em 13 nov. 2025 (Comité de Coordenação Interagências); texto integral não disponível",
-        "lab": null,
-        "u": "https://minsa.gov.ao/web/noticias/ministerio-da-saude-aprova-estrategia-nacional-de-imunizacao-2026-2030-durante-2a-reuniao-do-comite-de-coordenacao-interagencias",
-        "f": "MINSA (notícia)",
-        "ligacao_area": "vacinação",
-        "ligacao_lab": "ponto de ligação ao laboratório não identificado"
-      },
-      {
         "t": "Plano Estratégico Nacional das Doenças Tropicais Negligenciadas (PEN-DTNs)",
         "per": "2021–2025",
         "es": "Período concluído",
@@ -130,16 +120,6 @@
         "lab": null,
         "u": "https://extranet.who.int/cpcd/sites/default/files/public_file_repository/CPV_Cape-Verde_Plan-Estrategico-Nacional_contra-SIDA_2022-2026.pdf",
         "f": "OMS, base CPCD"
-      },
-      {
-        "t": "Plano de Ação Nacional de Luta contra a Resistência Antimicrobiana",
-        "per": "2018–2022",
-        "es": "Período concluído; sem novo plano publicado",
-        "lab": null,
-        "u": "https://leap.unep.org/en/countries/cv/national-legislation/national-action-plan-fight-antimicrobial-resistance-2018-2022",
-        "f": "FAOLEX / LEAP",
-        "ligacao_area": "RAM",
-        "ligacao_lab": "ponto de ligação ao laboratório não identificado"
       },
       {
         "t": "Plano Estratégico One Health",
@@ -499,18 +479,6 @@
         "f": "OMS, biblioteca de planos RAM",
         "ligacao_area": "RAM",
         "ligacao_lab": "Prevê laboratórios sentinela, uma base de dados nacional e a participação no GLASS."
-      },
-      {
-        "t": "Estratégia Nacional do Programa de Prevenção e Controlo de Infeções",
-        "per": "2026–2035",
-        "es": "Lançada em 2026 (data por confirmar); texto integral não disponível",
-        "lab": null,
-        "u": null,
-        "f": "OMS/AFRO (notícia)",
-        "src": "https://www.afro.who.int/countries/mozambique/news/mozambique-launches-national-strategy-infection-prevention-and-control-strengthen-patient-safety-and",
-        "v0": "vigor",
-        "ligacao_area": "PCI",
-        "ligacao_lab": "ponto de ligação ao laboratório não identificado"
       }
     ],
     "n": "Moçambique",
@@ -628,16 +596,6 @@
         "ligacao_lab": "Plano de preparação e resposta com componente laboratorial."
       },
       {
-        "t": "Plano Nacional de Luta contra a Resistência aos Antimicrobianos",
-        "per": "2023–2025",
-        "es": "Período concluído",
-        "lab": null,
-        "u": "https://leap.unep.org/en/countries/st/national-legislation/national-plan-combat-antimicrobial-resistance-pan-2023-2025",
-        "f": "FAOLEX / LEAP",
-        "ligacao_area": "RAM",
-        "ligacao_lab": "ponto de ligação ao laboratório não identificado"
-      },
-      {
         "t": "Plano Estratégico Nacional de luta contra o VIH, Hepatites e ITS",
         "per": "2018–2022",
         "es": "Histórico; substituído pelo plano integrado 2023–2027",
@@ -652,17 +610,6 @@
         "lab": "Controlo de qualidade da microscopia e ligação a laboratório supranacional.",
         "u": "https://extranet.who.int/cpcd/sites/default/files/public_file_repository/STP_Sao-Tome_Politica-Nacional-de-Luta-Contra-Tuberculose_2006.pdf",
         "f": "OMS, base CPCD"
-      },
-      {
-        "t": "Plano de Trabalho Bienal OMS–São Tomé e Príncipe",
-        "per": "2026–2027",
-        "es": "Assinado a 12 mar. 2026; texto integral não disponível",
-        "lab": null,
-        "u": null,
-        "f": "OMS/AFRO (notícia)",
-        "src": "https://www.afro.who.int/pt/node/5154",
-        "ligacao_area": "organização do sistema",
-        "ligacao_lab": "ponto de ligação ao laboratório não identificado"
       }
     ],
     "n": "São Tomé e Príncipe",
