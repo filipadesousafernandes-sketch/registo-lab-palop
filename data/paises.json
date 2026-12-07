@@ -32,7 +32,9 @@
         "es": "Aprovada em 13 nov. 2025 (Comité de Coordenação Interagências); texto integral não disponível",
         "lab": null,
         "u": "https://minsa.gov.ao/web/noticias/ministerio-da-saude-aprova-estrategia-nacional-de-imunizacao-2026-2030-durante-2a-reuniao-do-comite-de-coordenacao-interagencias",
-        "f": "MINSA (notícia)"
+        "f": "MINSA (notícia)",
+        "ligacao_area": "vacinação",
+        "ligacao_lab": "ponto de ligação ao laboratório não identificado"
       },
       {
         "t": "Plano Estratégico Nacional das Doenças Tropicais Negligenciadas (PEN-DTNs)",
@@ -48,7 +50,9 @@
         "es": "Em preparação; missão técnica da OMS iniciada a 17 nov. 2025",
         "lab": null,
         "u": "https://onehealthtrust.org/news-media/blog/the-who-mission-trip-to-angola-for-a-national-action-plan-on-amr/",
-        "f": "One Health Trust; OMS/AFRO"
+        "f": "One Health Trust; OMS/AFRO",
+        "ligacao_area": "RAM",
+        "ligacao_lab": "Segundo a fonte, a missão da OMS visitou o laboratório de microbiologia do Hospital Pediátrico David Bernardino, onde os técnicos referiram dificuldades no antibiograma e a necessidade de atualizar os métodos de identificação bacteriana."
       }
     ],
     "n": "Angola",
@@ -133,7 +137,9 @@
         "es": "Período concluído; sem novo plano publicado",
         "lab": null,
         "u": "https://leap.unep.org/en/countries/cv/national-legislation/national-action-plan-fight-antimicrobial-resistance-2018-2022",
-        "f": "FAOLEX / LEAP"
+        "f": "FAOLEX / LEAP",
+        "ligacao_area": "RAM",
+        "ligacao_lab": "ponto de ligação ao laboratório não identificado"
       },
       {
         "t": "Plano Estratégico One Health",
@@ -142,7 +148,9 @@
         "lab": null,
         "u": "https://insp.gov.cv/wp-content/uploads/2026/08/Plano_estrategico-OH_Cabo_Verde_10nov22_pos_validacao_30nov22_Final.pdf",
         "f": "INSP Cabo Verde",
-        "v0": "vigor"
+        "v0": "vigor",
+        "ligacao_area": "vigilância",
+        "ligacao_lab": "Prevê reforçar a capacidade de diagnóstico laboratorial, em especial a bacteriologia (cultura e antibiograma), e regista capacidade laboratorial limitada para cultura de bactérias e antibiograma."
       }
     ],
     "n": "Cabo Verde",
@@ -167,7 +175,9 @@
         "es": "Aprovado; coordenação do INSP",
         "am": "Custo total de 26,3 milhões USD, dos quais 42,5% para o Sistema Nacional de Laboratório; área de rede nacional de diagnóstico",
         "u": "https://insp.gov.cv/wp-content/uploads/2024/02/PNASS_PT_12-10_FINAL.cleaned.pdf",
-        "f": "INSP Cabo Verde"
+        "f": "INSP Cabo Verde",
+        "ligacao_area": "segurança sanitária",
+        "ligacao_lab": "O Sistema Nacional de Laboratório representa 42,5% do custo do plano, que inclui a área de rede nacional de diagnóstico."
       },
       {
         "t": "Plano estratégico e POP da Rede Nacional de Laboratório",
@@ -194,7 +204,9 @@
         "es": "Publicada",
         "am": "Recomenda implementar o plano estratégico e os procedimentos da Rede Nacional de Laboratórios e criar um laboratório de referência para RAM",
         "u": "https://insp.gov.cv/wp-content/uploads/2026/08/JEE-Report-Cabo-Verde-2019.cleaned.pdf",
-        "f": "INSP Cabo Verde; OMS"
+        "f": "INSP Cabo Verde; OMS",
+        "ligacao_area": "segurança sanitária",
+        "ligacao_lab": "Recomenda implementar o plano estratégico e os procedimentos da Rede Nacional de Laboratórios e criar um laboratório de referência para a resistência antimicrobiana."
       },
       {
         "t": "Plano Nacional de Desenvolvimento Sanitário 2017–2021",
@@ -248,7 +260,9 @@
         "es": "Em vigor",
         "lab": "Prevê criar e legalizar uma rede de laboratórios, testes de sensibilidade nos laboratórios sentinela, capacidade de vigilância genómica no laboratório de referência e adesão ao GLASS.",
         "u": "https://cdn.who.int/media/docs/default-source/antimicrobial-resistance/amr-spc-npm/nap-library/guin--bissau-nap-amr-2023.pdf?sfvrsn=c82de6b8_6",
-        "f": "Planos de Saúde em Vigor — Guiné-Bissau (F. Sousa Fernandes, nov. 2026)"
+        "f": "Planos de Saúde em Vigor — Guiné-Bissau (F. Sousa Fernandes, nov. 2026)",
+        "ligacao_area": "RAM",
+        "ligacao_lab": "Prevê criar e legalizar uma rede de laboratórios e realizar testes de sensibilidade aos antimicrobianos nos laboratórios sentinela."
       },
       {
         "t": "Estratégia Nacional de Vacinação",
@@ -256,7 +270,9 @@
         "es": "Em vigor",
         "lab": "Prevê formação, equipamento e reagentes para a rede de laboratórios, um laboratório móvel e uma plataforma digital de ligação à vigilância.",
         "u": "https://www.gabinetedoutente.org/assets/documentos/Estrat%C3%A9gia%20Nacional%20de%20Vacina%C3%A7%C3%A3o%202024-2028%20Da%20Guin%C3%A9-Bissau.pdf",
-        "f": "Planos de Saúde em Vigor — Guiné-Bissau (F. Sousa Fernandes, nov. 2026)"
+        "f": "Planos de Saúde em Vigor — Guiné-Bissau (F. Sousa Fernandes, nov. 2026)",
+        "ligacao_area": "vacinação",
+        "ligacao_lab": "Prevê formação, equipamento e reagentes para a rede de laboratórios."
       },
       {
         "t": "Política Nacional de Sangue",
@@ -326,7 +342,9 @@
         "es": "Publicada",
         "am": "Inclui recomendações sobre financiamento e aquisição de equipamento laboratorial",
         "u": "https://extranet.who.int/sph/sites/default/files/document-library/document/JEE%20Report%20Guinea%20Bissau%202019.pdf",
-        "f": "OMS"
+        "f": "OMS",
+        "ligacao_area": "segurança sanitária",
+        "ligacao_lab": "Inclui recomendações sobre o financiamento e a aquisição de equipamento laboratorial."
       }
     ]
   },
@@ -347,7 +365,9 @@
         "es": "Em elaboração; sem plano adotado",
         "lab": null,
         "u": "https://ghsindex.org/ahs/justifications/equatorial-guinea-score-justification-summary/",
-        "f": "GHS Index 2026"
+        "f": "GHS Index 2026",
+        "ligacao_area": "RAM",
+        "ligacao_lab": "Segundo a fonte, o país não tem um sistema nacional de laboratório que teste os agentes patogénicos prioritários da resistência antimicrobiana; o Laboratório de Investigação de Baney foi criado em 2019."
       },
       {
         "t": "Plan Director de lucha contra las Enfermedades Tropicales Desatendidas",
@@ -450,7 +470,9 @@
         "es": "Publicado pelo INS (fev. 2026)",
         "lab": "Reforço da capacidade laboratorial de análise de água em 5 províncias; tempo de resposta laboratorial inferior a 48 horas para surtos prioritários.",
         "u": "https://ins.gov.mz/wp-content/uploads/2026/02/PNAS-MC_MOZAMBIQUE_download.pdf",
-        "f": "INS"
+        "f": "INS",
+        "ligacao_area": "clima",
+        "ligacao_lab": "Prevê reforçar a capacidade laboratorial de análise de água em cinco províncias e um tempo de resposta laboratorial inferior a 48 horas para surtos prioritários."
       },
       {
         "t": "Estratégia de Saúde Digital (ESD-MZ)",
@@ -474,7 +496,9 @@
         "es": "Período concluído; sem novo plano publicado",
         "lab": "Prevê laboratórios sentinela, base de dados nacional e participação no GLASS.",
         "u": "https://cdn.who.int/media/docs/default-source/antimicrobial-resistance/amr-spc-npm/nap-library/nap_20_11_2018---mozambique---2019-2023.pdf?sfvrsn=1349207d_4&download=true",
-        "f": "OMS, biblioteca de planos RAM"
+        "f": "OMS, biblioteca de planos RAM",
+        "ligacao_area": "RAM",
+        "ligacao_lab": "Prevê laboratórios sentinela, uma base de dados nacional e a participação no GLASS."
       },
       {
         "t": "Estratégia Nacional do Programa de Prevenção e Controlo de Infeções",
@@ -484,7 +508,9 @@
         "u": null,
         "f": "OMS/AFRO (notícia)",
         "src": "https://www.afro.who.int/countries/mozambique/news/mozambique-launches-national-strategy-infection-prevention-and-control-strengthen-patient-safety-and",
-        "v0": "vigor"
+        "v0": "vigor",
+        "ligacao_area": "PCI",
+        "ligacao_lab": "ponto de ligação ao laboratório não identificado"
       }
     ],
     "n": "Moçambique",
@@ -539,7 +565,9 @@
         "es": "Publicado pelo INS (out. 2025)",
         "am": "Vigilância laboratorial genómica, Uma Só Saúde. Apoio financeiro e técnico da ASLM, APHL e CDC Moçambique",
         "u": "https://ins.gov.mz/wp-content/uploads/2025/10/PLANO-ESTRAT%C3%89GICO-DA-GEN%C3%93MICA-INTEGRADA-DE-MO%C3%87AMBIQUE-final.pdf",
-        "f": "Instituto Nacional de Saúde"
+        "f": "Instituto Nacional de Saúde",
+        "ligacao_area": "vigilância",
+        "ligacao_lab": "Orientado para a vigilância laboratorial genómica, numa abordagem Uma Só Saúde."
       },
       {
         "t": "Quadro estratégico de laboratório anterior (Estratégia Nacional dos Laboratórios Clínicos 2020–2024)",
@@ -595,7 +623,9 @@
         "es": "Em vigor",
         "lab": "Preparação e resposta, com componente laboratorial.",
         "u": "https://extranet.who.int/cpcd/sites/default/files/public_file_repository/STP_Sao-Tome-and-Principe_Plano-de-Accao-Nacional-de-Seguranca-Sanitaria_2022-2026.pdf",
-        "f": "OMS, base CPCD"
+        "f": "OMS, base CPCD",
+        "ligacao_area": "segurança sanitária",
+        "ligacao_lab": "Plano de preparação e resposta com componente laboratorial."
       },
       {
         "t": "Plano Nacional de Luta contra a Resistência aos Antimicrobianos",
@@ -603,7 +633,9 @@
         "es": "Período concluído",
         "lab": null,
         "u": "https://leap.unep.org/en/countries/st/national-legislation/national-plan-combat-antimicrobial-resistance-pan-2023-2025",
-        "f": "FAOLEX / LEAP"
+        "f": "FAOLEX / LEAP",
+        "ligacao_area": "RAM",
+        "ligacao_lab": "ponto de ligação ao laboratório não identificado"
       },
       {
         "t": "Plano Estratégico Nacional de luta contra o VIH, Hepatites e ITS",
@@ -628,7 +660,9 @@
         "lab": null,
         "u": null,
         "f": "OMS/AFRO (notícia)",
-        "src": "https://www.afro.who.int/pt/node/5154"
+        "src": "https://www.afro.who.int/pt/node/5154",
+        "ligacao_area": "organização do sistema",
+        "ligacao_lab": "ponto de ligação ao laboratório não identificado"
       }
     ],
     "n": "São Tomé e Príncipe",
@@ -682,7 +716,9 @@
         "es": "Publicada",
         "am": "Prevê um laboratório de controlo de qualidade de medicamentos e a estruturação dos laboratórios de saúde pública",
         "u": "https://minsaude.st/wp-content/uploads/2023/08/POLITICA-FARMACEUTICA-NACIONAL-2019-2029.pdf",
-        "f": "Ministério da Saúde de STP"
+        "f": "Ministério da Saúde de STP",
+        "ligacao_area": "farmácia",
+        "ligacao_lab": "Prevê um laboratório de controlo de qualidade de medicamentos e a estruturação dos laboratórios de saúde pública."
       }
     ]
   }

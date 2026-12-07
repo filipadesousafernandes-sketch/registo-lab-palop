@@ -337,6 +337,11 @@ footer .dl:hover{box-shadow:inset 0 -3px 0 var(--mus)}
 .iblk .lg{font-size:14px;color:var(--mute)}
 .iblk p{margin:6px 0 0;font-size:15px;line-height:1.45;flex:1}
 .iblk .ln{font-weight:600;font-size:14.5px;text-decoration:underline;text-decoration-color:var(--mus);text-decoration-thickness:2px;text-underline-offset:3px}
+.liga{margin:2px 0 8px;font-size:14px;line-height:1.45;color:var(--mute)}
+.liga-t{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.03em;border:1px solid var(--line);padding:1px 7px;margin-right:6px;color:var(--ink)}
+.iamb{margin-top:clamp(28px,4vw,48px);padding-top:clamp(20px,3vw,28px);border-top:1px solid var(--line);max-width:78ch}
+.iamb h2{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mus-ink);margin:0 0 8px}
+.iamb p{margin:0;font-size:16px;line-height:1.55;color:var(--mute)}
 .ifoot{background:#2b2b2b;color:#d9d9d9;font-size:13.5px;padding:0 max(5vw,16px)}
 .ifoot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;padding-block:12px}
 .ifoot-d{color:#f2c230}
@@ -450,7 +455,8 @@ body[data-view=inicio] footer.band{display:none}
 </div>
 </div></section>
 <div class="inov" id="i-nov" hidden><div class="wrap"><p class="inov-d" id="i-nov-d"></p><ul id="i-nov-l"></ul></div></div>
-<section class="band"><div class="wrap"><div class="iblocks" id="i-blocks"></div></div></section>
+<section class="band"><div class="wrap"><div class="iblocks" id="i-blocks"></div>
+<div class="iamb" id="i-ambito"><h2>Âmbito</h2><p>O registo parte do laboratório clínico e da sua capacitação: organização da rede, testes por nível de cuidados, qualidade, formação, equipamento, reagentes, financiamento e banco de sangue. Como o laboratório funciona dentro de um sistema, o registo inclui também documentos de vigilância, segurança sanitária, resistência aos antimicrobianos, programas de doença e outras áreas, assinalando em cada caso o ponto de ligação ao laboratório clínico.</p></div></div></section>
 <div class="ifoot"><div class="wrap"><span>Registo independente, a partir de fontes públicas. Não representa posições institucionais.</span><span class="ifoot-d" id="i-rev"></span></div></div>
 </div><!-- /v-inicio -->
 
@@ -506,6 +512,10 @@ body[data-view=inicio] footer.band{display:none}
 <div class="box" style="grid-column:1/-1">
 <h3>Pergunta orientadora</h3>
 <p>Quem decide, financia e sustenta o diagnóstico laboratorial de rotina nos PALOP?</p>
+</div>
+<div class="box" id="ambito" style="grid-column:1/-1">
+<h3>Âmbito</h3>
+<p>O registo parte do laboratório clínico e da sua capacitação: organização da rede, testes por nível de cuidados, qualidade, formação, equipamento, reagentes, financiamento e banco de sangue. Como o laboratório funciona dentro de um sistema, o registo inclui também documentos de vigilância, segurança sanitária, resistência aos antimicrobianos, programas de doença e outras áreas, assinalando em cada caso o ponto de ligação ao laboratório clínico.</p>
 </div>
 <div class="box">
 <h3>Fontes</h3>
@@ -851,6 +861,8 @@ let onlyNow=false;
 const sortV=l=>l.map(x=>({...x,v:vig(x)})).sort((p,q)=>VO[p.v]-VO[q.v]);
 const cnt=l=>{const n={vigor:0,prep:0,ref:0,past:0};l.forEach(x=>n[x.v]++);return n};
 const sumL=n=>[['vigor','em vigor'],['prep','em preparação'],['ref','sem vigência definida'],['past','concluídos']].filter(z=>n[z[0]]).map(z=>`${n[z[0]]} ${z[1]}`).join(' · ');
+/* Documentos de outras áreas: etiqueta discreta com a área e o ponto de ligação ao laboratório clínico */
+const liga=d=>d.ligacao_area?`<p class="liga"><span class="liga-t">Ligação: ${esc(d.ligacao_area)}</span> ${esc(d.ligacao_lab||'')}</p>`:'';
 const badge=v=>`<span class="vb ${v}">${VL[v]}</span>`;
 const mk=v=>v==null?['mk-u','Sem resposta']:v?['mk-y','Sim']:['mk-n','Não consta da lista publicada'];
 function show(k){
@@ -869,12 +881,12 @@ function show(k){
  <div class="filt" role="group" aria-label="Filtrar documentos por vigência"><span>Documentos:</span>
  <button data-f="all" aria-pressed="${!onlyNow}">Todos</button><button data-f="now" aria-pressed="${onlyNow}">Em vigor em 2026</button></div>
  <div class="sub">${ico('doc')}Instrumentos de política e planeamento laboratorial <span class="cnt">${sumL(nd)}</span></div>
- <div class="docs">${vis(D).map(d=>`<div class="doc ${d.v}">${badge(d.v)}<h4>${esc(d.t)}</h4>
+ <div class="docs">${vis(D).map(d=>`<div class="doc ${d.v}">${badge(d.v)}<h4>${esc(d.t)}</h4>${liga(d)}
  <div class="meta"><span class="t">${esc(d.tp)}</span><span>${esc(d.per)}</span></div>
  <p><b>Estado:</b> ${esc(d.es)}</p><p><b>Âmbito:</b> ${esc(d.am)}</p>
  <p class="acc">${d.u?`<a href="${esc(d.u)}">Abrir documento</a>`:'<span class="miss">Texto integral não disponível em acesso público</span>'} · <span class="src">${d.src?`<a href="${esc(d.src)}">${esc(d.f)}</a>`:esc(d.f)}</span></p></div>`).join('')}</div>${empty(vis(D))}${hid(nd)}
  <div class="sub">${ico('tubo')}Planos de ação com componente de laboratório e diagnóstico <span class="cnt">${sumL(na)}</span></div>
- <div class="docs">${vis(A).map(a=>`<div class="doc act ${a.v}">${badge(a.v)}<h4>${esc(a.t)}</h4>
+ <div class="docs">${vis(A).map(a=>`<div class="doc act ${a.v}">${badge(a.v)}<h4>${esc(a.t)}</h4>${liga(a)}
  <div class="meta"><span class="t">${esc(a.per)}</span><span>${esc(a.es)}</span></div>
  <p>${a.lab?`<b>Laboratório e diagnóstico:</b> ${esc(a.lab)}`:'<span class="miss">Componente laboratorial por analisar</span>'}</p>
  <p class="acc">${a.u?`<a href="${esc(a.u)}">Abrir fonte</a>`:'<span class="miss">Texto integral não disponível em acesso público</span>'} · <span class="src">${a.src?`<a href="${esc(a.src)}">${esc(a.f)}</a>`:esc(a.f)}</span></p></div>`).join('')}</div>${empty(vis(A))}${hid(na)}
