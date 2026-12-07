@@ -143,6 +143,8 @@ table.cmp{width:100%;border-collapse:collapse;font-size:15.5px}
 ul{padding-left:20px;margin:0 0 12px}
 footer{font-size:14.5px;color:var(--mute)}
 footer .wrap{border-top:1px solid var(--line);padding-top:20px}
+footer .dl{font:600 14.5px "Source Sans 3",sans-serif;border:0;background:var(--panel);color:var(--ink);padding:9px 16px;min-height:44px;cursor:pointer}
+footer .dl:hover{box-shadow:inset 0 -3px 0 var(--mus)}
 .mono{font-variant-numeric:tabular-nums;font-weight:600}
 /* Separadores da página */
 .navbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:0 max(5vw,16px);margin-top:clamp(20px,2.6vw,32px)}
@@ -309,8 +311,8 @@ footer .wrap{border-top:1px solid var(--line);padding-top:20px}
 
 <div class="hero">
 <div class="kpanel">
-<div class="big"><b>4 <small>de 6</small></b><span>países com política ou estratégia laboratorial aprovada, segundo o inquérito OMS/AFRO de 2025</span></div>
-<div class="big"><b>0 <small>de 6</small></b><span>países com plano laboratorial nacional em vigor disponível em acesso público</span></div>
+<div class="big"><b>4 <small>dos 5</small></b><span>países respondentes reportaram política ou estratégia laboratorial aprovada (inquérito OMS/AFRO de 2025)</span></div>
+<div class="big"><b>6 <small>países pesquisados</small></b><span>Em nenhum foi localizado em acesso público um plano laboratorial nacional de âmbito geral em vigor</span></div>
 <div class="big"><b>1</b><span>plano laboratorial temático em vigor e publicado: genómica integrada, Moçambique 2026–2035</span></div>
 <div class="big"><b>5 <small>de 6</small></b><span>países responderam ao inquérito OMS/AFRO de 2025</span></div>
 </div>
@@ -351,6 +353,10 @@ footer .wrap{border-top:1px solid var(--line);padding-top:20px}
 <p>Esta nota descreve as fontes, os critérios e os limites do levantamento. É informação de enquadramento e não faz parte da análise apresentada acima.</p>
 </div>
 <div class="annex-grid">
+<div class="box" style="grid-column:1/-1">
+<h3>Pergunta orientadora</h3>
+<p>Quem decide, financia e sustenta o diagnóstico laboratorial de rotina nos PALOP?</p>
+</div>
 <div class="box">
 <h3>Fontes</h3>
 <p><b>Inquérito OMS/AFRO 2025.</b> Listas de países nas notas de rodapé do relatório de progresso da Estratégia Regional de Diagnóstico e Laboratório (AFR/RC76/INF.DOC/3, junho de 2026). Responderam 45 dos 47 Estados-Membros. A informação é reportada pelos próprios países.</p>
@@ -372,6 +378,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:20px}
 <h3>Limitações</h3>
 <ul>
 <li>Os indicadores do inquérito OMS/AFRO são autodeclarados. Cabo Verde não respondeu ao inquérito de 2025.</li>
+<li>Nas fichas e no quadro comparativo, «Sim» indica que o país consta da lista publicada no relatório AFR/RC76/INF.DOC/3; «Não consta da lista publicada» indica que o país respondeu ao inquérito mas não figura nessa lista, o que não confirma a ausência; «Sem resposta» aplica-se só a Cabo Verde, que não respondeu.</li>
 <li>A ausência de um documento em acesso público não significa que ele não exista; muitos instrumentos circulam apenas a nível institucional.</li>
 <li>As referências provenientes de fontes secundárias estão identificadas na ficha de cada país.</li>
 <li>O conteúdo laboratorial dos planos nacionais de saúde será objeto de análise detalhada numa fase seguinte.</li>
@@ -489,6 +496,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:20px}
 <p id="f-nota">Registo independente, elaborado a partir de fontes públicas. Não representa posições institucionais.</p>
 <p>Registo de políticas laboratoriais nos PALOP · Filipa de Sousa Fernandes · Última consulta: <span class="mono">07.12.2026</span></p>
 <p>Fonte do inquérito: <a href="https://www.afro.who.int/sites/default/files/2026-06/AFR-RC76-INF-DOC-3%20Progress%20report%20on%20the%20Regional%20strategy%20on%20diagnostic%20and%20laboratory%20services%20and%20systems%202023-2032.pdf">OMS/AFRO, AFR/RC76/INF.DOC/3 (2026)</a></p>
+<p><button class="dl" id="dl-dados" type="button">Descarregar dados e metodologia</button></p>
 </div></footer>
 
 <script>
@@ -496,7 +504,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:20px}
 const GEO=__GEO__;
 const IND=[['unidade','Unidade nacional de laboratório'],['politica','Política ou estratégia laboratorial aprovada'],['lnde','Lista nacional de diagnósticos essenciais'],['orcamento','Linha orçamental para o laboratório'],['transporte','Sistema de transporte de amostras'],['sgq','Sistema nacional de gestão da qualidade (laboratórios de saúde pública)'],['csp','Testes básicos em pelo menos 75% dos cuidados primários'],['mon','Mecanismo nacional de monitorização'],['rep','Reporte regular à OMS']];
 const CATS={doc:[['c1','Plano geral em vigor, em acesso público','var(--mus)'],['c2','Documentos temáticos ou de períodos anteriores','var(--mus2)'],['c3','Instrumento referido, texto não disponível','url(#hm)'],['c4','Sem instrumento laboratorial identificado','var(--grey)']],
-dec:[['d1','Política ou estratégia aprovada','var(--mus)'],['d2','Sem política ou estratégia aprovada','var(--grey)'],['d3','Sem resposta ao inquérito','url(#hg)']]};
+dec:[['d1','Política ou estratégia aprovada','var(--mus)'],['d2','Política aprovada não consta da lista publicada','var(--grey)'],['d3','Sem resposta ao inquérito','url(#hg)']]};
 const C=__DADOS__;
 /* Data da última revisão do Registo (data/paises.json); atualizar em cada revisão */
 const REV='2026-12-07';
@@ -630,7 +638,7 @@ const sortV=l=>l.map(x=>({...x,v:vig(x)})).sort((p,q)=>VO[p.v]-VO[q.v]);
 const cnt=l=>{const n={vigor:0,prep:0,ref:0,past:0};l.forEach(x=>n[x.v]++);return n};
 const sumL=n=>[['vigor','em vigor'],['prep','em preparação'],['ref','sem vigência definida'],['past','concluídos']].filter(z=>n[z[0]]).map(z=>`${n[z[0]]} ${z[1]}`).join(' · ');
 const badge=v=>`<span class="vb ${v}">${VL[v]}</span>`;
-const mk=v=>v==null?['mk-u','Sem dados']:v?['mk-y','Sim']:['mk-n','Não'];
+const mk=v=>v==null?['mk-u','Sem resposta']:v?['mk-y','Sim']:['mk-n','Não consta da lista publicada'];
 function show(k){
  const prev=cur,c=C.find(x=>x.k===k)||C[2];cur=c.k;
  for(const b of tabs.children){b.setAttribute('aria-current',b.dataset.k===cur);b.setAttribute('aria-selected',b.dataset.k===cur)}
@@ -750,6 +758,88 @@ document.getElementById('a-rev').textContent=`Última revisão: ${flong(AT.revis
 document.getElementById('a-rev2').textContent=flong(AT.revisto);
 /* Rodapé: nota de enquadramento com a revisão mais recente dos três conjuntos de dados (Registo, Sinais, Atores) */
 document.getElementById('f-nota').textContent=`Registo independente, elaborado a partir de fontes públicas. Não representa posições institucionais. Última revisão: ${flong([REV,SN.revisto,AT.revisto].sort().pop())}.`;
+
+/* ---------- Descarga: .zip com os dados (JSON e CSV) e LEIA-ME com a metodologia ----------
+   Gerado no navegador a partir dos dados já incluídos na página: o ficheiro único continua autónomo. */
+{
+ const PUB='https://filipadesousafernandes-sketch.github.io/registo-lab-palop/';
+ const crcT=(()=>{const T=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0}return T})();
+ const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=crcT[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+ /* Zip sem compressão (método «store»), nomes em UTF-8 */
+ function zip(files){
+  const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+  const d=new Date(),dt=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1))&0xFFFF,dd=(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate())&0xFFFF;
+  for(const [name,text] of files){
+   const nb=enc.encode(name),data=enc.encode(text),crc=crc32(data);
+   const h=new DataView(new ArrayBuffer(30));
+   h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,dt,true);h.setUint16(12,dd,true);
+   h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,nb.length,true);h.setUint16(28,0,true);
+   parts.push(h,nb,data);
+   const c=new DataView(new ArrayBuffer(46));
+   c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);c.setUint16(12,dt,true);c.setUint16(14,dd,true);
+   c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,nb.length,true);c.setUint32(42,off,true);
+   cd.push(c,nb);off+=30+nb.length+data.length;
+  }
+  const cdSize=cd.reduce((s,x)=>s+x.byteLength,0),e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cdSize,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cd,e],{type:'application/zip'});
+ }
+ /* CSV com ponto e vírgula e BOM (abre corretamente no Excel em português) */
+ const csv=(cab,linhas)=>'\ufeff'+[cab,...linhas].map(r=>r.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(';')).join('\r\n')+'\r\n';
+ const fontes=f=>(Array.isArray(f)?f:f?[f]:[]).map(x=>x.url?x.nome+' <'+x.url+'>':x.nome).join(' | ');
+ const IK=IND.map(i=>i[0]),ind=v=>v==null?'sem resposta':v?'sim':'não consta da lista publicada';
+ /* Texto das três notas metodológicas, tal como aparecem na página */
+ const nota=sel=>{const s=document.querySelector(sel);if(!s)return '';const out=[];
+  const h=s.querySelector('h2');if(h)out.push(h.textContent.trim().toUpperCase(),'');
+  for(const b of s.querySelectorAll('.box')){const t=b.querySelector('h3');if(t)out.push('— '+t.textContent.trim());
+   for(const e of b.querySelectorAll('p,li,dt,dd'))out.push((e.tagName==='LI'?'• ':e.tagName==='DD'?'  ':'')+e.textContent.replace(/\s+/g,' ').trim());out.push('')}
+  return out.join('\n')};
+ document.getElementById('dl-dados').addEventListener('click',()=>{
+  const rev=[REV,SN.revisto,AT.revisto].sort().pop(),ver=flong(rev),ano=rev.slice(0,4);
+  const atorById=Object.fromEntries(AT.atores.map(a=>[a.id,a]));
+  const files=[
+   ['paises.json',JSON.stringify(C,null,2)],
+   ['sinais.json',JSON.stringify(SN,null,2)],
+   ['atores.json',JSON.stringify(AT,null,2)],
+   ['paises.csv',csv(['k','pais','categoria_documental','categoria_inquerito',...IND.map(i=>i[1]),'situacao','nota'],
+     C.map(c=>[c.k,c.n,c.doc,c.dec,...IK.map(k=>ind(c.d?c.d[k]:null)),c.st,c.nota]))],
+   ['paises-documentos.csv',csv(['k','pais','lista','titulo','tipo','periodo','estado','ambito_ou_resumo_laboratorial','vigencia','texto_integral','fonte','ligacao_fonte'],
+     C.flatMap(c=>[...c.docs.map(x=>[c.k,c.n,'instrumento',x.t,x.tp,x.per,x.es,x.am,VL[vig(x)],x.u,x.f,x.src]),
+      ...c.acts.map(x=>[c.k,c.n,'plano de ação',x.t,'',x.per,x.es,x.lab==null?'componente laboratorial por analisar':x.lab,VL[vig(x)],x.u,x.f,x.src])]))],
+   ['sinais.csv',csv(['id','titulo','paises','data','tipo','sinal','leitura_possivel','sinais_em_contrario','forca','horizonte','fontes','indicios'],
+     SN.sinais.map(s=>[s.id,s.titulo,s.paises.map(nome).join(' | '),s.data,s.tipo,s.sinal,s.leitura,s.contra,s.forca,s.horizonte_fim?s.horizonte+'–'+s.horizonte_fim:s.horizonte,fontes(s.fontes),
+      (s.indicios||[]).map(i=>i.data+': '+i.texto+' ('+i.fonte+(i.url?' <'+i.url+'>':'')+(i.tipo?', '+i.tipo:'')+')').join(' | ')]))],
+   ['atores.csv',csv(['ator_id','ator','tipo_ator','origem','pais','papel','objeto','periodo','fontes'],
+     AT.ligacoes.map(l=>{const a=atorById[l.ator]||{};return [l.ator,a.nome,a.tipo,a.origem,nome(l.pais),l.papel,l.objeto,l.periodo,fontes(l.fonte)]}))],
+   ['LEIA-ME.txt',[
+    'REGISTO PALOP — LABORATÓRIO E DIAGNÓSTICO',
+    'Políticas e planos nacionais de laboratório nos PALOP',
+    '',
+    'Versão: '+ver+' (data da última revisão dos dados)',
+    'Endereço: '+PUB,
+    '',
+    'COMO CITAR',
+    'Fernandes, F. S. ('+ano+'). Registo PALOP — Laboratório e diagnóstico. Versão de '+ver+'. '+PUB,
+    '',
+    'FICHEIROS',
+    '• paises.json, sinais.json, atores.json — dados completos, no formato usado pelo site.',
+    '• paises.csv — um país por linha, com os indicadores do inquérito OMS/AFRO de 2025.',
+    '• paises-documentos.csv — um instrumento ou plano de ação por linha, com a vigência calculada.',
+    '• sinais.csv — um sinal por linha; fontes e indícios separados por « | ».',
+    '• atores.csv — uma ligação ator–país por linha.',
+    'Os CSV usam ponto e vírgula como separador e codificação UTF-8.',
+    '',
+    'Revisões: Registo '+flong(REV)+' · Sinais '+flong(SN.revisto)+' · Atores '+flong(AT.revisto)+'.',
+    '',
+    nota('#metodologia'),
+    nota('section[aria-labelledby="a-met-h"]'),
+    nota('section[aria-labelledby="s-met-h"]')
+   ].join('\r\n').replace(/\r?\n/g,'\r\n')]
+  ];
+  const a=document.createElement('a');a.href=URL.createObjectURL(zip(files));a.download='registo-palop-'+rev+'.zip';
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+ });
+}
 {
  const L=AT.ligacoes,np=new Set(L.map(l=>l.pais)).size,na=new Set(L.map(l=>l.ator)).size;
  document.getElementById('a-kpis').innerHTML=`<div class="big"><b class="num">${na}</b><span>atores com papel documentado em fontes públicas</span></div>

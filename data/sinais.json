@@ -75,7 +75,7 @@
     },
     {
       "id": "cv-seguranca-sanitaria",
-      "titulo": "Cabo Verde coloca o laboratório no centro do investimento em segurança sanitária",
+      "titulo": "Cabo Verde coloca o laboratório no centro do custo previsto em segurança sanitária",
       "paises": ["cabo-verde"],
       "data": "2024-02-01",
       "tipo": "Política",
@@ -188,7 +188,7 @@
       "paises": ["angola", "cabo-verde", "guine-bissau", "guine-equatorial", "mocambique", "sao-tome"],
       "data": "2026-11-26",
       "tipo": "Padrão transversal",
-      "sinal": "Nos seis países, os documentos em vigor com componente laboratorial explícita são maioritariamente planos de tuberculose, VIH, malária, resistência antimicrobiana e segurança sanitária. Nenhum país tem um plano laboratorial geral em vigor com texto disponível em acesso público. O diagnóstico continua financiado sobretudo através de instrumentos de doença, mas os novos instrumentos (memorandos com os EUA, ciclo GC8 do Fundo Global) introduzem componentes laboratoriais transversais e exigências de integração.",
+      "sinal": "Entre os instrumentos em vigor com componente laboratorial explícita, predominam planos de programas de doença e de segurança sanitária. Que o financiamento siga sobretudo estas vias é uma hipótese que requer dados orçamentais.",
       "leitura": "Pode indicar que o laboratório clínico de rotina (hematologia, bioquímica, microbiologia hospitalar, urgência) não tem ainda um enquadramento político próprio, ficando a sua organização dependente de programas e financiamentos verticais.",
       "contra": "Instrumentos laboratoriais gerais podem existir a nível institucional sem publicação. Quatro dos seis países reportam à OMS política laboratorial aprovada.",
       "forca": "emergente",
