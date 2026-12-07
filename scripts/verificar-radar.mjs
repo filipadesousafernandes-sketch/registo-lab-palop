@@ -60,8 +60,8 @@ igual('Atualização no topo', await page.$eval('#r-upd', e => e.textContent), `
 
 // Filtros: todas as combinações de país × leitura
 const paises = await page.$$eval('[data-rf="p"]', l => l.map(b => b.dataset.v));
-const esperadosP = ['', ...P.map(c => c.k).filter(k => SR.itens.some(x => x.pais === k)), ...(SR.itens.some(x => x.pais === 'regional') ? ['regional'] : [])];
-igual('Botões de país (Todos, países com itens, Regional)', paises, esperadosP);
+const esperadosP = ['', ...P.map(c => c.k), 'regional'];
+igual('Botões de país (Todos, os seis países, Regional)', paises, esperadosP);
 igual('Botões de leitura', await page.$$eval('[data-rf="l"]', l => l.map(b => b.textContent)), ['Todas', 'Investigação', 'Quem decide', 'Terreno']);
 for (const p of esperadosP) for (const l of ['', 'Investigação', 'Quem decide', 'Terreno']) {
   await page.click(`[data-rf="p"][data-v="${p}"]`);
@@ -69,6 +69,7 @@ for (const p of esperadosP) for (const l of ['', 'Investigação', 'Quem decide'
   const esp = SR.itens.filter(x => (!p || x.pais === p) && (!l || x.leitura === l)).length;
   const vis = await page.evaluate(() => [document.querySelectorAll('#r-lista .ritem').length, !!document.getElementById('r-vazio')]);
   igual(`Filtro país=${p || 'Todos'} leitura=${l || 'Todas'}`, vis, [esp, esp === 0]);
+  if (p && l === '' && !SR.itens.some(x => x.pais === p)) igual(`País sem itens (${p}): mensagem própria`, await page.$eval('#r-vazio', e => e.textContent.startsWith('Ainda não há itens no Radar para ')), true);
 }
 await page.click('[data-rf="p"][data-v=""]');
 await page.click('[data-rf="l"][data-v=""]');

@@ -1267,7 +1267,8 @@ function rItem(x){
 }
 function renderRadar(anim){
  radarFeito=true;
- const T=rItens(),paises=[...C.map(c=>c.k).filter(k=>T.some(x=>x.pais===k)),...(T.some(x=>x.pais==='regional')?['regional']:[])];
+ /* Os seis países constam sempre do filtro, mesmo sem itens, mais Regional */
+ const T=rItens(),paises=[...C.map(c=>c.k),'regional'];
  const grp=(lab,key,opts)=>`<div class="fgroup" role="group" aria-label="${lab}"><span>${lab}</span>${opts.map(([v,t])=>`<button data-rf="${key}" data-v="${esc(v)}" aria-pressed="${rf[key]===v}">${esc(t)}</button>`).join('')}</div>`;
  document.getElementById('r-filters').innerHTML=grp('País','p',[['','Todos'],...paises.map(k=>[k,rNome(k)])])+grp('Leitura','l',[['','Todas'],...RLEIT.map(r=>[r[0],r[0]])]);
  const sb=document.getElementById('r-sinal'),sg=rf.s&&rSinal(rf.s);
@@ -1276,7 +1277,7 @@ function renderRadar(anim){
  document.getElementById('r-count').textContent=`${V.length} de ${T.length} itens`+(rf.p||rf.l||rf.s?' (filtro ativo)':'');
  const rec=V.filter(x=>x.data>=rLimite),arq=V.filter(x=>x.data<rLimite),meses=[...new Set(arq.map(x=>x.data.slice(0,7)))];
  const L=document.getElementById('r-lista');
- L.innerHTML=!V.length?'<p class="hint" id="r-vazio">Nenhum item com estes filtros.</p>':
+ L.innerHTML=!V.length?`<p class="hint" id="r-vazio">${rf.p&&!T.some(x=>x.pais===rf.p)?`Ainda não há itens no Radar para ${rf.p==='regional'?'o âmbito regional':esc(rNome(rf.p))}. A pesquisa mensal abrange os seis países.`:'Nenhum item com estes filtros.'}</p>`:
   rec.map(rItem).join('')+(arq.length?`<div class="rarq"><h3>Arquivo</h3>${meses.map(mm=>{const l=arq.filter(x=>x.data.startsWith(mm)),[a,m]=mm.split('-').map(Number);
    return `<details data-mes="${mm}"><summary>${MESL[m-1]} de ${a}<small>${l.length} ${l.length===1?'item':'itens'}</small></summary>${l.map(rItem).join('')}</details>`}).join('')}</div>`:'');
  if(anim)play(L,'fade-in');
