@@ -36,7 +36,8 @@ catch { browser = await chromium.launch({channel: 'msedge'}); } // navegador do 
 const page = await browser.newPage({viewport: {width: 1400, height: 1000}});
 const erros = [];
 page.on('pageerror', e => erros.push(e.message));
-await page.goto(pathToFileURL(resolve('dist/index.html')).href + '#atores');
+// Sem argumento verifica dist/index.html; com um endereço (por ex. o site público) verifica esse endereço
+await page.goto((process.argv[2] || pathToFileURL(resolve('dist/index.html')).href) + '#atores');
 await page.waitForSelector('#a-ifg .agh');
 
 // Estado visível do separador, lido do DOM numa só chamada
