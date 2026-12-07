@@ -145,6 +145,7 @@
     "h143": {"pt":"dos 5","fr":"sur 5","en":"of 5","es":"de 5"},
     "h144": {"pt":"países pesquisados","fr":"pays étudiés","en":"countries surveyed","es":"países estudiados"},
     "h145": {"pt":"de 6","fr":"sur 6","en":"of 6","es":"de 6"},
+    "h146": {"pt":"abre num novo separador","fr":"s’ouvre dans un nouvel onglet","en":"opens in a new tab","es":"se abre en una nueva pestaña"},
     "h142": {"pt":"Tradução automática; a versão de referência é a portuguesa.","fr":"Traduction automatique ; la version de référence est la version portugaise.","en":"Machine translation; the Portuguese version is the reference version.","es":"Traducción automática; la versión de referencia es la portuguesa."}
   },
   "aria": {

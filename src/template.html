@@ -424,6 +424,8 @@ header.band .wrap{position:relative}
 .langs button:focus-visible{outline:2px solid var(--mus);outline-offset:1px}
 .lang-nota{margin:0;font-size:11.5px;color:var(--mute);max-width:26ch;text-align:right;line-height:1.35}
 .lang-nota[hidden]{display:none}
+/* Links externos: ícone ↗ discreto (o texto para leitores de ecrã vem de #ext-desc) */
+a.ext::after{content:"\2197";display:inline-block;margin-left:.18em;font-size:.78em;line-height:1;color:var(--mute);text-decoration:none;font-weight:400}
 small.trad{display:block;font-size:.72em;font-weight:400;color:var(--mute);margin-top:3px;line-height:1.35}
 @media(max-width:700px){.langbox{position:static;margin:-8px 0 14px}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
@@ -440,7 +442,7 @@ small.trad{display:block;font-size:.72em;font-weight:400;color:var(--mute);margi
 <div id="app">
 <header class="band" style="padding-bottom:0"><div class="wrap">
 <div class="langbox"><div class="langs" role="group" aria-label="Língua" data-i18n-al="a011"><button type="button" data-lang="pt" lang="pt" aria-label="Português" aria-pressed="true">PT</button><button type="button" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button><button type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button></div>
-<p class="lang-nota" id="lang-nota" hidden data-i18n="h142">Tradução automática; a versão de referência é a portuguesa.</p></div>
+<p class="lang-nota" id="lang-nota" hidden data-i18n="h142">Tradução automática; a versão de referência é a portuguesa.</p><span id="ext-desc" hidden data-i18n="h146">abre num novo separador</span></div>
 <div class="kicker" data-i18n="h001">Diagnóstico laboratorial clínico · PALOP</div>
 <h1 data-i18n="h002">Políticas e planos nacionais de laboratório nos PALOP</h1>
 </div></header>
@@ -1579,7 +1581,24 @@ const fromHash=()=>{
 onG(window,'hashchange',fromHash);fromHash();
 scan(document.body,AGAIN);
 }
+/* ---------- Links externos (ver CLAUDE.md): abrem sempre num separador novo ----------
+   Um único sítio para todos os links, fixos ou gerados a partir de data/: qualquer <a> com endereço http(s)
+   noutro domínio recebe target="_blank", rel="noopener noreferrer", o ícone ↗ (CSS) e a descrição
+   «abre num novo separador» (#ext-desc, traduzida) para leitores de ecrã. Os links internos ficam como estão. */
+function marcaLinks(root){
+ for(const a of root.querySelectorAll('a[href]')){
+  let u;try{u=new URL(a.getAttribute('href'),location.href)}catch(e){continue}
+  if(/^https?:$/.test(u.protocol)&&u.host!==location.host){
+   a.target='_blank';a.rel='noopener noreferrer';a.classList.add('ext');a.setAttribute('aria-describedby','ext-desc');
+  }else if(a.target==='_blank'){a.removeAttribute('target');a.removeAttribute('rel');a.classList.remove('ext');a.removeAttribute('aria-describedby')}
+ }
+}
+{
+ const app=document.getElementById('app');
+ new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){if(n.matches('a[href]'))marcaLinks(n.parentNode||n);else marcaLinks(n)}}).observe(app,{childList:true,subtree:true});
+}
 boot(false);
+marcaLinks(document.getElementById('app'));
 </script>
 </body>
 </html>
