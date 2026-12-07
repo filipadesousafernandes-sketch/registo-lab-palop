@@ -1,0 +1,31 @@
+{
+  "destaques": {
+    "angola": "Plano Estratégico Nacional de Laboratórios 2024–2028",
+    "cabo-verde": "Laboratório no centro da segurança sanitária",
+    "guine-bissau": "Plano da rede de laboratórios 2023–2028",
+    "guine-equatorial": "Política Nacional de Laboratórios em preparação",
+    "mocambique": "Nova estratégia laboratorial 2026–2035",
+    "sao-tome": "Primeiro laboratório de anatomia patológica (2026)"
+  },
+  "novidades": {
+    "data": "2026-12-07",
+    "mes": "dezembro",
+    "itens": [
+      "Sinais: 6 novos e 11 revistos, incluindo os acordos de saúde com os EUA e o ciclo GC8 do Fundo Global.",
+      "Registo: 6 documentos novos, entre eles os memorandos de saúde EUA–Moçambique e EUA–Angola.",
+      "Atores: 6 atores novos e 18 ligações novas, incluindo Gavi, FHI 360 e GenPath Africa."
+    ]
+  },
+  "mapa": {
+    "nota": "Projeção de Mercator igual à de scripts/gerar-mapa.mjs (fitExtent 16–704 × 16–764). Se o mapa for regenerado, recalcular escala e translação.",
+    "projecao": {"escala": 457.7332990311843, "tx": 230.3763408850922, "ty": 337.988903753559},
+    "rotulos": {
+      "cabo-verde": {"lon": -23.8, "lat": 20.2, "al": "c"},
+      "guine-bissau": {"lon": -14.2, "lat": 6.2, "al": "c"},
+      "guine-equatorial": {"lon": 4.2, "lat": 1.6, "al": "r"},
+      "sao-tome": {"lon": 3.6, "lat": -4.0, "al": "r"},
+      "angola": {"lon": 8.6, "lat": -13.5, "al": "r"},
+      "mocambique": {"lon": 40.5, "lat": -26.5, "al": "l"}
+    }
+  }
+}

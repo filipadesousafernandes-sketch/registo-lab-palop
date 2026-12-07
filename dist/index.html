@@ -299,6 +299,60 @@ footer .dl:hover{box-shadow:inset 0 -3px 0 var(--mus)}
  .ydal .r .c{grid-column:1/-1}
  .ydal .t{grid-column:1}
 }
+/* Página de abertura (#inicio) */
+.ihero{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ikick{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mus-ink);margin:0 0 14px}
+.ititle{font-size:clamp(30px,3.6vw,48px);font-weight:300;line-height:1.12;margin:0 0 18px}
+.ilede{font-size:clamp(17px,1.5vw,19px);font-weight:300;color:var(--mute);line-height:1.5;margin:0 0 26px;max-width:46ch}
+.ibtns{display:flex;flex-wrap:wrap;gap:10px}
+.ib{font:600 15px "Source Sans 3",sans-serif;padding:10px 18px;min-height:46px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;border:1.5px solid var(--ink)}
+.ib-d{background:var(--ink);color:var(--bg)}
+.ib-o{background:transparent;color:var(--ink)}
+.ib-o[aria-expanded=true]{background:var(--panel)}
+.imapbox{position:relative}
+#i-map{display:block;width:100%;height:auto}
+#i-map .ct{fill:var(--land);stroke:var(--bg);stroke-width:.6}
+#i-map .pl{fill:#f2c230;stroke:#f2c230;stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer;transition:fill .2s ease,stroke .2s ease}
+#i-map .pl.sel{fill:#d4a81f;stroke:#d4a81f}
+#i-map .mk{cursor:pointer;outline:none}
+#i-map .mk line{stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
+#i-map .mk circle{fill:var(--ink)}
+#i-map .mk text{font:600 17px "Source Sans 3",sans-serif;fill:var(--ink)}
+#i-map .mk.sel text,#i-map .mk:focus-visible text{text-decoration:underline;text-decoration-color:#f2c230}
+.icard{position:absolute;z-index:3;width:250px;background:#2b2b2b;color:#f2f2f2;padding:14px 16px;font-size:14px;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.icard b{display:block;color:#f2c230;font-size:17px;margin-bottom:6px;font-weight:600}
+.icard .n{display:block}
+.icard p{margin:8px 0 10px;color:#d9d9d9}
+.icard a{color:#fff;font-weight:600;text-decoration-color:#f2c230}
+.inov{background:#2b2b2b;color:#f2f2f2;padding:0 max(5vw,16px)}
+.inov .wrap{padding-block:18px}
+.inov-d{margin:0 0 8px;color:#f2c230;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.inov ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:15.5px;line-height:1.45}
+.iblocks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.iblk{padding:20px 22px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;transition:background .2s ease}
+.iblk:first-child{border-left:0}
+.iblk:hover{background:var(--panel2)}
+.iblk .nm{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mus-ink)}
+.iblk b{font-weight:300;font-size:clamp(44px,4.6vw,60px);line-height:1}
+.iblk .lg{font-size:14px;color:var(--mute)}
+.iblk p{margin:6px 0 0;font-size:15px;line-height:1.45;flex:1}
+.iblk .ln{font-weight:600;font-size:14.5px;text-decoration:underline;text-decoration-color:var(--mus);text-decoration-thickness:2px;text-underline-offset:3px}
+.ifoot{background:#2b2b2b;color:#d9d9d9;font-size:13.5px;padding:0 max(5vw,16px)}
+.ifoot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;padding-block:12px}
+.ifoot-d{color:#f2c230}
+body[data-view=inicio] footer.band{display:none}
+@media(max-width:900px){.ihero{grid-template-columns:minmax(0,1fr)}.imap{order:-1}.iblocks{grid-template-columns:repeat(2,minmax(0,1fr))}.iblk:nth-child(3){border-left:0}.iblk:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:560px){#i-map .mk text{font-size:27px}#i-map .mk circle{r:6px}.iblocks{grid-template-columns:minmax(0,1fr)}.iblk{border-left:0}.iblk:nth-child(n+2){border-top:1px solid var(--line)}.icard{position:static;width:auto;margin-top:10px}}
+@keyframes i-rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes i-drop{from{opacity:0;transform:translateY(-12px)}}
+.motion #v-inicio:not(.idone) .icas{animation:i-rise .45s cubic-bezier(.2,.7,.2,1) both}
+.motion #v-inicio:not(.idone) .icas:nth-child(2){animation-delay:.08s}
+.motion #v-inicio:not(.idone) .icas:nth-child(3){animation-delay:.16s}
+.motion #v-inicio:not(.idone) .icas:nth-child(4){animation-delay:.24s}
+.motion #v-inicio:not(.idone) #i-map .pl{animation:m-fade .45s ease both}
+.motion #v-inicio:not(.idone) .iblk{animation:i-rise .45s cubic-bezier(.2,.7,.2,1) both}
+.motion .inov.in{animation:i-drop .3s cubic-bezier(.2,.7,.2,1)}
+.motion .inov.out{opacity:0;transform:translateY(-8px);transition:opacity .25s ease,transform .25s ease}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
 /* Movimento. Tudo depende da classe .motion, posta pelo script só sem prefers-reduced-motion:
@@ -337,14 +391,36 @@ footer .dl:hover{box-shadow:inset 0 -3px 0 var(--mus)}
 </div></header>
 <div class="navbar" id="navbar"><div class="wrap">
 <nav class="views" aria-label="Separadores da página">
-<a href="#registo" id="tab-registo" aria-current="page">Registo</a>
+<a href="#inicio" id="tab-inicio" aria-current="page">Início</a>
+<a href="#registo" id="tab-registo">Registo</a>
 <a href="#atores" id="tab-atores">Atores</a>
 <a href="#sistemas" id="tab-sistemas">Sistemas de saúde</a>
 <a href="#sinais" id="tab-sinais">Sinais e tendências</a>
 </nav>
 </div></div>
 
-<div id="v-registo">
+
+<div id="v-inicio" hidden>
+<section class="band" style="padding-top:clamp(20px,3vw,40px)"><div class="wrap">
+<div class="ihero">
+<div class="itxt">
+<p class="ikick icas">Seis países · fontes públicas · atualização mensal</p>
+<h2 class="ititle icas">Quem decide, financia e sustenta o diagnóstico laboratorial de rotina nos PALOP?</h2>
+<p class="ilede icas">Políticas, planos, atores e sinais sobre o laboratório clínico em Angola, Cabo Verde, Guiné-Bissau, Guiné Equatorial, Moçambique e São Tomé e Príncipe.</p>
+<div class="ibtns icas"><a class="ib ib-d" href="#registo">Explorar o registo</a><button class="ib ib-o" id="i-nov-btn" type="button" aria-expanded="false" aria-controls="i-nov"></button></div>
+</div>
+<div class="imap"><div class="imapbox" id="i-mapbox">
+<svg id="i-map" viewBox="0 0 720 780" role="img" aria-label="Mapa de África com os seis PALOP assinalados"></svg>
+<div class="icard" id="i-card" hidden></div>
+</div></div>
+</div>
+</div></section>
+<div class="inov" id="i-nov" hidden><div class="wrap"><p class="inov-d" id="i-nov-d"></p><ul id="i-nov-l"></ul></div></div>
+<section class="band"><div class="wrap"><div class="iblocks" id="i-blocks"></div></div></section>
+<div class="ifoot"><div class="wrap"><span>Registo independente, a partir de fontes públicas. Não representa posições institucionais.</span><span class="ifoot-d" id="i-rev"></span></div></div>
+</div><!-- /v-inicio -->
+
+<div id="v-registo" hidden>
 <section class="band" style="padding-block:0"><div class="wrap">
 <p class="lede">Levantamento dos instrumentos nacionais de política e planeamento para o diagnóstico laboratorial clínico em Angola, Cabo Verde, Guiné-Bissau, Guiné Equatorial, Moçambique e São Tomé e Príncipe. Para cada país apresenta-se a situação reportada no inquérito OMS/AFRO de 2025 e a documentação disponível em acesso público, com fonte e data de consulta.</p>
 <p class="revisto" id="r-rev"></p>
@@ -595,7 +671,7 @@ function scan(root,instant){
  if(!M||!root)return;
  const list=[...(root.matches&&root.matches(RV)?[root]:[]),...root.querySelectorAll(RV)];
  for(const el of list){
-  if(el.classList.contains('rv')||(el.parentElement&&el.parentElement.closest('.rv')))continue;
+  if(el.classList.contains('rv')||(el.parentElement&&el.parentElement.closest('.rv'))||el.closest('#v-inicio'))continue;
   el.classList.add('rv');
   if(instant)el.classList.add('in','done');else io.observe(el);
  }
@@ -1090,8 +1166,133 @@ document.getElementById('v-sistemas').addEventListener('click',e=>{
 });
 renderSistemas(false);
 
-/* ---------- Separadores e endereços (#registo, #atores, #sistemas, #sistemas-<país>, #sinais, #<país>, #s-<sinal>) ---------- */
-const VIEWS={registo:'',atores:'Atores · ',sistemas:'Sistemas de saúde · ',sinais:'Sinais e tendências · '};
+
+/* ---------- Início (#inicio): abertura, mapa dos PALOP, blocos de entrada, novidades ---------- */
+const SITE={"destaques":{"angola":"Plano Estratégico Nacional de Laboratórios 2024–2028","cabo-verde":"Laboratório no centro da segurança sanitária","guine-bissau":"Plano da rede de laboratórios 2023–2028","guine-equatorial":"Política Nacional de Laboratórios em preparação","mocambique":"Nova estratégia laboratorial 2026–2035","sao-tome":"Primeiro laboratório de anatomia patológica (2026)"},"novidades":{"data":"2026-12-07","mes":"dezembro","itens":["Sinais: 6 novos e 11 revistos, incluindo os acordos de saúde com os EUA e o ciclo GC8 do Fundo Global.","Registo: 6 documentos novos, entre eles os memorandos de saúde EUA–Moçambique e EUA–Angola.","Atores: 6 atores novos e 18 ligações novas, incluindo Gavi, FHI 360 e GenPath Africa."]},"mapa":{"nota":"Projeção de Mercator igual à de scripts/gerar-mapa.mjs (fitExtent 16–704 × 16–764). Se o mapa for regenerado, recalcular escala e translação.","projecao":{"escala":457.7332990311843,"tx":230.3763408850922,"ty":337.988903753559},"rotulos":{"cabo-verde":{"lon":-23.8,"lat":20.2,"al":"c"},"guine-bissau":{"lon":-14.2,"lat":6.2,"al":"c"},"guine-equatorial":{"lon":4.2,"lat":1.6,"al":"r"},"sao-tome":{"lon":3.6,"lat":-4,"al":"r"},"angola":{"lon":8.6,"lat":-13.5,"al":"r"},"mocambique":{"lon":40.5,"lat":-26.5,"al":"l"}}}};
+const IPR=SITE.mapa.projecao;
+/* Mercator igual à de scripts/gerar-mapa.mjs: longitude/latitude → coordenadas do viewBox 720 × 780 */
+const iprj=(lon,lat)=>[IPR.tx+IPR.escala*lon*Math.PI/180,IPR.ty-IPR.escala*Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))];
+const imap=document.getElementById('i-map'),icard=document.getElementById('i-card'),imapbox=document.getElementById('i-mapbox');
+const iDocs=k=>{const c=C.find(x=>x.k===k);return c.docs.length+c.acts.length};
+const iAtores=k=>new Set(AT.ligacoes.filter(l=>l.pais===k).map(l=>l.ator)).size;
+const iRev=[REV,SN.revisto,AT.revisto,SY.revisto].sort().pop();
+{
+ const pal=Object.fromEntries(C.map(c=>[c.id,c]));
+ let h='';
+ for(const g of GEO){const c=pal[g.id];h+=c?`<path class="pl" d="${g.d}" data-ik="${c.k}"/>`:`<path class="ct" d="${g.d}"/>`}
+ h+=C.map(c=>`<g class="mk" data-ik="${c.k}" tabindex="0" role="link" aria-label="${esc(c.n)}: ${iDocs(c.k)} documentos, ${iAtores(c.k)} atores com ligação. Abrir a ficha"><line/><circle r="3.6"/><text>${esc(c.n)}</text></g>`).join('');
+ imap.innerHTML=h;
+ imap.dataset.h=Math.min(780,Math.max(...GEO.map(g=>g.b[3]))+14);
+ /* Os PALOP acendem um a um */
+ C.forEach((c,i)=>imap.querySelector(`.pl[data-ik="${c.k}"]`).style.animationDelay=(150+i*150)+'ms');
+ document.getElementById('i-nov-btn').textContent=`O que mudou em ${SITE.novidades.mes}`;
+ document.getElementById('i-nov-d').textContent=`Atualização de ${flong(SITE.novidades.data)}`;
+ document.getElementById('i-nov-l').innerHTML=SITE.novidades.itens.map(t=>`<li>${esc(t)}</li>`).join('');
+ document.getElementById('i-rev').textContent=`Última revisão: ${flong(iRev)}`;
+ /* Blocos de entrada: números sempre calculados a partir dos dados */
+ const B=[
+  ['registo','Registo',C.reduce((s,c)=>s+c.docs.length+c.acts.length,0),`documentos · ${C.length} países`,'Políticas, planos e listas de diagnóstico por país, com vigência e fonte, e as respostas ao inquérito OMS/AFRO de 2025.','Abrir o Registo →'],
+  ['atores','Atores',new Set(AT.ligacoes.map(l=>l.ator)).size,`atores · ${AT.ligacoes.length} ligações`,'Quem tem papel documentado em cada país: financiamento, implementação, apoio técnico, coordenação, formação.','Explorar as ligações →'],
+  ['sistemas','Sistemas de saúde',SY.paises.length,'sistemas em contexto','Organização dos cuidados com a rede laboratorial por nível, quem paga a despesa em saúde e as principais causas de carga de doença.','Ver os sistemas →'],
+  ['sinais','Sinais e tendências',SN.sinais.length,'sinais','O que está a mudar no laboratório nos PALOP, com a força e o horizonte temporal de cada sinal.','Ler os sinais →']];
+ document.getElementById('i-blocks').innerHTML=B.map((b,i)=>`<a class="iblk" href="#${b[0]}" data-ib="${b[0]}" style="animation-delay:${1150+i*100}ms"><span class="nm">${b[1]}</span><b class="num">${b[2]}</b><span class="lg">${b[3]}</span><p>${b[4]}</p><span class="ln">${b[5]}</span></a>`).join('');
+}
+/* Nomes no oceano: parte do ponto fixo (longitude; latitude) e, se o nome tapar terra, outro nome
+   ou sair do mapa, desloca-o até encontrar um lugar livre; a linha vai sempre do país ao nome. */
+let iPlaced=false;
+function iPlace(){
+ if(!imap.getBoundingClientRect().width)return;
+ const X0=matchMedia('(max-width:560px)').matches?-110:0,H0=+imap.dataset.h;
+ imap.setAttribute('viewBox',`${X0} 0 ${720-X0} ${H0}`);imap.dataset.x0=X0;
+ const pt=imap.createSVGPoint(),paths=[...imap.querySelectorAll('path')].map((p,i)=>({p,b:GEO[i].b}));
+ const terra=(x0,y0,x1,y1)=>{for(const L of paths){if(L.b[2]<x0||L.b[0]>x1||L.b[3]<y0||L.b[1]>y1)continue;
+  for(let i=0;i<=12;i++)for(let j=0;j<=4;j++){pt.x=x0+(x1-x0)*i/12;pt.y=y0+(y1-y0)*j/4;if(L.p.isPointInFill(pt))return true}}return false};
+ const feitos=[],linhas=[];
+ /* Segmento × retângulo (Liang–Barsky) */
+ const corta=(ax,ay,bx,by,r)=>{let t0=0,t1=1;const dx=bx-ax,dy=by-ay;
+  for(const [p,q] of [[-dx,ax-r[0]],[dx,r[2]-ax],[-dy,ay-r[1]],[dy,r[3]-ay]]){if(p===0){if(q<0)return false}else{const u=q/p;if(p<0){if(u>t1)return false;if(u>t0)t0=u}else{if(u<t0)return false;if(u<t1)t1=u}}}
+  return t0<=t1};
+ const fim=(cx,cy,r)=>[Math.max(r[0],Math.min(cx,r[2])),Math.max(r[1],Math.min(cy,r[3]))];
+ /* Ordem de colocação: primeiro os nomes com menos espaço livre à volta (ilhas e costa ocidental) */
+ const ORDEM=['cabo-verde','guine-bissau','sao-tome','guine-equatorial','angola','mocambique'];
+ for(const c of [...C].sort((p,q)=>ORDEM.indexOf(p.k)-ORDEM.indexOf(q.k))){
+  const r=SITE.mapa.rotulos[c.k],g=GEO.find(x=>x.id===c.id),mk=imap.querySelector(`.mk[data-ik="${c.k}"]`),t=mk.querySelector('text');
+  const [ax,ay]=iprj(r.lon,r.lat);
+  t.setAttribute('text-anchor',{c:'middle',l:'start',r:'end'}[r.al]||'middle');t.setAttribute('dominant-baseline','central');
+  /* Mede o nome uma vez no ponto fixo; os candidatos são deslocações dessa caixa, em grelha, do mais próximo para o mais afastado */
+  t.setAttribute('x',ax.toFixed(1));t.setAttribute('y',ay.toFixed(1));
+  const b0=t.getBBox(),B=[b0.x-3,b0.y-2,b0.x+b0.width+3,b0.y+b0.height+2];
+  const cand=[];for(let dy=-B[1];dy<=H0-B[3];dy+=6)for(let dx=X0-B[0];dx<=720-B[2];dx+=6)cand.push([Math.round(dx/6)*6,Math.round(dy/6)*6]);
+  cand.push([0,0]);cand.sort((p,q)=>(p[0]*p[0]+p[1]*p[1])-(q[0]*q[0]+q[1]*q[1]));
+  let box=null,reserva=null;
+  for(const [dx,dy] of cand){
+   const x0=B[0]+dx,y0=B[1]+dy,x1=B[2]+dx,y1=B[3]+dy;
+   if(x0<X0+2||y0<2||x1>718||y1>H0-2)continue;
+   if(feitos.some(d=>!(x1+10<d[0]||x0-10>d[2]||y1+10<d[1]||y0-10>d[3])))continue;
+   /* a linha deste país não atravessa outros nomes, e este nome não tapa linhas já desenhadas */
+   {const [ex,ey]=fim(g.c[0],g.c[1],[x0,y0,x1,y1]);if(feitos.some(d=>corta(g.c[0],g.c[1],ex,ey,d))||linhas.some(l=>corta(l[0],l[1],l[2],l[3],[x0,y0,x1,y1])))continue}
+   /* reserva: dentro do mapa e sem tocar outros nomes, mesmo que sobre terra */
+   if(!reserva)reserva=[dx,dy,x0,y0,x1,y1];
+   if(terra(x0,y0,x1,y1))continue;
+   box=[x0,y0,x1,y1];t.setAttribute('x',(ax+dx).toFixed(1));t.setAttribute('y',(ay+dy).toFixed(1));break;
+  }
+  if(!box&&reserva){t.setAttribute('x',(ax+reserva[0]).toFixed(1));t.setAttribute('y',(ay+reserva[1]).toFixed(1));box=reserva.slice(2)}
+  if(!box){t.setAttribute('x',ax);t.setAttribute('y',ay);const b=t.getBBox();box=[b.x,b.y,b.x+b.width,b.y+b.height]}
+  feitos.push(box);mk.dataset.box=box.map(v=>v.toFixed(1)).join(',');
+  const [cx,cy]=g.c,[ex,ey]=fim(cx,cy,box);linhas.push([cx,cy,ex,ey]);
+  const ci=mk.querySelector('circle'),ln=mk.querySelector('line');
+  ci.setAttribute('cx',cx);ci.setAttribute('cy',cy);
+  ln.setAttribute('x1',cx);ln.setAttribute('y1',cy);ln.setAttribute('x2',ex.toFixed(1));ln.setAttribute('y2',ey.toFixed(1));
+ }
+ iPlaced=true;
+}
+/* Cartão do país: junto ao nome (por baixo do mapa no telemóvel) */
+let iSel=null,iTouchT=0,iSelToque=null,iHide=0;
+function iShow(k){
+ clearTimeout(iHide);iSel=k;const c=C.find(x=>x.k===k);
+ for(const e of imap.querySelectorAll('[data-ik]'))e.classList.toggle('sel',e.dataset.ik===k);
+ icard.innerHTML=`<b>${esc(c.n)}</b><span class="n" data-cn="docs">${iDocs(k)} documentos no registo</span><span class="n" data-cn="atores">${iAtores(k)} atores com ligação</span><p data-cn="dest">${esc(SITE.destaques[k]||'')}</p><a href="#${k}">Abrir a ficha →</a>`;
+ icard.dataset.k=k;icard.hidden=false;
+ if(matchMedia('(max-width:560px)').matches){icard.style.left=icard.style.top='';return}
+ const x0=+imap.dataset.x0||0,s=imap.getBoundingClientRect().width/(720-x0),b=imap.querySelector(`.mk[data-ik="${k}"]`).dataset.box.split(',').map(Number);
+ const W=imapbox.clientWidth,H=imapbox.clientHeight,cw=icard.offsetWidth,ch=icard.offsetHeight;
+ let left=(b[0]-x0)*s,top=b[3]*s+6;
+ if(left+cw>W)left=W-cw;if(left<0)left=0;
+ if(top+ch>H)top=b[1]*s-ch-6;
+ icard.style.left=left+'px';icard.style.top=Math.max(0,top)+'px';
+}
+function iClear(){iSel=null;icard.hidden=true;for(const e of imap.querySelectorAll('.sel'))e.classList.remove('sel')}
+imap.addEventListener('touchstart',()=>{iTouchT=Date.now();iSelToque=iSel},{passive:true});
+imap.addEventListener('pointerover',e=>{const t=e.target.closest('[data-ik]');if(t&&e.pointerType==='mouse'&&Date.now()-iTouchT>800)iShow(t.dataset.ik)});
+imapbox.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&Date.now()-iTouchT>800)iHide=setTimeout(iClear,250)});
+icard.addEventListener('pointerenter',()=>clearTimeout(iHide));
+imap.addEventListener('click',e=>{const t=e.target.closest('[data-ik]');if(!t)return;const k=t.dataset.ik;
+ /* No toque, o primeiro toque mostra o cartão; o segundo (ou «Abrir a ficha») abre a ficha */
+ if(Date.now()-iTouchT<800&&iSelToque!==k){iShow(k);iSelToque=k;return}
+ location.hash=k});
+imap.addEventListener('focusin',e=>{const t=e.target.closest('.mk');if(t)iShow(t.dataset.ik)});
+imap.addEventListener('keydown',e=>{const t=e.target.closest('.mk');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();location.hash=t.dataset.ik}});
+/* Faixa de novidades: abre e fecha no mesmo botão */
+{
+ const btn=document.getElementById('i-nov-btn'),nov=document.getElementById('i-nov');
+ btn.addEventListener('click',()=>{const on=btn.getAttribute('aria-expanded')!=='true';btn.setAttribute('aria-expanded',on);
+  clearTimeout(nov._t);
+  if(on){nov.classList.remove('out');nov.hidden=false;play(nov,'in')}
+  else if(M){nov.classList.add('out');nov._t=setTimeout(()=>{nov.hidden=true;nov.classList.remove('out','in')},260)}
+  else nov.hidden=true});
+}
+/* Chamado por view() quando a abertura fica visível: coloca os nomes e encerra as animações de entrada */
+let iShown=false;
+function iniciar(){
+ if(!iPlaced)iPlace();
+ if(!iShown){iShown=true;setTimeout(()=>document.getElementById('v-inicio').classList.add('idone'),2600)}
+}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(curView==='inicio'){iPlaced=false;iPlace()}});
+addEventListener('resize',()=>{if(iSel&&curView==='inicio')iShow(iSel)},{passive:true});
+matchMedia('(max-width:560px)').addEventListener('change',()=>{iPlaced=false;if(curView==='inicio')iPlace();if(iSel)iShow(iSel)});
+
+/* ---------- Separadores e endereços (#inicio, #registo, #atores, #sistemas, #sistemas-<país>, #sinais, #<país>, #s-<sinal>) ---------- */
+const VIEWS={inicio:'',registo:'Registo · ',atores:'Atores · ',sistemas:'Sistemas de saúde · ',sinais:'Sinais e tendências · '};
 let curView=null;
 function view(v){
  const old=curView&&curView!==v?document.getElementById('v-'+curView):null,nv=document.getElementById('v-'+v);
@@ -1109,6 +1310,8 @@ function view(v){
   play(nv,'fade-in');
  }
  curView=v;
+ document.body.dataset.view=v;
+ if(v==='inicio')iniciar();
  document.title=VIEWS[v]+'Políticas laboratoriais nos PALOP';
 }
 /* Cabeçalho fixo: a barra dos separadores ganha uma linha fina quando a página desce */
@@ -1131,7 +1334,8 @@ const fromHash=()=>{
   if(!document.getElementById(h)){sf.p=sf.f=sf.h='';renderSinais()}
   view('sinais');document.getElementById(h).scrollIntoView()}
  else if(C.some(c=>c.k===h)){view('registo');show(h);if(!first)document.getElementById('fichas').scrollIntoView()}
- else{view('registo');if(!cur)show('');up()}
+ else if(h==='registo'){view('registo');if(!cur)show('');up()}
+ else{view('inicio');if(!cur)show('');up()}
  first=false;
 };
 addEventListener('hashchange',fromHash);fromHash();

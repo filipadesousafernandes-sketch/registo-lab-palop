@@ -30,7 +30,7 @@ const erros = [];
 page.on('pageerror', e => erros.push(e.message));
 await page.goto(BASE + '#sistemas');
 await page.waitForSelector('#y-box [data-yn]');
-igual('Ordem dos separadores', await page.$$eval('.views a', l => l.map(a => a.textContent.trim())), ['Registo', 'Atores', 'Sistemas de saúde', 'Sinais e tendências']);
+igual('Ordem dos separadores', await page.$$eval('.views a', l => l.map(a => a.textContent.trim())), ['Início', 'Registo', 'Atores', 'Sistemas de saúde', 'Sinais e tendências']);
 igual('País selecionado por defeito', await page.$eval('[data-yp][aria-pressed=true]', b => b.dataset.yp), 'guine-bissau');
 
 for (const p of SY.paises) {
