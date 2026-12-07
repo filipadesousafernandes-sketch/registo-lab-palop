@@ -625,7 +625,7 @@ body[data-view=inicio] footer.band{display:none}
 </div><!-- /v-sistemas -->
 
 <div id="v-sinais" hidden>
-<section class="band" style="padding-block:0"><div class="wrap"><nav class="subnav" aria-label="Secções de Sinais e tendências"><a href="#sinais" data-sp="sinais" aria-current="true">Sinais</a><a href="#radar" data-sp="radar" aria-current="false">Radar</a><a href="#sinais-metodologia" data-sp="metodologia" aria-current="false">Metodologia</a></nav></div></section>
+<section class="band" style="padding-block:0"><div class="wrap"><nav class="subnav" aria-label="Secções de Sinais e tendências"><a href="#sinais" data-sp="sinais" aria-current="true">Sinais</a><a href="#radar" data-sp="radar" aria-current="false">Radar</a></nav></div></section>
 <div id="sp-sinais">
 <section class="band" style="padding-block:0"><div class="wrap">
 <p class="lede">Este separador aplica uma abordagem de prospetiva estratégica (<i>horizon scanning</i>) aos mesmos seis países. Uma política, um orçamento, um acordo ou uma notícia são tratados como <b>sinais</b>: indícios de uma direção possível, que não comprovam compromisso nem implementação. O Registo descreve os documentos localizados e a sua vigência; aqui, cada cartão apresenta uma leitura possível, formulada como hipótese, acompanhada dos sinais em contrário e das lacunas de implementação.</p>
@@ -646,28 +646,7 @@ body[data-view=inicio] footer.band{display:none}
 <div class="cards" id="s-cards"></div>
 </div></section>
 
-</div><!-- /sp-sinais -->
-<div id="sp-radar" hidden>
-<section class="band" style="padding-block:0"><div class="wrap">
-<div class="rtop">
-<p class="lede">Notícias e documentos do mês sobre laboratório e diagnóstico nos PALOP, resumidos por palavras próprias, com ligação à fonte original. Cada item tem a sua leitura: Investigação, Quem decide ou Terreno. Quando um item reforça um sinal, a ligação aparece ao lado.</p>
-<p class="rupd" id="r-upd"></p>
-</div>
-</div></section>
-<section class="band" style="padding-top:clamp(12px,2vw,24px)"><div class="wrap">
-<div class="sfilters" id="r-filters"></div>
-<div class="rsinal" id="r-sinal" hidden></div>
-<p class="hint" id="r-count" aria-live="polite"></p>
-<div id="r-lista"></div>
-</div></section>
-<section class="band annex" aria-labelledby="r-nota-h"><div class="wrap">
-<div class="annex-grid">
-<div class="box" style="grid-column:1/-1"><h3 id="r-nota-h">Sobre o Radar</h3><p>Os resumos são escritos por palavras próprias; a leitura completa está sempre na fonte original. Nenhuma organização é promovida. Itens recolhidos na revisão mensal, com o mesmo critério dos sinais.</p></div>
-</div>
-</div></section>
-</div><!-- /sp-radar -->
-<div id="sp-metodologia" hidden>
-<section class="band annex" aria-labelledby="s-met-h"><div class="wrap">
+<section class="band annex" id="sinais-metodologia" aria-labelledby="s-met-h"><div class="wrap">
 <div class="annex-head">
 <h2 id="s-met-h">Como ler os sinais</h2>
 <p>Critérios de classificação dos cartões. Informação de enquadramento, separada da análise acima.</p>
@@ -691,7 +670,38 @@ body[data-view=inicio] footer.band{display:none}
 <p>Em cada cartão, os indícios indicam a data, a fonte e o tipo de fonte (documento oficial, notícia ou análise). As inferências estão assinaladas como tal.</p></div>
 </div>
 </div></section>
-</div><!-- /sp-metodologia -->
+</div><!-- /sp-sinais -->
+<div id="sp-radar" hidden>
+<section class="band" style="padding-block:0"><div class="wrap">
+<div class="rtop">
+<p class="lede">Notícias e documentos do mês sobre laboratório e diagnóstico nos PALOP, resumidos por palavras próprias, com ligação à fonte original. Cada item tem a sua leitura: Investigação, Quem decide ou Terreno. Quando um item reforça um sinal, a ligação aparece ao lado.</p>
+<p class="rupd" id="r-upd"></p>
+</div>
+</div></section>
+<section class="band" style="padding-top:clamp(12px,2vw,24px)"><div class="wrap">
+<div class="sfilters" id="r-filters"></div>
+<div class="rsinal" id="r-sinal" hidden></div>
+<p class="hint" id="r-count" aria-live="polite"></p>
+<div id="r-lista"></div>
+</div></section>
+<section class="band annex" aria-labelledby="r-met-h"><div class="wrap">
+<div class="annex-head">
+<h2 id="r-met-h">Como é feita a recolha</h2>
+<p>Critérios de recolha e classificação dos itens do Radar. Informação de enquadramento, separada da lista acima.</p>
+</div>
+<div class="annex-grid">
+<div class="box"><h3>Recolha</h3><p>Todos os meses, no dia 2, é feita uma pesquisa sobre o mês anterior, pela ordem seguinte: sites dos ministérios e institutos nacionais de saúde, boletins oficiais, OMS/AFRO, ASLM, Africa CDC, Banco Mundial, Fundo Global, PEPFAR/CDC e agências noticiosas nacionais (AIM, ANGOP, Inforpress, ANG, STP-Press, Guinea Ecuatorial Press).</p><p>Entram notícias e documentos sobre política, planeamento, financiamento, governação ou capacidade do diagnóstico laboratorial clínico nos seis países.</p></div>
+<div class="box"><h3>Verificação e aprovação</h3><p>Cada item é proposto com a fonte e revisto pela autora antes de entrar no Radar. Só entram itens com fonte pública verificada; o que não pode ser confirmado fica de fora. Quando a fonte é o site da própria organização envolvida, procura-se uma fonte independente.</p></div>
+<div class="box"><h3>Leitura</h3><dl>
+<dt>Investigação</dt><dd>Estudos e projetos de investigação com componente de diagnóstico ou laboratório.</dd>
+<dt>Quem decide</dt><dd>Orçamentos, políticas, acordos, financiamento e governação.</dd>
+<dt>Terreno</dt><dd>Equipamento, concursos, capacidade e serviços laboratoriais.</dd>
+</dl></div>
+<div class="box"><h3>Relação com os sinais</h3><p>Um item do Radar é uma notícia ou um documento, não um sinal. Quando reforça um sinal já existente, a ligação aparece no item e o sinal mostra quantos itens do Radar lhe estão associados. Os itens anteriores ao último mês ficam no Arquivo.</p></div>
+<div class="box" style="grid-column:1/-1"><h3 id="r-nota-h">Sobre o Radar</h3><p>Os resumos são escritos por palavras próprias; a leitura completa está sempre na fonte original. Nenhuma organização é promovida. Itens recolhidos na revisão mensal, com o mesmo critério dos sinais.</p></div>
+</div>
+</div></section>
+</div><!-- /sp-radar -->
 </div><!-- /v-sinais -->
 <footer class="band"><div class="wrap">
 <p id="f-nota">Registo independente, elaborado a partir de fontes públicas. Não representa posições institucionais.</p>
@@ -1049,7 +1059,7 @@ document.getElementById('f-nota').textContent=`Registo independente, elaborado a
     nota('section[aria-labelledby="a-met-h"]'),
     nota('section[aria-labelledby="y-met-h"]'),
     nota('section[aria-labelledby="s-met-h"]'),
-    'SOBRE O RADAR','',document.querySelector('section[aria-labelledby="r-nota-h"] p').textContent
+    nota('section[aria-labelledby="r-met-h"]')
    ].join('\r\n').replace(/\r?\n/g,'\r\n')]
   ];
   const a=document.createElement('a');a.href=URL.createObjectURL(zip(files));a.download='registo-palop-'+rev+'.zip';
@@ -1243,7 +1253,7 @@ const rLimite=(()=>{const [a,m,d]=SR.revisto.split('-').map(Number),pm=m===1?12:
 const rItens=()=>SR.itens.map((x,i)=>({...x,i})).sort((p,q)=>q.data.localeCompare(p.data)||p.i-q.i);
 function subS(p){
  const antes=subAtual;subAtual=p;
- for(const k of ['sinais','radar','metodologia']){const el=document.getElementById('sp-'+k);el.hidden=k!==p}
+ for(const k of ['sinais','radar']){const el=document.getElementById('sp-'+k);el.hidden=k!==p}
  for(const a of document.querySelectorAll('.subnav a'))a.setAttribute('aria-current',a.dataset.sp===p);
  if(p==='radar'&&!radarFeito)renderRadar(false);
  if(antes&&antes!==p)play(document.getElementById('sp-'+p),'fade-in');
@@ -1445,7 +1455,7 @@ const fromHash=()=>{
  const up=()=>{const t=document.querySelector('header').offsetHeight;if(!first&&scrollY>t)scrollTo(0,t)};
  if(h==='sinais'){view('sinais');subS('sinais');up()}
  else if(h==='radar'){view('sinais');subS('radar');up()}
- else if(h==='sinais-metodologia'){view('sinais');subS('metodologia');up()}
+ else if(h==='sinais-metodologia'){view('sinais');subS('sinais');document.getElementById('sinais-metodologia').scrollIntoView()}
  else if(h==='atores'){view('atores');up()}
  else if(h==='sistemas'){view('sistemas');up()}
  else if(h.startsWith('sistemas-')&&SY.paises.some(p=>'sistemas-'+p.k===h)){const k=h.slice(9);if(k!==yst.k){yst.k=k;yst.n=0;renderSistemas(!first&&curView==='sistemas')}view('sistemas');up()}

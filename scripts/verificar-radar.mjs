@@ -36,7 +36,7 @@ igual('Países válidos', SR.itens.filter(x => x.pais !== 'regional' && !P.some(
 await page.goto(BASE + '#radar');
 await page.waitForSelector('#r-lista .ritem');
 igual('#radar abre a aba Radar', await page.evaluate(() => [document.body.dataset.view, !document.getElementById('sp-radar').hidden, document.getElementById('sp-sinais').hidden, document.querySelector('.subnav a[aria-current=true]').textContent]), ['sinais', true, true, 'Radar']);
-igual('Subnavegação', await page.$$eval('.subnav a', l => l.map(a => a.textContent)), ['Sinais', 'Radar', 'Metodologia']);
+igual('Subnavegação', await page.$$eval('.subnav a', l => l.map(a => a.textContent)), ['Sinais', 'Radar']);
 
 // Cada item: leitura, país, título, ligação à fonte e «reforça»
 const itens = await page.$$eval('#r-lista .ritem', l => l.map(a => ({
@@ -90,7 +90,13 @@ for (const s of SN.sinais) {
 }
 await page.goto(BASE + '#sinais-metodologia');
 await page.waitForTimeout(80);
-igual('#sinais-metodologia abre a Metodologia', await page.evaluate(() => [!document.getElementById('sp-metodologia').hidden, document.getElementById('sp-sinais').hidden]), [true, true]);
+igual('#sinais-metodologia abre a aba Sinais, com a metodologia no fim', await page.evaluate(() => [!document.getElementById('sp-sinais').hidden, !!document.querySelector('#sp-sinais #sinais-metodologia'), document.getElementById('sp-radar').hidden]), [true, true, true]);
+await page.goto(BASE + '#radar');
+await page.waitForTimeout(80);
+await page.click('#tab-sinais');
+await page.waitForTimeout(80);
+igual('O separador abre sempre em «Sinais», mesmo depois do Radar', await page.evaluate(() => [location.hash, !document.getElementById('sp-sinais').hidden, document.getElementById('sp-radar').hidden, document.querySelector('.subnav a[aria-current=true]').textContent]), ['#sinais', true, true, 'Sinais']);
+igual('Radar explica a recolha', await page.$$eval('section[aria-labelledby="r-met-h"] h3', l => l.map(h => h.textContent)), ['Recolha', 'Verificação e aprovação', 'Leitura', 'Relação com os sinais', 'Sobre o Radar']);
 
 igual('Erros de JavaScript na página', erros, []);
 await browser.close();
