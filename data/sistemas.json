@@ -1,0 +1,725 @@
+{
+ "revisto": "2026-12-07",
+ "nota": "Organização dos cuidados segundo documentação pública. Indicadores de financiamento, contexto e carga de doença de bases internacionais, com o ano de cada valor. Estimativas modeladas, não registos administrativos. As etiquetas de laboratório marcadas como não confirmadas aguardam fonte específica (por exemplo, o plano da rede de laboratórios).",
+ "fontes_indicadores": {
+  "financiamento": {
+   "nome": "OMS, Global Health Expenditure Database (via Banco Mundial, WDI, atualização de 11 nov. 2026)",
+   "url": "https://api.worldbank.org/v2/country/AGO;CPV;GNB;GNQ;MOZ;STP/indicator/SH.XPD.CHEX.PC.CD;SH.XPD.CHEX.GD.ZS;SH.XPD.GHED.CH.ZS;SH.XPD.EHEX.CH.ZS;SH.XPD.OOPC.CH.ZS?source=2&format=json&date=2023",
+   "ano": 2023
+  },
+  "contexto": {
+   "nome": "Banco Mundial, WDI (esperança de vida; mortalidade < 5 anos, UN IGME; população)",
+   "url": "https://data.worldbank.org/",
+   "ano": 2024
+  },
+  "uhc": {
+   "nome": "OMS, Global Health Observatory, índice de cobertura de serviços de CUS (UHC_INDEX_REPORTED)",
+   "url": "https://ghoapi.azureedge.net/api/UHC_INDEX_REPORTED",
+   "ano": 2023
+  },
+  "dalys": {
+   "nome": "IHME, Global Burden of Disease 2023, perfis de país (DALYs, todas as idades). Uso não comercial com citação.",
+   "url": "https://www.healthdata.org/research-analysis/health-by-location/profiles",
+   "ano": 2023
+  }
+ },
+ "paises": [
+  {
+   "nome": "Angola",
+   "fonte_org": [
+    {
+     "nome": "Decreto n.º 54/03 (Regulamento Geral das Unidades Sanitárias do SNS), art.os 3.º, 5.º, 7.º, 26.º e 27.º",
+     "url": "https://lex.ao/docs/conselho-de-ministros/2003/decreto-n-o-54-03-de-05-de-agosto/"
+    },
+    {
+     "nome": "Estatuto orgânico do MINSA, 2018",
+     "url": "https://faolex.fao.org/docs/pdf/ang173869.pdf"
+    },
+    {
+     "nome": "PNDS 2012–2025",
+     "url": "https://extranet.who.int/countryplanningcycles/sites/default/files/planning_cycle_repository/angola/plano_nacional_de_desenvolvimento_sanitario_pnds_2012-2025.pdf"
+    }
+   ],
+   "niveis": [
+    {
+     "nivel": "Terciário",
+     "descricao": "Rede hospitalar diferenciada: o Complexo Hospitalar Nacional, com os hospitais centrais e os estabelecimentos especializados de referência nacional.",
+     "estruturas": [
+      "Hospitais centrais",
+      "Estabelecimentos e serviços especializados de referência nacional",
+      "INIS — Instituto Nacional de Investigação em Saúde",
+      "CECOMA — central de compras de medicamentos e meios médicos"
+     ],
+     "laboratorio": [
+      {
+       "t": "INIS — laboratórios nacionais de referência",
+       "confirmado": 1
+      }
+     ]
+    },
+    {
+     "nivel": "Secundário",
+     "descricao": "Rede hospitalar polivalente, de âmbito provincial: hospitais gerais (o hospital geral é o hospital provincial nas províncias com uma só região sanitária).",
+     "estruturas": [
+      "Hospitais gerais / hospitais provinciais",
+      "Regiões sanitárias (coincidem com as províncias)"
+     ],
+     "laboratorio": [
+      {
+       "t": "Laboratórios dos hospitais gerais",
+       "confirmado": 0
+      }
+     ]
+    },
+    {
+     "nivel": "Primário",
+     "descricao": "Rede de cuidados primários, organizada por área de saúde, que tende a coincidir com o município.",
+     "estruturas": [
+      "Centros de saúde de referência / hospitais municipais",
+      "Centros de saúde",
+      "Postos de saúde"
+     ],
+     "laboratorio": [
+      {
+       "t": "Laboratórios municipais e testes rápidos",
+       "confirmado": 0
+      }
+     ]
+    }
+   ],
+   "k": "angola",
+   "financiamento": {
+    "ano": 2023,
+    "despesa_pc_usd": 76.07,
+    "despesa_pib_pct": 2.55,
+    "publica_domestica_pct": 44.5,
+    "externa_pct": 7.2,
+    "pagamento_direto_pct": 32.5
+   },
+   "contexto": {
+    "populacao_2024": 37885849,
+    "esperanca_vida_2024": 64.8,
+    "mort_menos5_2024": 49.0,
+    "uhc_2023": 44
+   },
+   "dalys_2023": [
+    {
+     "causa": "Doenças neonatais",
+     "dalys": 1870064,
+     "grupo": "transmissíveis, maternas, neonatais e nutricionais"
+    },
+    {
+     "causa": "Acidentes rodoviários",
+     "dalys": 1391144,
+     "grupo": "lesões"
+    },
+    {
+     "causa": "Infeções respiratórias inferiores",
+     "dalys": 1116841,
+     "grupo": "transmissíveis, maternas, neonatais e nutricionais"
+    },
+    {
+     "causa": "Malária",
+     "dalys": 1108687,
+     "grupo": "transmissíveis, maternas, neonatais e nutricionais"
+    },
+    {
+     "causa": "VIH/SIDA",
+     "dalys": 1097877,
+     "grupo": "transmissíveis, maternas, neonatais e nutricionais"
+    }
+   ],
+   "dalys_fonte": "https://www.healthdata.org/research-analysis/health-by-location/profiles (location_id 168)"
+  },
+  {
+   "nome": "Cabo Verde",
+   "fonte_org": [
+    {
+     "nome": "Orgânica do Ministério da Saúde (B.O.)",
+     "url": "https://boe.incv.cv/Bulletins/Download/3918"
+    },
+    {
+     "nome": "Carta Sanitária de Cabo Verde 2025",
+     "url": "https://boe.incv.cv/Bulletins/Download/23864"
+    },
+    {
+     "nome": "Lei-quadro dos hospitais centrais (DL 83/2005)",
+     "url": "https://extranet.who.int/cpcd/sites/default/files/public_file_repository/CPV_Cabo-Verde_Decreto-Lei-No-83-2005_2005.pdf"
+    }
+   ],
+   "niveis": [
+    {
+     "nivel": "Central",
+     "descricao": "Hospitais centrais e instituições nacionais; a Carta Sanitária 2025 prevê um Hospital Nacional.",
+     "estruturas": [
+      "Hospital Dr. Agostinho Neto (Praia)",
+      "Hospital Dr. Baptista de Sousa (Mindelo)",
+      "INSP — Instituto Nacional de Saúde Pública"
+     ],
+     "laboratorio": [
+      {
+       "t": "INSP — coordena a Rede Nacional de Laboratórios",
+       "confirmado": 1
+      }
+     ]
+    },
+    {
+     "nivel": "Regional",
+     "descricao": "Regiões sanitárias e hospitais regionais, como unidades de planeamento territorial.",
+     "estruturas": [
+      "Regiões sanitárias",
+      "Hospitais regionais (por exemplo, Santa Rita Vieira, São Francisco de Assis)"
+     ],
+     "laboratorio": [
+      {
+       "t": "Laboratórios dos hospitais regionais",
+       "confirmado": 0
+      }
+     ]
+    },
+    {
+     "nivel": "Local",
+     "descricao": "Delegacias de saúde por concelho ou ilha.",
+     "estruturas": [
+      "Delegacias de saúde",
+      "Centros de saúde"
+     ],
+     "laboratorio": [
+      {
+       "t": "Laboratórios dos centros de saúde",
+       "confirmado": 0
+      }
+     ]
+    },
+    {
+     "nivel": "Comunitário",
+     "descricao": "Unidades periféricas de proximidade.",
+     "estruturas": [
+      "Postos sanitários",
+      "Unidades sanitárias de base"
+     ],
+     "laboratorio": [
+      {
+       "t": "Colheita e envio de amostras",
+       "confirmado": 0
+      }
+     ]
+    }
+   ],
+   "k": "cabo-verde",
+   "financiamento": {
+    "ano": 2023,
+    "despesa_pc_usd": 290.13,
+    "despesa_pib_pct": 5.85,
+    "publica_domestica_pct": 58.6,
+    "externa_pct": 11.0,
+    "pagamento_direto_pct": 25.7
+   },
+   "contexto": {
+    "populacao_2024": 524877,
+    "esperanca_vida_2024": 76.2,
+    "mort_menos5_2024": 11.1,
+    "uhc_2023": 71
+   },
+   "dalys_2023": [
+    {
+     "causa": "Doenças neonatais",
+     "dalys": 8219,
+     "grupo": "transmissíveis, maternas, neonatais e nutricionais"
+    },
+    {
+     "causa": "Doença cardíaca isquémica",
+     "dalys": 7281,
+     "grupo": "não transmissíveis"
+    },
+    {
+     "causa": "AVC",
+     "dalys": 6279,
+     "grupo": "não transmissíveis"
+    },
+    {
+     "causa": "Infeções respiratórias inferiores",
+     "dalys": 6064,
+     "grupo": "transmissíveis, maternas, neonatais e nutricionais"
+    },
+    {
+     "causa": "Perturbações de ansiedade",
+     "dalys": 4962,
+     "grupo": "não transmissíveis"
+    }
+   ],
+   "dalys_fonte": "https://www.healthdata.org/research-analysis/health-by-location/profiles (location_id 203)"
+  },
+  {
+   "nome": "Guiné-Bissau",
+   "fonte_org": [
+    {
+     "nome": "Pirâmide sanitária da Guiné-Bissau (CONASS)",
+     "url": "https://www.conass.org.br/biblioteca/wp-content/uploads/2022/03/L9-Cap5.pdf"
+    },
+    {
+     "nome": "PNDS III",
+     "url": "https://extranet.who.int/countryplanningcycles/sites/default/files/public_file_rep/GNB_Guinea-Bissau_Plano-Nacional-de-Desenvolvimento-Sanit%C3%A1rio_2018-2022.pdf"
+    }
+   ],
+   "niveis": [
+    {
+     "nivel": "Central",
+     "descricao": "Hospital Nacional e centros de referência de âmbito nacional.",
+     "estruturas": [
+      "Hospital Nacional Simão Mendes",
+      "Centros de referência nacionais",
+      "INASA — Instituto Nacional de Saúde Pública",
+      "CECOME — central de compra de medicamentos essenciais"
+     ],
+     "laboratorio": [
+      {
+       "t": "LNSP — Laboratório Nacional de Saúde Pública (INASA)",
+       "confirmado": 1
+      }
+     ]
+    },
+    {
+     "nivel": "Regional",
+     "descricao": "11 regiões sanitárias (incluindo o Setor Autónomo de Bissau) e 5 hospitais regionais.",
+     "estruturas": [
+      "11 regiões sanitárias",
+      "5 hospitais regionais"
+     ],
+     "laboratorio": [
+      {
+       "t": "Laboratórios dos hospitais regionais",
+       "confirmado": 0
+      }
+     ]
+    },
+    {
+     "nivel": "Local",
+     "descricao": "114 áreas sanitárias, cada uma com um centro de saúde de referência.",
+     "estruturas": [
+      "114 áreas sanitárias (14 no SAB)",
+      "Centros de saúde"
+     ],
+     "laboratorio": [
+      {
+       "t": "Microscopia e testes de diagnóstico rápido",
+       "confirmado": 0
+      }
+     ]
+    },
+    {
+     "nivel": "Comunitário",
+     "descricao": "Agentes de saúde comunitários ligados aos centros de saúde.",
+     "estruturas": [
+      "Agentes de saúde comunitários (ASC)"
+     ],
+     "laboratorio": [
+      {
+       "t": "Testes de diagnóstico rápido",
+       "confirmado": 0
+      }
+     ]
+    }
+   ],
+   "k": "guine-bissau",
+   "financiamento": {
+    "ano": 2023,
+    "despesa_pc_usd": 82.14,
+    "despesa_pib_pct": 8.82,
+    "publica_domestica_pct": 10.6,
+    "externa_pct": 25.1,
+    "pagamento_direto_pct": 61.6
+   },
+   "contexto": {
+    "populacao_2024": 2201352,
+    "esperanca_vida_2024": 64.3,
+    "mort_menos5_2024": 67.3,
+    "uhc_2023": 43
+   },
+   "dalys_2023": [
+    {
+     "causa": "Doenças neonatais",
+     "dalys": 200613,
+     "grupo": "transmissíveis, maternas, neonatais e nutricionais"
+    },
+    {
+     "causa": "Infeções respiratórias inferiores",
+     "dalys": 77729,
+     "grupo": "transmissíveis, maternas, neonatais e nutricionais"
+    },
+    {
+     "causa": "VIH/SIDA",
+     "dalys": 73067,
+     "grupo": "transmissíveis, maternas, neonatais e nutricionais"
+    },
+    {
+     "causa": "Tuberculose",
+     "dalys": 56476,
+     "grupo": "transmissíveis, maternas, neonatais e nutricionais"
+    },
+    {
+     "causa": "Doenças diarreicas",
+     "dalys": 55303,
+     "grupo": "transmissíveis, maternas, neonatais e nutricionais"
+    }
+   ],
+   "dalys_fonte": "https://www.healthdata.org/research-analysis/health-by-location/profiles (location_id 209)"
+  },
+  {
+   "nome": "Guiné Equatorial",
+   "fonte_org": [
+    {
+     "nome": "União Africana, guia médico Malabo 2025 (organização piramidal em 3 níveis)",
+     "url": "https://au.int/sites/default/files/newsevents/workingdocuments/44939-wd-SP_22062025_-_Booklet_Medical_Malabo_2025.pdf"
+    },
+    {
+     "nome": "Plan de Operacionalización del Distrito Sanitario (MINSABS, 2020)",
+     "url": "https://www.GuineaSalud.org/archivos/Protocolos/Folleto%20PODS%20Baney%20como%20Modelo.pdf"
+    }
+   ],
+   "niveis": [
+    {
+     "nivel": "Terciário",
+     "descricao": "Hospitais nacionais, concentrados nas cidades principais; existe também uma rede hospitalar do Instituto Nacional de Seguridad Social (INSESO).",
+     "estruturas": [
+      "Hospitais nacionais",
+      "Rede hospitalar do INSESO"
+     ],
+     "laboratorio": [
+      {
+       "t": "Laboratorio de Investigación en Salud Pública de Baney (com ISCIII/FCSAI)",
+       "confirmado": 1
+      },
+      {
+       "t": "Complejo Nacional de Laboratorios de Referencia (projeto, 2026)",
+       "confirmado": 1
+      }
+     ]
+    },
+    {
+     "nivel": "Intermédio",
+     "descricao": "Hospitais regionais e centros de saúde materno-infantil.",
+     "estruturas": [
+      "Hospitais regionais",
+      "Centros de saúde materno-infantil"
+     ],
+     "laboratorio": [
+      {
+       "t": "Laboratórios dos hospitais regionais",
+       "confirmado": 0
+      }
+     ]
+    },
+    {
+     "nivel": "Operativo",
+     "descricao": "Distritos sanitários, em reforma desde 2020.",
+     "estruturas": [
+      "Hospitais distritais",
+      "Centros de saúde integrados"
+     ],
+     "laboratorio": [
+      {
+       "t": "Laboratórios distritais",
+       "confirmado": 0
+      }
+     ]
+    },
+    {
+     "nivel": "Comunitário",
+     "descricao": "Unidades de base nas aldeias.",
+     "estruturas": [
+      "Postos de saúde (casetas sanitarias)",
+      "Comités de saúde"
+     ],
+     "laboratorio": [
+      {
+       "t": "Testes de diagnóstico rápido",
+       "confirmado": 0
+      }
+     ]
+    }
+   ],
+   "k": "guine-equatorial",
+   "financiamento": {
+    "ano": 2023,
+    "despesa_pc_usd": 233.68,
+    "despesa_pib_pct": 3.5,
+    "publica_domestica_pct": 32.3,
+    "externa_pct": 1.0,
+    "pagamento_direto_pct": 66.0
+   },
+   "contexto": {
+    "populacao_2024": 1892516,
+    "esperanca_vida_2024": 63.9,
+    "mort_menos5_2024": 68.0,
+    "uhc_2023": 49
+   },
+   "dalys_2023": [
+    {
+     "causa": "VIH/SIDA",
+     "dalys": 146700,
+     "grupo": "transmissíveis, maternas, neonatais e nutricionais"
+    },
+    {
+     "causa": "Malária",
+     "dalys": 86938,
+     "grupo": "transmissíveis, maternas, neonatais e nutricionais"
+    },
+    {
+     "causa": "Acidentes rodoviários",
+     "dalys": 52310,
+     "grupo": "lesões"
+    },
+    {
+     "causa": "Doenças neonatais",
+     "dalys": 47926,
+     "grupo": "transmissíveis, maternas, neonatais e nutricionais"
+    },
+    {
+     "causa": "Infeções respiratórias inferiores",
+     "dalys": 27543,
+     "grupo": "transmissíveis, maternas, neonatais e nutricionais"
+    }
+   ],
+   "dalys_fonte": "https://www.healthdata.org/research-analysis/health-by-location/profiles (location_id 172)"
+  },
+  {
+   "nome": "Moçambique",
+   "fonte_org": [
+    {
+     "nome": "Organização do SNS em quatro níveis (material de formação, Aliança para a Saúde)",
+     "url": "https://escola.aliancaparasaude.org/mod/resource/view.php?id=379"
+    },
+    {
+     "nome": "Lusa/RTP, Anuário Estatístico 2025 (1 916 unidades sanitárias)",
+     "url": "https://www.rtp.pt/noticias/mundo/servico-publico-de-saude-em-mocambique-com-mais-camas-e-profissionais-em-2025_n1783279"
+    },
+    {
+     "nome": "MOU EUA–Moçambique (rede de 529 laboratórios)",
+     "url": "https://www.citizen.org/wp-content/uploads/2026-0008QN-Mozambique-Health-12.15.2025.pdf"
+    }
+   ],
+   "niveis": [
+    {
+     "nivel": "Quaternário",
+     "descricao": "Hospitais centrais, referência para os restantes níveis.",
+     "estruturas": [
+      "Hospitais centrais",
+      "INS — Instituto Nacional de Saúde",
+      "CMAM — Central de Medicamentos e Artigos Médicos"
+     ],
+     "laboratorio": [
+      {
+       "t": "INS — laboratórios nacionais de referência (TB, biologia molecular com ISO 15189)",
+       "confirmado": 1
+      }
+     ]
+    },
+    {
+     "nivel": "Terciário",
+     "descricao": "Hospitais provinciais.",
+     "estruturas": [
+      "Hospitais provinciais",
+      "Direções provinciais de saúde"
+     ],
+     "laboratorio": [
+      {
+       "t": "Laboratórios provinciais de saúde pública",
+       "confirmado": 1
+      }
+     ]
+    },
+    {
+     "nivel": "Secundário",
+     "descricao": "Hospitais distritais, rurais e gerais.",
+     "estruturas": [
+      "Hospitais distritais, rurais e gerais",
+      "Serviços distritais de saúde"
+     ],
+     "laboratorio": [
+      {
+       "t": "Laboratórios dos hospitais distritais e rurais",
+       "confirmado": 0
+      }
+     ]
+    },
+    {
+     "nivel": "Primário",
+     "descricao": "Centros de saúde (1 725 em 2025) e agentes polivalentes elementares (APE).",
+     "estruturas": [
+      "Centros de saúde",
+      "Agentes polivalentes elementares (APE)"
+     ],
+     "laboratorio": [
+      {
+       "t": "Testes de diagnóstico rápido e POC",
+       "confirmado": 0
+      }
+     ]
+    }
+   ],
+   "k": "mocambique",
+   "financiamento": {
+    "ano": 2023,
+    "despesa_pc_usd": 52.96,
+    "despesa_pib_pct": 8.5,
+    "publica_domestica_pct": 26.5,
+    "externa_pct": 57.7,
+    "pagamento_direto_pct": 10.4
+   },
+   "contexto": {
+    "populacao_2024": 34631766,
+    "esperanca_vida_2024": 63.8,
+    "mort_menos5_2024": 59.4,
+    "uhc_2023": 50
+   },
+   "dalys_2023": [
+    {
+     "causa": "VIH/SIDA",
+     "dalys": 2852585,
+     "grupo": "transmissíveis, maternas, neonatais e nutricionais"
+    },
+    {
+     "causa": "Doenças neonatais",
+     "dalys": 2125102,
+     "grupo": "transmissíveis, maternas, neonatais e nutricionais"
+    },
+    {
+     "causa": "Malária",
+     "dalys": 1226036,
+     "grupo": "transmissíveis, maternas, neonatais e nutricionais"
+    },
+    {
+     "causa": "Infeções respiratórias inferiores",
+     "dalys": 975603,
+     "grupo": "transmissíveis, maternas, neonatais e nutricionais"
+    },
+    {
+     "causa": "Doenças diarreicas",
+     "dalys": 789072,
+     "grupo": "transmissíveis, maternas, neonatais e nutricionais"
+    }
+   ],
+   "dalys_fonte": "https://www.healthdata.org/research-analysis/health-by-location/profiles (location_id 184)"
+  },
+  {
+   "nome": "São Tomé e Príncipe",
+   "fonte_org": [
+    {
+     "nome": "Carta Sanitária de São Tomé e Príncipe (2012)",
+     "url": "https://extranet.who.int/cpcd/sites/default/files/public_file_repository/STP_Sao-Tome-and-Principe_Carta-sanitaria-de-Sao-Tome-e-Principe_2012.pdf"
+    },
+    {
+     "nome": "PNDS 2023–2032",
+     "url": "https://extranet.who.int/cpcd/sites/default/files/public_file_repository/STP_Sao-Tome-and-Principe_PNDS_2023-2032.pdf"
+    }
+   ],
+   "niveis": [
+    {
+     "nivel": "Central",
+     "descricao": "Hospital Dr. Ayres de Menezes, hospital de referência nacional, e instituições nacionais.",
+     "estruturas": [
+      "Hospital Dr. Ayres de Menezes (HAM)",
+      "CNE — Centro Nacional de Endemias",
+      "Fundo Nacional de Medicamentos"
+     ],
+     "laboratorio": [
+      {
+       "t": "Laboratórios do HAM, incluindo anatomia patológica (2026)",
+       "confirmado": 1
+      },
+      {
+       "t": "Laboratório Nacional de Referência da Tuberculose",
+       "confirmado": 1
+      }
+     ]
+    },
+    {
+     "nivel": "Regional",
+     "descricao": "Região Autónoma do Príncipe, com hospital e delegação regional próprios.",
+     "estruturas": [
+      "Hospital Dr. Manuel Quaresma Dias da Graça",
+      "Delegação Regional de Saúde"
+     ],
+     "laboratorio": [
+      {
+       "t": "Laboratório do hospital regional",
+       "confirmado": 0
+      }
+     ]
+    },
+    {
+     "nivel": "Distrital",
+     "descricao": "Distritos sanitários da ilha de São Tomé, com centros de saúde.",
+     "estruturas": [
+      "Distritos sanitários",
+      "Centros de saúde distritais"
+     ],
+     "laboratorio": [
+      {
+       "t": "Laboratórios distritais (reagentes do projeto Saúde para Todos, 2026)",
+       "confirmado": 1
+      }
+     ]
+    },
+    {
+     "nivel": "Comunitário",
+     "descricao": "Postos de saúde e postos de saúde comunitários.",
+     "estruturas": [
+      "Postos de saúde",
+      "Postos de saúde comunitários"
+     ],
+     "laboratorio": [
+      {
+       "t": "Testes de diagnóstico rápido",
+       "confirmado": 0
+      }
+     ]
+    }
+   ],
+   "k": "sao-tome",
+   "financiamento": {
+    "ano": 2023,
+    "despesa_pc_usd": 171.05,
+    "despesa_pib_pct": 5.77,
+    "publica_domestica_pct": 37.0,
+    "externa_pct": 43.9,
+    "pagamento_direto_pct": 16.7
+   },
+   "contexto": {
+    "populacao_2024": 235536,
+    "esperanca_vida_2024": 69.9,
+    "mort_menos5_2024": 13.6,
+    "uhc_2023": 60
+   },
+   "dalys_2023": [
+    {
+     "causa": "Infeções respiratórias inferiores",
+     "dalys": 4696,
+     "grupo": "transmissíveis, maternas, neonatais e nutricionais"
+    },
+    {
+     "causa": "Doenças neonatais",
+     "dalys": 4017,
+     "grupo": "transmissíveis, maternas, neonatais e nutricionais"
+    },
+    {
+     "causa": "Acidentes rodoviários",
+     "dalys": 3377,
+     "grupo": "lesões"
+    },
+    {
+     "causa": "AVC",
+     "dalys": 3077,
+     "grupo": "não transmissíveis"
+    },
+    {
+     "causa": "Cirrose",
+     "dalys": 2667,
+     "grupo": "não transmissíveis"
+    }
+   ],
+   "dalys_fonte": "https://www.healthdata.org/research-analysis/health-by-location/profiles (location_id 215)"
+  }
+ ]
+}

@@ -260,6 +260,45 @@ footer .dl:hover{box-shadow:inset 0 -3px 0 var(--mus)}
 .lrow .pb{font:600 14px "Source Sans 3",sans-serif;border:0;background:none;padding:0;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:var(--mus);text-decoration-thickness:2px;text-underline-offset:3px;margin-left:8px}
 .lrow .reg{margin-left:6px;font-size:13.5px}
 .anote{font-size:14px;color:var(--mute);margin:16px 0 0}
+/* Sistemas de saúde */
+.yblk{margin-top:clamp(36px,5vw,64px)}
+.yblk:first-child{margin-top:0}
+.yorg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:12px}
+.ypir{display:grid;gap:6px;justify-items:center}
+.ypir button{font:600 15px "Source Sans 3",sans-serif;border:0;background:var(--panel);color:var(--ink);padding:12px 14px;min-height:48px;cursor:pointer;text-align:center}
+.ypir button[aria-pressed=true]{background:var(--mus);color:#2b2b2b}
+.yfonte{font-size:13.5px;color:var(--mute);margin:14px 0 0}
+.yfonte a{color:var(--ink)}
+.ydet{box-shadow:inset 3px 0 0 var(--mus);padding:4px 0 4px 22px}
+.ydet h3{font-size:clamp(22px,2vw,26px);font-weight:400;margin:0 0 6px}
+.ydet>p{margin:0 0 14px;font-size:16px;line-height:1.5}
+.ydet ul{margin:0 0 18px;padding-left:18px;font-size:15.5px;line-height:1.5}
+.ydet h4{margin:0 0 8px;font:600 12.5px "Source Sans 3",sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.ytags{display:flex;flex-wrap:wrap;gap:6px}
+.ytag{font-size:14px;padding:5px 10px;border:1.5px solid var(--mus)}
+.ytag.nc{border:1.5px dashed var(--grey);color:var(--mute)}
+.yfin{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.6fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:12px}
+.ybar{display:flex;height:48px;background:var(--panel)}
+.ybar>div{display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:14px;font-weight:600;white-space:nowrap}
+.yleg{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--mute)}
+.yleg li{display:flex;align-items:center;gap:7px}
+.yleg i{width:12px;height:12px;flex:none;display:inline-block}
+.yleg b{color:var(--ink);font-weight:600}
+.ydal{display:grid;gap:8px;margin-top:12px}
+.ydal .r{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px}
+.ydal .t{background:var(--panel2);height:22px}
+.ydal .t>div{height:100%}
+.ydal .n{font-variant-numeric:tabular-nums;color:var(--mute);min-width:6em;text-align:right}
+.ycards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.ycards .big{background:var(--panel);padding:clamp(18px,2.4vw,26px);margin:0}
+.ycards .big b{font-size:clamp(36px,4vw,52px)}
+@media(max-width:760px){
+ .yorg,.yfin{grid-template-columns:minmax(0,1fr)}
+ .ycards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ydal .r{grid-template-columns:minmax(0,1fr) auto}
+ .ydal .r .c{grid-column:1/-1}
+ .ydal .t{grid-column:1}
+}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
 /* Movimento. Tudo depende da classe .motion, posta pelo script só sem prefers-reduced-motion:
@@ -300,6 +339,7 @@ footer .dl:hover{box-shadow:inset 0 -3px 0 var(--mus)}
 <nav class="views" aria-label="Separadores da página">
 <a href="#registo" id="tab-registo" aria-current="page">Registo</a>
 <a href="#atores" id="tab-atores">Atores</a>
+<a href="#sistemas" id="tab-sistemas">Sistemas de saúde</a>
 <a href="#sinais" id="tab-sinais">Sinais e tendências</a>
 </nav>
 </div></div>
@@ -447,6 +487,34 @@ footer .dl:hover{box-shadow:inset 0 -3px 0 var(--mus)}
 </div></section>
 </div><!-- /v-atores -->
 
+<div id="v-sistemas" hidden>
+<section class="band" style="padding-block:0"><div class="wrap">
+<p class="lede">Organização dos cuidados, financiamento da despesa corrente em saúde, principais causas de carga de doença e indicadores de contexto de cada país, com o ano de cada valor. Os países são apresentados um a um, sem ordenação nem classificação.</p>
+<p class="revisto" id="y-rev"></p>
+<div class="sfilters ysel"><div class="fgroup" role="group" aria-label="País" id="y-paises"><span>País</span></div></div>
+</div></section>
+
+<section class="band" style="padding-top:clamp(8px,1.5vw,20px)" aria-live="polite"><div class="wrap" id="y-box"></div></section>
+
+<section class="band annex" aria-labelledby="y-met-h"><div class="wrap">
+<div class="annex-head">
+<h2 id="y-met-h">Como ler os sistemas de saúde</h2>
+<p>Fontes, anos e limites dos indicadores. Informação de enquadramento, separada da análise acima.</p>
+</div>
+<div class="annex-grid">
+<div class="box"><h3>Nota</h3><p id="y-nota"></p></div>
+<div class="box"><h3>Fontes dos indicadores</h3><ul id="y-fontes"></ul></div>
+<div class="box" style="grid-column:1/-1"><h3>Regras</h3><ul>
+<li>A mortalidade antes dos 5 anos usa as estimativas da UN IGME, para comparabilidade entre países; outras fontes podem indicar valores diferentes.</li>
+<li>IHME, Global Burden of Disease 2023 — uso não comercial, com citação.</li>
+<li>Os indicadores são verificados duas vezes por ano (janeiro e julho) e atualizados para os seis países em conjunto.</li>
+<li>Sem ordenação ou classificação de países.</li>
+</ul>
+<p>Última revisão: <span class="mono" id="y-rev2"></span>.</p></div>
+</div>
+</div></section>
+</div><!-- /v-sistemas -->
+
 <div id="v-sinais" hidden>
 <section class="band" style="padding-block:0"><div class="wrap">
 <p class="lede">Este separador aplica uma abordagem de prospetiva estratégica (<i>horizon scanning</i>) aos mesmos seis países. Uma política, um orçamento, um acordo ou uma notícia são tratados como <b>sinais</b>: indícios de uma direção possível, que não comprovam compromisso nem implementação. O Registo descreve os documentos localizados e a sua vigência; aqui, cada cartão apresenta uma leitura possível, formulada como hipótese, acompanhada dos sinais em contrário e das lacunas de implementação.</p>
@@ -508,6 +576,7 @@ dec:[['d1','Política ou estratégia aprovada','var(--mus)'],['d2','Política ap
 const C=__DADOS__;
 /* Data da última revisão do Registo (data/paises.json); atualizar em cada revisão */
 const REV='2026-12-07';
+const SY=__SISTEMAS__;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- Movimento (ver CLAUDE.md, secção "Movimento") ---------- */
@@ -757,7 +826,7 @@ document.getElementById('a-nota').textContent=AT.nota+' Cada ligação indica o 
 document.getElementById('a-rev').textContent=`Última revisão: ${flong(AT.revisto)}.`;
 document.getElementById('a-rev2').textContent=flong(AT.revisto);
 /* Rodapé: nota de enquadramento com a revisão mais recente dos três conjuntos de dados (Registo, Sinais, Atores) */
-document.getElementById('f-nota').textContent=`Registo independente, elaborado a partir de fontes públicas. Não representa posições institucionais. Última revisão: ${flong([REV,SN.revisto,AT.revisto].sort().pop())}.`;
+document.getElementById('f-nota').textContent=`Registo independente, elaborado a partir de fontes públicas. Não representa posições institucionais. Última revisão: ${flong([REV,SN.revisto,AT.revisto,SY.revisto].sort().pop())}.`;
 
 /* ---------- Descarga: .zip com os dados (JSON e CSV) e LEIA-ME com a metodologia ----------
    Gerado no navegador a partir dos dados já incluídos na página: o ficheiro único continua autónomo. */
@@ -795,12 +864,13 @@ document.getElementById('f-nota').textContent=`Registo independente, elaborado a
    for(const e of b.querySelectorAll('p,li,dt,dd'))out.push((e.tagName==='LI'?'• ':e.tagName==='DD'?'  ':'')+e.textContent.replace(/\s+/g,' ').trim());out.push('')}
   return out.join('\n')};
  document.getElementById('dl-dados').addEventListener('click',()=>{
-  const rev=[REV,SN.revisto,AT.revisto].sort().pop(),ver=flong(rev),ano=rev.slice(0,4);
+  const rev=[REV,SN.revisto,AT.revisto,SY.revisto].sort().pop(),ver=flong(rev),ano=rev.slice(0,4);
   const atorById=Object.fromEntries(AT.atores.map(a=>[a.id,a]));
   const files=[
    ['paises.json',JSON.stringify(C,null,2)],
    ['sinais.json',JSON.stringify(SN,null,2)],
    ['atores.json',JSON.stringify(AT,null,2)],
+   ['sistemas.json',JSON.stringify(SY,null,2)],
    ['paises.csv',csv(['k','pais','categoria_documental','categoria_inquerito',...IND.map(i=>i[1]),'situacao','nota'],
      C.map(c=>[c.k,c.n,c.doc,c.dec,...IK.map(k=>ind(c.d?c.d[k]:null)),c.st,c.nota]))],
    ['paises-documentos.csv',csv(['k','pais','lista','titulo','tipo','periodo','estado','ambito_ou_resumo_laboratorial','vigencia','texto_integral','fonte','ligacao_fonte'],
@@ -811,6 +881,10 @@ document.getElementById('f-nota').textContent=`Registo independente, elaborado a
       (s.indicios||[]).map(i=>i.data+': '+i.texto+' ('+i.fonte+(i.url?' <'+i.url+'>':'')+(i.tipo?', '+i.tipo:'')+')').join(' | ')]))],
    ['atores.csv',csv(['ator_id','ator','tipo_ator','origem','pais','papel','objeto','periodo','fontes'],
      AT.ligacoes.map(l=>{const a=atorById[l.ator]||{};return [l.ator,a.nome,a.tipo,a.origem,nome(l.pais),l.papel,l.objeto,l.periodo,fontes(l.fonte)]}))],
+   ['sistemas.csv',csv(['k','pais','ano_financiamento','despesa_corrente_pc_usd','despesa_corrente_pct_pib','publica_domestica_pct','externa_pct','pagamento_direto_pct','outra_privada_pct','populacao_2024','esperanca_vida_2024','mortalidade_menos5_2024','indice_cus_2023','dalys_2023_principais_causas','niveis_de_cuidados','fontes_organizacao'],
+     SY.paises.map(p=>{const f=p.financiamento,c=p.contexto,s=yseg(f);return [p.k,p.nome,f.ano,f.despesa_pc_usd,f.despesa_pib_pct,f.publica_domestica_pct,f.externa_pct,f.pagamento_direto_pct,s.out,c.populacao_2024,c.esperanca_vida_2024,c.mort_menos5_2024,c.uhc_2023,
+      p.dalys_2023.map(d=>d.causa+': '+d.dalys+' ('+d.grupo+')').join(' | '),
+      p.niveis.map(n=>n.nivel+': '+n.estruturas.join(', ')+' — laboratório: '+n.laboratorio.map(l=>l.t+(l.confirmado?'':' (a confirmar)')).join(', ')).join(' | '),fontes(p.fonte_org)]}))],
    ['LEIA-ME.txt',[
     'REGISTO PALOP — LABORATÓRIO E DIAGNÓSTICO',
     'Políticas e planos nacionais de laboratório nos PALOP',
@@ -827,12 +901,14 @@ document.getElementById('f-nota').textContent=`Registo independente, elaborado a
     '• paises-documentos.csv — um instrumento ou plano de ação por linha, com a vigência calculada.',
     '• sinais.csv — um sinal por linha; fontes e indícios separados por « | ».',
     '• atores.csv — uma ligação ator–país por linha.',
+    '• sistemas.json e sistemas.csv — organização dos cuidados, financiamento, carga de doença e contexto, um país por linha no CSV. Os números do CSV usam ponto decimal.',
     'Os CSV usam ponto e vírgula como separador e codificação UTF-8.',
     '',
-    'Revisões: Registo '+flong(REV)+' · Sinais '+flong(SN.revisto)+' · Atores '+flong(AT.revisto)+'.',
+    'Revisões: Registo '+flong(REV)+' · Atores '+flong(AT.revisto)+' · Sistemas de saúde '+flong(SY.revisto)+' · Sinais '+flong(SN.revisto)+'.',
     '',
     nota('#metodologia'),
     nota('section[aria-labelledby="a-met-h"]'),
+    nota('section[aria-labelledby="y-met-h"]'),
     nota('section[aria-labelledby="s-met-h"]')
    ].join('\r\n').replace(/\r?\n/g,'\r\n')]
   ];
@@ -940,8 +1016,82 @@ if('ResizeObserver' in window)new ResizeObserver(()=>requestAnimationFrame(redra
 addEventListener('resize',()=>requestAnimationFrame(()=>draw(false)),{passive:true});
 renderAtores();
 
-/* ---------- Separadores e endereços (#registo, #sinais, #atores, #<país>, #s-<sinal>) ---------- */
-const VIEWS={registo:'',atores:'Atores · ',sinais:'Sinais e tendências · '};
+
+/* ---------- Sistemas de saúde (data/sistemas.json; sem ordenação nem classificação de países) ---------- */
+/* Números em formato português: vírgula decimal e espaço (não separável) nos milhares */
+const fnum=(n,d=0)=>{const s=Number(n).toFixed(d).split('.');return s[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(s[1]?','+s[1]:'')};
+const YF=SY.fontes_indicadores;
+const yst={k:'guine-bissau',n:0};
+/* Cores dos segmentos e dos grupos de causas */
+const YSEG=[['pub','Pública doméstica','var(--ink)','var(--bg)'],['ext','Externa','var(--mus)','#2b2b2b'],['dir','Paga pelas famílias','var(--grey)','#2b2b2b'],['out','Outra privada','var(--land)','var(--ink)']];
+const YGRP=[['tr','Transmissíveis, maternas, neonatais e nutricionais','var(--mus)'],['nt','Não transmissíveis','var(--ink)'],['le','Lesões','var(--land)']];
+const ygrp=g=>/^não transmiss/i.test(g)?'nt':/^les/i.test(g)?'le':'tr';
+const yseg=f=>{const o=Math.round((100-f.publica_domestica_pct-f.externa_pct-f.pagamento_direto_pct)*10)/10;
+ return {pub:f.publica_domestica_pct,ext:f.externa_pct,dir:f.pagamento_direto_pct,out:o}};
+const ypop=v=>{const m=v/1e6;return fnum(m,m<1?2:1)};
+const ylink=f=>f.url?`<a href="${esc(f.url)}">${esc(f.nome)}</a>`:esc(f.nome);
+document.getElementById('y-rev').textContent=`Última revisão: ${flong(SY.revisto)}.`;
+document.getElementById('y-rev2').textContent=flong(SY.revisto);
+document.getElementById('y-nota').textContent=SY.nota;
+document.getElementById('y-fontes').innerHTML=Object.values(YF).map(f=>`<li>${ylink(f)} (${f.ano})</li>`).join('');
+document.getElementById('y-paises').insertAdjacentHTML('beforeend',C.map(c=>`<button type="button" data-yp="${c.k}" aria-pressed="false">${esc(c.n)}</button>`).join(''));
+function yDetalhe(p){
+ const n=p.niveis[yst.n];
+ return `<h3>${esc(n.nivel)}</h3><p>${esc(n.descricao)}</p>
+ <ul class="yestr">${n.estruturas.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>
+ <h4>Rede laboratorial neste nível</h4>
+ <div class="ytags">${n.laboratorio.map(l=>`<span class="ytag${l.confirmado?'':' nc'}" data-c="${l.confirmado?1:0}">${esc(l.t)}${l.confirmado?'':' · a confirmar'}</span>`).join('')}</div>`;
+}
+function renderSistemas(anim){
+ const p=SY.paises.find(x=>x.k===yst.k)||SY.paises[0];yst.k=p.k;
+ if(yst.n>=p.niveis.length)yst.n=0;
+ for(const b of document.querySelectorAll('[data-yp]'))b.setAttribute('aria-pressed',b.dataset.yp===p.k);
+ const f=p.financiamento,s=yseg(f),c=p.contexto,D=p.dalys_2023,mx=D[0].dalys,nv=p.niveis.length;
+ const dfonte=(p.dalys_fonte||'').split(' (')[0]||YF.dalys.url;
+ const box=document.getElementById('y-box');
+ box.innerHTML=`
+ <div class="yblk"><h2 class="h-small">Organização dos cuidados · ${esc(p.nome)}</h2>
+ <div class="yorg">
+  <div><div class="ypir" role="group" aria-label="Níveis de cuidados">${p.niveis.map((n,i)=>`<button type="button" data-yn="${i}" aria-pressed="${i===yst.n}" style="width:${nv>1?Math.round(40+i*60/(nv-1)):100}%">${esc(n.nivel)}</button>`).join('')}</div>
+  <p class="yfonte">Fontes: ${p.fonte_org.map(ylink).join(' · ')}</p></div>
+  <div class="ydet" id="y-det">${yDetalhe(p)}</div>
+ </div></div>
+ <div class="yblk"><h2 class="h-small">Quem paga a despesa corrente em saúde (${f.ano})</h2>
+ <div class="yfin">
+  <div><div class="ybar" role="img" aria-label="${YSEG.map(x=>`${x[1]}: ${fnum(s[x[0]],1)}%`).join('; ')}">${YSEG.map(x=>`<div data-seg="${x[0]}" data-v="${s[x[0]]}" style="width:${Math.max(0,s[x[0]])}%;background:${x[2]};color:${x[3]}">${s[x[0]]>=8?fnum(s[x[0]],1)+'%':''}</div>`).join('')}</div>
+  <ul class="yleg">${YSEG.map(x=>`<li data-leg="${x[0]}"><i style="background:${x[2]}"></i>${x[1]} <b>${fnum(s[x[0]],1)}%</b></li>`).join('')}</ul>
+  <p class="yfonte">Fonte: ${ylink(YF.financiamento)}.</p></div>
+  <div class="ynums">
+   <div class="big"><b id="y-pc">${fnum(f.despesa_pc_usd,0)} <small>USD</small></b><span>despesa corrente em saúde por pessoa (${f.ano})</span></div>
+   <div class="big"><b id="y-pib">${fnum(f.despesa_pib_pct,1)} <small>%</small></b><span>do PIB em despesa corrente em saúde (${f.ano})</span></div>
+  </div>
+ </div></div>
+ <div class="yblk"><h2 class="h-small">Principais causas de DALYs (${YF.dalys.ano})</h2>
+ <div class="ydal">${D.map(d=>`<div class="r" data-dal><span class="c">${esc(d.causa)}</span><div class="t"><div style="width:${(d.dalys/mx*100).toFixed(1)}%;background:${YGRP.find(g=>g[0]===ygrp(d.grupo))[2]}"></div></div><span class="n">${fnum(d.dalys,0)}</span></div>`).join('')}</div>
+ <ul class="yleg">${YGRP.map(g=>`<li><i style="background:${g[2]}"></i>${g[1]}</li>`).join('')}</ul>
+ <p class="yfonte">Anos de vida ajustados por incapacidade, todas as idades. Fonte: <a href="${esc(dfonte)}">${esc(YF.dalys.nome)}</a></p></div>
+ <div class="yblk"><h2 class="h-small">Contexto</h2>
+ <div class="ycards">
+  <div class="big"><b id="y-popv">${ypop(c.populacao_2024)} <small>milhões</small></b><span>população (${YF.contexto.ano})</span></div>
+  <div class="big"><b id="y-ev">${fnum(c.esperanca_vida_2024,1)} <small>anos</small></b><span>esperança de vida à nascença (${YF.contexto.ano})</span></div>
+  <div class="big"><b id="y-m5">${fnum(c.mort_menos5_2024,1)}</b><span>mortalidade antes dos 5 anos, por 1000 nados-vivos (${YF.contexto.ano})</span></div>
+  <div class="big"><b id="y-uhc">${fnum(c.uhc_2023,0)} <small>em 100</small></b><span>índice de cobertura de serviços de CUS (${YF.uhc.ano})</span></div>
+ </div>
+ <p class="yfonte">Fontes: ${ylink(YF.contexto)}; ${ylink(YF.uhc)}.</p></div>`;
+ /* Troca de país: o conteúdo entra com fade curto, sem animar cada bloco outra vez */
+ if(anim){play(box,'fade-in');scan(box,true)}
+}
+document.getElementById('v-sistemas').addEventListener('click',e=>{
+ const b=e.target.closest('[data-yp]');
+ if(b){if(b.dataset.yp!==yst.k){yst.k=b.dataset.yp;yst.n=0;renderSistemas(true);history.replaceState(null,'','#sistemas-'+yst.k)}return}
+ const n=e.target.closest('[data-yn]');
+ if(n){yst.n=+n.dataset.yn;for(const x of document.querySelectorAll('[data-yn]'))x.setAttribute('aria-pressed',x===n);
+  const d=document.getElementById('y-det');d.innerHTML=yDetalhe(SY.paises.find(x=>x.k===yst.k));play(d,'fade-in')}
+});
+renderSistemas(false);
+
+/* ---------- Separadores e endereços (#registo, #atores, #sistemas, #sistemas-<país>, #sinais, #<país>, #s-<sinal>) ---------- */
+const VIEWS={registo:'',atores:'Atores · ',sistemas:'Sistemas de saúde · ',sinais:'Sinais e tendências · '};
 let curView=null;
 function view(v){
  const old=curView&&curView!==v?document.getElementById('v-'+curView):null,nv=document.getElementById('v-'+v);
@@ -974,6 +1124,8 @@ const fromHash=()=>{
  const up=()=>{const t=document.querySelector('header').offsetHeight;if(!first&&scrollY>t)scrollTo(0,t)};
  if(h==='sinais'){view('sinais');up()}
  else if(h==='atores'){view('atores');up()}
+ else if(h==='sistemas'){view('sistemas');up()}
+ else if(h.startsWith('sistemas-')&&SY.paises.some(p=>'sistemas-'+p.k===h)){const k=h.slice(9);if(k!==yst.k){yst.k=k;yst.n=0;renderSistemas(!first&&curView==='sistemas')}view('sistemas');up()}
  else if(h.startsWith('a-')&&atorById[h.slice(2)]){ast.r='';ast.sel={t:'a',k:h.slice(2)};view('atores');renderAtores();document.getElementById('a-lista').scrollIntoView()}
  else if(h.startsWith('s-')&&SN.sinais.some(s=>'s-'+s.id===h)){
   if(!document.getElementById(h)){sf.p=sf.f=sf.h='';renderSinais()}

@@ -5,10 +5,11 @@ const ler = f => JSON.stringify(JSON.parse(readFileSync(f, 'utf8'))); // valida 
 const dados = ler('data/paises.json');
 const sinais = ler('data/sinais.json');
 const atores = ler('data/atores.json');
+const sistemas = ler('data/sistemas.json');
 const geo = readFileSync('data/africa-geo.json', 'utf8');
-for (const m of ['__DADOS__', '__GEO__', '__SINAIS__', '__ATORES__'])
+for (const m of ['__DADOS__', '__GEO__', '__SINAIS__', '__ATORES__', '__SISTEMAS__'])
   if (!t.includes(m)) throw new Error(`Marcador ${m} em falta em src/template.html`);
 mkdirSync('dist', {recursive: true});
 // Funções de substituição: evitam que "$" nos dados seja interpretado por String.replace
-writeFileSync('dist/index.html', t.replace('__DADOS__', () => dados).replace('__GEO__', () => geo).replace('__SINAIS__', () => sinais).replace('__ATORES__', () => atores));
+writeFileSync('dist/index.html', t.replace('__DADOS__', () => dados).replace('__GEO__', () => geo).replace('__SINAIS__', () => sinais).replace('__ATORES__', () => atores).replace('__SISTEMAS__', () => sistemas));
 console.log('dist/index.html gerado');
