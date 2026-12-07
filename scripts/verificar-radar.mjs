@@ -31,6 +31,7 @@ page.on('pageerror', e => erros.push(e.message));
 // Dados de partida
 igual('Todos os campos «sinal» apontam para sinais existentes', SR.itens.filter(x => x.sinal && !SN.sinais.some(s => s.id === x.sinal)).map(x => x.titulo), []);
 igual('Leituras válidas', SR.itens.filter(x => !LEIT[x.leitura]).map(x => x.titulo), []);
+igual('Tipos de fonte válidos', SR.itens.filter(x => !['imprensa', 'institucional', 'parceiro', 'científica', 'rede social'].includes(x.tipo)).map(x => x.titulo), []);
 igual('Países válidos', SR.itens.filter(x => x.pais !== 'regional' && !P.some(c => c.k === x.pais)).map(x => x.titulo), []);
 
 await page.goto(BASE + '#radar');
@@ -44,17 +45,19 @@ const itens = await page.$$eval('#r-lista .ritem', l => l.map(a => ({
   pais: a.querySelector('.rpais').textContent, titulo: a.querySelector('h3').textContent, resumo: a.querySelector('.rbody p').textContent,
   fonte: [a.querySelector('.rsrc').textContent, a.querySelector('.rsrc').getAttribute('href')],
   ref: a.querySelector('.rref') ? [a.querySelector('.rref').textContent, a.querySelector('.rref').getAttribute('href')] : null,
-  dia: a.querySelector('.rdate b').textContent, arquivo: !!a.closest('details')})));
+  dia: a.querySelector('.rdate b').textContent, tipo: a.querySelector('.rtipo') ? a.querySelector('.rtipo').textContent : null, arquivo: !!a.closest('details')})));
 igual('Número de itens', itens.length, SR.itens.length);
 const ordem = SR.itens.map((x, i) => ({...x, i})).sort((p, q) => q.data.localeCompare(p.data) || p.i - q.i);
 igual('Ordem cronológica inversa', itens.map(x => x.i), ordem.map(x => x.i));
-const [ra, rm, rd] = SR.revisto.split('-').map(Number), lim = `${rm === 1 ? ra - 1 : ra}-${String(rm === 1 ? 12 : rm - 1).padStart(2, '0')}-${String(rd).padStart(2, '0')}`;
+const [ra, rm, rd] = SR.revisto.split('-').map(Number), lim = SR.arquivo_antes || `${rm === 1 ? ra - 1 : ra}-${String(rm === 1 ? 12 : rm - 1).padStart(2, '0')}-${String(rd).padStart(2, '0')}`;
 for (const v of itens) {
   const x = SR.itens[v.i], s = x.sinal && SN.sinais.find(y => y.id === x.sinal);
-  igual(`Item «${x.titulo}»`, {tag: v.tag, cls: v.cls, pais: v.pais, titulo: v.titulo, resumo: v.resumo, fonte: v.fonte, ref: v.ref, dia: v.dia, arquivo: v.arquivo},
+  igual(`Item «${x.titulo}»`, {tag: v.tag, cls: v.cls, pais: v.pais, titulo: v.titulo, resumo: v.resumo, fonte: v.fonte, ref: v.ref, dia: v.dia, tipo: v.tipo, arquivo: v.arquivo},
     {tag: x.leitura, cls: LEIT[x.leitura], pais: nomeP(x.pais), titulo: x.titulo, resumo: x.resumo, fonte: [x.fonte.nome + ' →', x.fonte.url],
-      ref: s ? ['reforça: ' + s.titulo, '#s-' + s.id] : null, dia: String(+x.data.slice(8)), arquivo: x.data < lim});
+      ref: s ? ['reforça: ' + s.titulo, '#s-' + s.id] : null, dia: String(+x.data.slice(8)), tipo: x.tipo, arquivo: x.data < lim});
 }
+igual('Arquivo agrupado por mês', await page.$$eval('#r-lista details', l => l.map(d => d.dataset.mes)), [...new Set(ordem.filter(x => x.data < lim).map(x => x.data.slice(0, 7)))]);
+igual('Nota de âmbito', await page.$eval('section[aria-labelledby="r-met-h"]', e => e.textContent.includes('Inclui apenas diagnóstico laboratorial; o diagnóstico por imagem não é abrangido.')), true);
 igual('Arquivo fechado por defeito', await page.$$eval('#r-lista details', l => l.every(d => !d.open)), true);
 igual('Atualização no topo', await page.$eval('#r-upd', e => e.textContent), `Atualização de ${['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'][rm - 1]} de ${ra}`);
 

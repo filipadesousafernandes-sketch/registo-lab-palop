@@ -375,6 +375,7 @@ body[data-view=inicio] footer.band{display:none}
 .rbody p{margin:0 0 10px;font-size:15.5px;line-height:1.5}
 .rlinks{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
 .rsrc{font-weight:600;font-size:14.5px;color:var(--ink)}
+.rtipo{font-size:13px;color:var(--mute)}
 .rref{font-size:13.5px;color:var(--ink);text-decoration:none;background:var(--panel2);box-shadow:inset 3px 0 0 var(--mus);padding:5px 10px 5px 13px}
 .rref:hover{background:var(--panel)}
 .rarq{margin-top:clamp(28px,4vw,44px)}
@@ -690,15 +691,15 @@ body[data-view=inicio] footer.band{display:none}
 <p>Critérios de recolha e classificação dos itens do Radar. Informação de enquadramento, separada da lista acima.</p>
 </div>
 <div class="annex-grid">
-<div class="box"><h3>Recolha</h3><p>Todos os meses, no dia 2, é feita uma pesquisa sobre o mês anterior, pela ordem seguinte: sites dos ministérios e institutos nacionais de saúde, boletins oficiais, OMS/AFRO, ASLM, Africa CDC, Banco Mundial, Fundo Global, PEPFAR/CDC e agências noticiosas nacionais (AIM, ANGOP, Inforpress, ANG, STP-Press, Guinea Ecuatorial Press).</p><p>Entram notícias e documentos sobre política, planeamento, financiamento, governação ou capacidade do diagnóstico laboratorial clínico nos seis países.</p></div>
+<div class="box"><h3>Recolha</h3><p>Todos os meses, no dia 2, é feita uma pesquisa sobre o mês anterior, pela ordem seguinte: sites dos ministérios e institutos nacionais de saúde, boletins oficiais, OMS/AFRO, ASLM, Africa CDC, Banco Mundial, Fundo Global, PEPFAR/CDC e agências noticiosas nacionais (AIM, ANGOP, Inforpress, ANG, STP-Press, Guinea Ecuatorial Press).</p><p>Entram notícias e documentos sobre política, planeamento, financiamento, governação ou capacidade do diagnóstico laboratorial nos seis países: análises clínicas, microbiologia, anatomia patológica, biologia molecular e genómica, testes rápidos, banco de sangue e laboratórios de saúde pública. O diagnóstico por imagem não é abrangido.</p><p>As fontes incluem imprensa, instituições nacionais, parceiros, publicações científicas e páginas públicas de instituições nas redes sociais; o tipo de fonte é indicado em cada item.</p></div>
 <div class="box"><h3>Verificação e aprovação</h3><p>Cada item é proposto com a fonte e revisto pela autora antes de entrar no Radar. Só entram itens com fonte pública verificada; o que não pode ser confirmado fica de fora. Quando a fonte é o site da própria organização envolvida, procura-se uma fonte independente.</p></div>
 <div class="box"><h3>Leitura</h3><dl>
 <dt>Investigação</dt><dd>Estudos e projetos de investigação com componente de diagnóstico ou laboratório.</dd>
 <dt>Quem decide</dt><dd>Orçamentos, políticas, acordos, financiamento e governação.</dd>
 <dt>Terreno</dt><dd>Equipamento, concursos, capacidade e serviços laboratoriais.</dd>
 </dl></div>
-<div class="box"><h3>Relação com os sinais</h3><p>Um item do Radar é uma notícia ou um documento, não um sinal. Quando reforça um sinal já existente, a ligação aparece no item e o sinal mostra quantos itens do Radar lhe estão associados. Os itens anteriores ao último mês ficam no Arquivo.</p></div>
-<div class="box" style="grid-column:1/-1"><h3 id="r-nota-h">Sobre o Radar</h3><p>Os resumos são escritos por palavras próprias; a leitura completa está sempre na fonte original. Nenhuma organização é promovida. Itens recolhidos na revisão mensal, com o mesmo critério dos sinais.</p></div>
+<div class="box"><h3>Relação com os sinais</h3><p>Um item do Radar é uma notícia ou um documento, não um sinal. Quando reforça um sinal já existente, a ligação aparece no item e o sinal mostra quantos itens do Radar lhe estão associados. Os itens anteriores à revisão anterior ficam no Arquivo, agrupados por mês.</p></div>
+<div class="box" style="grid-column:1/-1"><h3 id="r-nota-h">Sobre o Radar</h3><p>Os resumos são escritos por palavras próprias; a leitura completa está sempre na fonte original. Nenhuma organização é promovida. Itens recolhidos na revisão mensal, com o mesmo critério dos sinais. Inclui apenas diagnóstico laboratorial; o diagnóstico por imagem não é abrangido.</p></div>
 </div>
 </div></section>
 </div><!-- /sp-radar -->
@@ -1031,8 +1032,8 @@ document.getElementById('f-nota').textContent=`Registo independente, elaborado a
      SY.paises.map(p=>{const f=p.financiamento,c=p.contexto,s=yseg(f);return [p.k,p.nome,f.ano,f.despesa_pc_usd,f.despesa_pib_pct,f.publica_domestica_pct,f.externa_pct,f.pagamento_direto_pct,s.out,c.populacao_2024,c.esperanca_vida_2024,c.mort_menos5_2024,c.uhc_2023,
       p.dalys_2023.map(d=>d.causa+': '+d.dalys+' ('+d.grupo+')').join(' | '),
       p.niveis.map(n=>n.nivel+': '+n.estruturas.join(', ')+' — laboratório: '+n.laboratorio.map(l=>l.t+(l.confirmado?'':' (a confirmar)')).join(', ')).join(' | '),fontes(p.fonte_org)]}))],
-   ['radar.csv',csv(['data','pais','leitura','titulo','resumo','fonte','ligacao_fonte','sinal_id','sinal_titulo'],
-     rItens().map(x=>[x.data,rNome(x.pais),x.leitura,x.titulo,x.resumo,x.fonte.nome,x.fonte.url,x.sinal,x.sinal&&rSinal(x.sinal)?rSinal(x.sinal).titulo:'']))],
+   ['radar.csv',csv(['data','pais','leitura','titulo','resumo','fonte','ligacao_fonte','tipo_fonte','sinal_id','sinal_titulo'],
+     rItens().map(x=>[x.data,rNome(x.pais),x.leitura,x.titulo,x.resumo,x.fonte.nome,x.fonte.url,x.tipo||'',x.sinal,x.sinal&&rSinal(x.sinal)?rSinal(x.sinal).titulo:'']))],
    ['LEIA-ME.txt',[
     'REGISTO PALOP — LABORATÓRIO E DIAGNÓSTICO',
     'Políticas e planos nacionais de laboratório nos PALOP',
@@ -1248,8 +1249,8 @@ const rNome=k=>k==='regional'?'Regional':nome(k);
 const rSinal=id=>SN.sinais.find(s=>s.id===id);
 const rf={p:'',l:'',s:''};
 let subAtual=null,radarFeito=false;
-/* Itens desde a última revisão: desde o mesmo dia do mês anterior a «revisto»; os anteriores vão para o Arquivo */
-const rLimite=(()=>{const [a,m,d]=SR.revisto.split('-').map(Number),pm=m===1?12:m-1,pa=m===1?a-1:a;return `${pa}-${String(pm).padStart(2,'0')}-${String(d).padStart(2,'0')}`})();
+/* Itens desde a revisão anterior («arquivo_antes»; sem esse campo, o mesmo dia do mês anterior a «revisto»); os anteriores vão para o Arquivo */
+const rLimite=SR.arquivo_antes||(()=>{const [a,m,d]=SR.revisto.split('-').map(Number),pm=m===1?12:m-1,pa=m===1?a-1:a;return `${pa}-${String(pm).padStart(2,'0')}-${String(d).padStart(2,'0')}`})();
 const rItens=()=>SR.itens.map((x,i)=>({...x,i})).sort((p,q)=>q.data.localeCompare(p.data)||p.i-q.i);
 function subS(p){
  const antes=subAtual;subAtual=p;
@@ -1263,7 +1264,7 @@ function rItem(x){
  return `<article class="ritem" data-ri="${x.i}"><div class="rdate"><b class="num">${d}</b><span>${MES[m-1]} ${a}</span></div>
  <div class="rbody"><div class="rmeta"><span class="rtag ${cl}">${esc(x.leitura)}</span><span class="rpais">${esc(rNome(x.pais))}</span></div>
  <h3>${esc(x.titulo)}</h3><p>${esc(x.resumo)}</p>
- <div class="rlinks"><a class="rsrc" href="${esc(x.fonte.url)}">${esc(x.fonte.nome)} →</a>${s?`<a class="rref" href="#s-${esc(s.id)}">reforça: ${esc(s.titulo)}</a>`:''}</div></div></article>`;
+ <div class="rlinks"><a class="rsrc" href="${esc(x.fonte.url)}">${esc(x.fonte.nome)} →</a>${x.tipo?`<span class="rtipo">${esc(x.tipo)}</span>`:''}${s?`<a class="rref" href="#s-${esc(s.id)}">reforça: ${esc(s.titulo)}</a>`:''}</div></div></article>`;
 }
 function renderRadar(anim){
  radarFeito=true;
