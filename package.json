@@ -1,0 +1,17 @@
+{
+  "name": "mapa-politicas-lab-palop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/construir.mjs",
+    "mapa": "node scripts/gerar-mapa.mjs",
+    "verificar": "node scripts/verificar-atores.mjs"
+  },
+  "devDependencies": {
+    "d3-geo": "^3.1.0",
+    "playwright": "^1.65.1",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  }
+}

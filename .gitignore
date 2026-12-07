@@ -1,0 +1,18 @@
+# O repositório público só contém o necessário para construir e servir o site.
+
+# Rascunhos por aprovar
+propostas/
+
+# Instruções e configuração locais do Claude Code, referência de design
+CLAUDE.md
+.claude/
+design/
+README.md
+
+# Dependências e ficheiros temporários
+node_modules/
+*.tmp
+*.log
+*.bak
+.DS_Store
+Thumbs.db

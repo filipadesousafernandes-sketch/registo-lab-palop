@@ -1,0 +1,381 @@
+{
+  "revisto": "2026-12-07",
+  "escala_forca": {
+    "fraco": "Um único indício, ou só fonte secundária/notícia",
+    "emergente": "Dois ou mais indícios na mesma direção, de fontes diferentes",
+    "consolidado": "Indícios convergentes que incluem instrumento formal adotado e recursos associados"
+  },
+  "escala_horizonte": {
+    "curto": "Até 2 anos (2026–2028)",
+    "medio": "3 a 5 anos (2029–2031)",
+    "longo": "Mais de 5 anos"
+  },
+  "sinais": [
+    {
+      "id": "mz-lnde",
+      "titulo": "Moçambique define um pacote nacional de diagnóstico por nível de cuidados",
+      "paises": ["mocambique"],
+      "data": "2025-05-14",
+      "tipo": "Política",
+      "sinal": "O MISAU lançou a primeira Lista Nacional de Diagnósticos Essenciais, com 68 testes de cuidados gerais, 73 específicos de doenças e 5 categorias de triagem de sangue, organizados em três níveis (comunitário, unidades com laboratório clínico, saúde pública e especialidade).",
+      "leitura": "Pode indicar uma passagem de uma lógica de diagnóstico organizada por programas verticais para um pacote de diagnóstico definido por nível de cuidados, abrangendo o laboratório clínico de rotina.",
+      "contra": "O texto da lista não se encontra disponível em acesso público. Não foi identificado orçamento associado à sua implementação.",
+      "forca": "emergente",
+      "horizonte": "curto",
+      "fontes": [
+        {"nome": "AIM, 14 mai. 2025 (notícia)", "url": "https://aimnews.org/2025/05/14/misau-garante-acesso-universal-aos-diagnosticos-essenciais/"},
+        {"nome": "MZNews (notícia)", "url": "https://mznews.co.mz/en/misau-lanca-primeira-lista-nacional-de-diagnosticos-essenciais-para-reforcar-o-acesso-a-saude/"}
+      ],
+      "indicios": [
+        {"data": "2026-06-03", "texto": "No relatório de progresso da estratégia regional, Moçambique consta entre os 27 Estados-Membros com lista nacional de diagnósticos essenciais adotada. Angola e a Guiné-Bissau também a reportam, mas os documentos não foram localizados (autodeclaração).", "fonte": "OMS/AFRO, AFR/RC76/INF.DOC/3", "url": "https://www.afro.who.int/sites/default/files/2026-06/AFR-RC76-INF-DOC-3%20Progress%20report%20on%20the%20Regional%20strategy%20on%20diagnostic%20and%20laboratory%20services%20and%20systems%202023-2032.pdf", "tipo": "documento oficial"},
+        {"data": "2025-12-15", "texto": "O memorando de saúde EUA–Moçambique prevê a transição da otimização da rede de diagnóstico para o Governo até 2030.", "fonte": "Memorando EUA–Moçambique (cópia Public Citizen)", "url": "https://www.citizen.org/wp-content/uploads/2026-0008QN-Mozambique-Health-12.15.2025.pdf", "tipo": "documento oficial"}
+      ]
+    },
+    {
+      "id": "mz-estrategia-2035",
+      "titulo": "Moçambique fundamenta a nova estratégia laboratorial num mapeamento nacional",
+      "paises": ["mocambique"],
+      "data": "2026-03-18",
+      "tipo": "Política",
+      "sinal": "Segundo a ASLM, o mapeamento da capacidade de 511 laboratórios permitiu ao Ministério da Saúde identificar lacunas e incorporá-las numa nova estratégia nacional de laboratório para 2026–2035. O memorando de saúde com os EUA fixa como visão para 2030 uma rede integrada de 529 laboratórios, programas de qualidade alinhados com as normas ISO 15189, ISO 17025 e ISO 35001 nos laboratórios de biossegurança de nível 2 e 3, e o SIS-LAB como sistema de gestão laboratorial. Em paralelo, o INS lançou o Plano Estratégico da Genómica Integrada (PLAGIM) 2026–2035.",
+      "leitura": "É compatível com um planeamento laboratorial baseado em dados de capacidade instalada, com horizonte de dez anos, alinhado com o quadro continental de mapeamento do Africa CDC.",
+      "contra": "Não foi encontrada publicação formal do Plano Estratégico Nacional de Laboratório 2026–2035 e o título exato não está confirmado. O sinal passaria a consolidado com a publicação do plano e de um orçamento associado.",
+      "forca": "emergente",
+      "horizonte": "medio",
+      "fontes": [
+        {"nome": "ASLM, mar. 2026", "url": "https://aslm.org/mapping-diagnostics-for-impact-how-african-countriesare-using-gis-to-strengthen-laboratory-systems/"},
+        {"nome": "Memorando EUA–Moçambique, dez. 2025 (cópia Public Citizen)", "url": "https://www.citizen.org/wp-content/uploads/2026-0008QN-Mozambique-Health-12.15.2025.pdf"},
+        {"nome": "GenPath Africa (análise)", "url": "https://www.genpath-africa.org/news/blog/mozambique-integrated-genomics-plan"}
+      ],
+      "indicios": [
+        {"data": "2025-12-15", "texto": "Visão 2030: rede integrada de 529 laboratórios; laboratórios de biossegurança de nível 2 e 3 com programas de qualidade alinhados com as normas ISO até 2030; SIS-LAB como sistema de gestão laboratorial da plataforma digital nacional.", "fonte": "Memorando EUA–Moçambique (cópia Public Citizen)", "url": "https://www.citizen.org/wp-content/uploads/2026-0008QN-Mozambique-Health-12.15.2025.pdf", "tipo": "documento oficial"},
+        {"data": "2025-11", "texto": "Lançamento do PLAGIM 2026–2035 pelo INS, um plano genómico paralelo à estratégia laboratorial.", "fonte": "GenPath Africa", "url": "https://www.genpath-africa.org/news/blog/mozambique-integrated-genomics-plan", "tipo": "análise"}
+      ]
+    },
+    {
+      "id": "mz-financiamento",
+      "titulo": "Moçambique assume gradualmente técnicos de laboratório no orçamento do Estado",
+      "paises": ["mocambique"],
+      "data": "2025-12-15",
+      "tipo": "Financiamento",
+      "sinal": "Na secção 2.2 («Laboratory Systems») do memorando de saúde com os EUA, o financiamento norte-americano de produtos laboratoriais (cerca de 32,2 milhões USD por ano) mantém-se de 2026 a 2030, sujeito à disponibilidade de fundos. Os técnicos de laboratório pagos pelos EUA descem de 105 em 2026 para 0 em 2030, e Moçambique compromete-se a integrar 10, 20, 30 e 45 técnicos entre 2027 e 2030, sobre uma base de 3 317 já pagos pelo Estado. O transporte de amostras transita para o Governo até 2030.",
+      "leitura": "Pode indicar o início de uma transição do financiamento externo para o financiamento doméstico da força de trabalho laboratorial e da logística, mantendo-se a dependência externa nos reagentes e consumíveis até 2030.",
+      "contra": "O documento consultado é uma cópia divulgada por uma organização não governamental, não a versão oficial. Os compromissos são futuros e condicionados à disponibilidade de fundos. O Orçamento do Estado de 2027 foi aprovado, mas a inscrição dos técnicos de laboratório não foi verificada. As reduções do Fundo Global e dos EUA são estimativas de terceiros.",
+      "forca": "emergente",
+      "horizonte": "medio",
+      "fontes": [
+        {"nome": "Memorando EUA–Moçambique, dez. 2025 (cópia Public Citizen)", "url": "https://www.citizen.org/wp-content/uploads/2026-0008QN-Mozambique-Health-12.15.2025.pdf"}
+      ],
+      "indicios": [
+        {"data": "2025-12-15", "texto": "Calendário do memorando: produtos laboratoriais financiados pelos EUA (cerca de 32,2 milhões USD/ano) até 2030; técnicos pagos pelos EUA de 105 (2026) para 95, 75, 45 e 0 (2030); integração de 10, 20, 30 e 45 técnicos pelo Estado entre 2027 e 2030; transporte de amostras transita para o Governo até 2030.", "fonte": "Memorando EUA–Moçambique, secção 2.2 (cópia Public Citizen)", "url": "https://www.citizen.org/wp-content/uploads/2026-0008QN-Mozambique-Health-12.15.2025.pdf", "tipo": "documento oficial"},
+        {"data": "2026-06-10", "texto": "Entre os países com memorando, Moçambique tem a segunda maior redução do Fundo Global no ciclo GC8 (89 milhões USD) e o segundo maior corte dos EUA (356 milhões USD).", "fonte": "KFF", "url": "https://www.kff.org/global-health-policy/analysis-of-u-s-and-global-fund-funding-reductions-in-mou-countries/", "tipo": "análise"},
+        {"data": "2026-12-03", "texto": "Concurso do INS para reagentes e consumíveis de laboratório com financiamento Gavi.", "fonte": "Diário Económico", "url": "https://www.diarioeconomico.co.mz/2026/12/03/concursos-publicos/instituto-nacional-de-saude-aquisicao-de-reagentes-e-consumiveis-do-laboratorio/", "tipo": "notícia"},
+        {"data": "2026-12-05", "texto": "Aprovado o Orçamento do Estado de 2027, com 16% para a saúde; a inscrição dos técnicos de laboratório não foi verificada.", "fonte": "Observador", "url": "https://observador.pt/2026/12/05/mocambique-parlamento-aprova-orcamento-com-votos-contra-da-oposicao/", "tipo": "notícia"}
+      ]
+    },
+    {
+      "id": "cv-seguranca-sanitaria",
+      "titulo": "Cabo Verde coloca o laboratório no centro do investimento em segurança sanitária",
+      "paises": ["cabo-verde"],
+      "data": "2024-02-01",
+      "tipo": "Política",
+      "sinal": "No Plano Nacional de Ação para a Segurança Sanitária 2022–2026, o Sistema Nacional de Laboratório representa 42,5% de um custo total de 26,3 milhões USD. Em março de 2026 foram atribuídos a Cabo Verde 29 milhões USD do programa HeSP (Banco Mundial e Fundo Pandémico), sucessor do REDISSE, para vigilância, capacidade laboratorial e coordenação.",
+      "leitura": "Pode indicar que, em Cabo Verde, o laboratório entra na agenda sobretudo pela via da preparação e resposta a emergências, e não pela via do diagnóstico clínico de rotina.",
+      "contra": "O PNASS 2022–2026 termina este ano sem sucessor publicado e a elaboração do plano estratégico da Rede Nacional de Laboratório está registada como não iniciada. O Orçamento do Estado de 2027 prevê 247 contratações na saúde, sem técnicos de laboratório, e não tem linha laboratorial identificada. Cabo Verde não consta dos 45 respondentes do inquérito OMS/AFRO de 2025 (inferido a partir da lista de respondentes).",
+      "forca": "emergente",
+      "horizonte": "curto",
+      "fontes": [
+        {"nome": "INSP Cabo Verde, PNASS 2022–2026", "url": "https://insp.gov.cv/wp-content/uploads/2024/02/PNASS_PT_12-10_FINAL.cleaned.pdf"},
+        {"nome": "OMS, registo REMAP", "url": "https://extranet.who.int/sph/naphs-health-security-activity-cabo-verde-detect-35"},
+        {"nome": "Expresso das Ilhas, 4 mar. 2026 (notícia)", "url": "https://expressodasilhas.cv/pais/2026/03/04/planos-de-contingencia-dos-aeroportos-e-portos-vao-ser-atualizados/101702"}
+      ],
+      "indicios": [
+        {"data": "2026-03-04", "texto": "Programa HeSP (Banco Mundial e Fundo Pandémico), sucessor do REDISSE: 29 milhões USD para vigilância, capacidade laboratorial e coordenação.", "fonte": "Expresso das Ilhas", "url": "https://expressodasilhas.cv/pais/2026/03/04/planos-de-contingencia-dos-aeroportos-e-portos-vao-ser-atualizados/101702", "tipo": "notícia"},
+        {"data": "2026-06-03", "texto": "Cabo Verde não consta dos 45 respondentes do inquérito OMS/AFRO de 2025.", "fonte": "OMS/AFRO, AFR/RC76/INF.DOC/3", "url": "https://www.afro.who.int/sites/default/files/2026-06/AFR-RC76-INF-DOC-3%20Progress%20report%20on%20the%20Regional%20strategy%20on%20diagnostic%20and%20laboratory%20services%20and%20systems%202023-2032.pdf", "tipo": "documento oficial", "inferencia": true},
+        {"data": "2026-10-02", "texto": "Tomada de posse do novo Conselho Diretivo do INSP.", "fonte": "Expresso das Ilhas", "url": "https://expressodasilhas.cv/pais/2026/10/02/nova-presidente-quer-insp-mais-cientifico-e-capaz-de-antecipar-riscos-de-saude-publica/104901", "tipo": "notícia"},
+        {"data": "2026-11-29", "texto": "O Orçamento do Estado de 2027 prevê 247 contratações na saúde, sem técnicos de laboratório, e não tem linha laboratorial identificada.", "fonte": "Expresso das Ilhas", "url": "https://expressodasilhas.cv/economia/2026/11/29/oe27-estado-social-leva-quase-metade-do-orcamento/105740", "tipo": "notícia"}
+      ]
+    },
+    {
+      "id": "gb-politica-sem-orcamento",
+      "titulo": "Guiné-Bissau: compromisso de planeamento laboratorial sem linha orçamental reportada",
+      "paises": ["guine-bissau"],
+      "data": "2026-06-03",
+      "tipo": "Política",
+      "sinal": "O PNDS III 2023–2028, aprovado pelo Decreto n.º 31/2024, inclui entre os produtos esperados um Plano Estratégico da Rede de Laboratórios de Saúde 2023–2028. No inquérito OMS/AFRO de 2025, o país reporta unidade de governação, política laboratorial aprovada, lista nacional de diagnósticos essenciais e sistema de transporte de amostras, mas não linha orçamental específica.",
+      "leitura": "É compatível com um compromisso formal de planeamento ainda sem tradução financeira própria, situação em que a implementação tende a depender dos programas e parceiros que financiam diagnóstico específico.",
+      "contra": "O texto do plano da rede de laboratórios não se encontra disponível em acesso público; pode existir a nível institucional.",
+      "forca": "emergente",
+      "horizonte": "curto",
+      "fontes": [
+        {"nome": "PNDS III 2023–2028, pp. 63–64", "url": "https://convencaocidada.gw/assets/docs/anexos/a3849c8d-1055-4615-938f-6df2b7eb98f8_Plano_Nacional_de_Desenvolvimento_Sanit%C3%A1rio_(PNDS_III)__2023-2028.pdf"},
+        {"nome": "OMS/AFRO, AFR/RC76/INF.DOC/3", "url": "https://www.afro.who.int/sites/default/files/2026-06/AFR-RC76-INF-DOC-3%20Progress%20report%20on%20the%20Regional%20strategy%20on%20diagnostic%20and%20laboratory%20services%20and%20systems%202023-2032.pdf"},
+        {"nome": "OMS/AFRO, 4 jul. 2026", "url": "https://www.afro.who.int/countries/guinea-bissau/news/health-authorities-confirm-mpox-case-guinea-bissau"}
+      ],
+      "indicios": [
+        {"data": "2026-06-03", "texto": "A Guiné-Bissau reporta unidade de governação, política aprovada, lista de diagnósticos essenciais e transporte de amostras, mas não linha orçamental.", "fonte": "OMS/AFRO, AFR/RC76/INF.DOC/3", "url": "https://www.afro.who.int/sites/default/files/2026-06/AFR-RC76-INF-DOC-3%20Progress%20report%20on%20the%20Regional%20strategy%20on%20diagnostic%20and%20laboratory%20services%20and%20systems%202023-2032.pdf", "tipo": "documento oficial"},
+        {"data": "2026-07-04", "texto": "Primeiro caso de mpox confirmado no INASA, com controlo de qualidade externo no Institut Pasteur de Dakar.", "fonte": "OMS/AFRO", "url": "https://www.afro.who.int/countries/guinea-bissau/news/health-authorities-confirm-mpox-case-guinea-bissau", "tipo": "documento oficial"}
+      ]
+    },
+    {
+      "id": "ge-entrada-agenda",
+      "titulo": "Guiné Equatorial: da agenda a projetos de infraestrutura de referência",
+      "paises": ["guine-equatorial"],
+      "data": "2024-05-29",
+      "tipo": "Política",
+      "sinal": "Em maio de 2024 realizou-se em Malabo um atelier de elaboração da Política Nacional de Laboratorios, do Plan Nacional de Desarrollo Estratégico de Laboratorios e do Plan de Emergencia de Laboratorios. Em 2026 foram anunciados o projeto de um Complejo Nacional de Laboratorios de Referencia, com mais de 15 milhões USD e cooperação da Suíça, e um laboratório regional de saúde pública para diagnóstico molecular, na segunda fase do plano de malária «Visión 2030».",
+      "leitura": "Pode indicar a passagem de uma fase de planeamento para projetos de infraestrutura laboratorial de referência, com apoio técnico externo.",
+      "contra": "Os textos da política e dos planos não se encontram disponíveis em acesso público. Os projetos de 2026 são noticiados por imprensa governamental, sem documento contratual nem orçamento publicado. O país não reporta lista nacional de diagnósticos essenciais. O sinal passaria a consolidado com contrato, orçamento ou política adotada.",
+      "forca": "emergente",
+      "horizonte": "medio",
+      "fontes": [
+        {"nome": "Guinea Ecuatorial Press (notícia)", "url": "https://www.guineaecuatorialpress.com/noticias/clausura_del_taller_de_elaboracion_de_la_politica_nacional_de_laboratorios"},
+        {"nome": "Instituto de Salud Carlos III", "url": "https://cnmt.isciii.es/en/w/visita-institucional-del-isciii-y-la-fundacion-csai-a-guinea-ecuatorial-donde-espana-lleva-a-cabo-proyectos-cientificos-y-sanitarios-de-cooperacion-internacional-1?catId=448332&catId=651571"},
+        {"nome": "Ahora EG, 17 set. 2026 (notícia)", "url": "https://ahoraeg.com/politica/2026/09/17/guinea-ecuatorial-y-suiza-refuerzan-su-cooperacion-cientifica-y-sanitaria-con-un-nuevo-complejo-nacional-de-laboratorios-de-referencia/"}
+      ],
+      "indicios": [
+        {"data": "2026-02", "texto": "Segunda fase do plano de malária «Visión 2030»: laboratório regional de saúde pública para diagnóstico molecular, sob os auspícios do Africa CDC.", "fonte": "Swissinfo", "url": "https://www.swissinfo.ch/spa/guinea-ecuatorial-entra-en-la-segunda-fase-de-su-plan-para-erradicar-la-malaria-en-2030/91005625", "tipo": "notícia"},
+        {"data": "2026-08-05", "texto": "Formação em sequenciação molecular de malária (NOMADS, MCD Global Health, Swiss TPH).", "fonte": "Ahora EG", "url": "https://ahoraeg.com/politica/2026/08/05/el-ministerio-de-sanidad-fortalece-la-capacidad-nacional-para-mejorar-la-vigilancia-molecular-del-paludismo/", "tipo": "notícia"},
+        {"data": "2026-09-17", "texto": "Projeto de Complejo Nacional de Laboratorios de Referencia, com mais de 15 milhões USD e cooperação da Suíça.", "fonte": "Ahora EG", "url": "https://ahoraeg.com/politica/2026/09/17/guinea-ecuatorial-y-suiza-refuerzan-su-cooperacion-cientifica-y-sanitaria-con-un-nuevo-complejo-nacional-de-laboratorios-de-referencia/", "tipo": "notícia"}
+      ]
+    },
+    {
+      "id": "stp-estrategia-integrada",
+      "titulo": "São Tomé e Príncipe: recomendação externa para uma estratégia laboratorial integrada",
+      "paises": ["sao-tome"],
+      "data": "2025",
+      "tipo": "Avaliação",
+      "sinal": "A Avaliação Externa Conjunta de 2025 recomenda desenvolver uma estratégia integrada para o Sistema Nacional de Laboratório. O plano estratégico de TB, VIH, hepatites e IST 2023–2027 regista a inexistência de um plano estratégico de laboratório.",
+      "leitura": "Pode antecipar a elaboração de um instrumento laboratorial nacional nos próximos anos, possivelmente associado à transformação do Centro Nacional de Endemias num Instituto Nacional de Saúde Pública.",
+      "contra": "No inquérito OMS/AFRO de 2025 o país reporta linha orçamental laboratorial, mas não unidade nacional de laboratório nem política laboratorial aprovada. Não foi encontrada nova política ou estratégia laboratorial em 2026. A data exata da avaliação de 2025 está por confirmar.",
+      "forca": "fraco",
+      "horizonte": "medio",
+      "fontes": [
+        {"nome": "OMS/AFRO, comunicado sobre a Avaliação Externa Conjunta", "url": "https://www.afro.who.int/pt/countries/sao-tome-and-principe/news/sao-tome-e-principe-demonstrou-progressos-na-preparacao-e-resposta-emergencias-de-saude-conclui"},
+        {"nome": "PEN TB/VIH/Hepatites/IST 2023–2027", "url": "https://minsaude.st/wp-content/uploads/2023/05/PLANO-ESTRATEGICO-NACIONAL-DE-LUTA-CONTRA-A-TUBERCULOSE-VIH_SIDA-HEPATITES-VIRAIS-E-IST-2023_2027.pdf"}
+      ],
+      "indicios": [
+        {"data": "2026-06-03", "texto": "São Tomé e Príncipe reporta linha orçamental laboratorial, mas não unidade de governação nem política laboratorial aprovada.", "fonte": "OMS/AFRO, AFR/RC76/INF.DOC/3", "url": "https://www.afro.who.int/sites/default/files/2026-06/AFR-RC76-INF-DOC-3%20Progress%20report%20on%20the%20Regional%20strategy%20on%20diagnostic%20and%20laboratory%20services%20and%20systems%202023-2032.pdf", "tipo": "documento oficial"}
+      ]
+    },
+    {
+      "id": "ao-atualizacao",
+      "titulo": "Angola: planeamento laboratorial com recursos associados documentados",
+      "paises": ["angola"],
+      "data": "2024-02-28",
+      "tipo": "Política",
+      "sinal": "Angola é o único PALOP que reporta à OMS sistema nacional de gestão da qualidade laboratorial, parcerias público-privadas e reporte regular, além de linha orçamental. O Plano Estratégico Nacional de Laboratórios de Saúde 2024–2028 foi atualizado no âmbito do REDISSE. Em 2026, o memorando de saúde com os EUA (121 milhões USD, dos quais 50 milhões de Angola) destina 30% da contrapartida angolana a laboratório e produtos de saúde e 5 milhões USD à capacidade laboratorial em zonas remotas.",
+      "leitura": "É compatível com um sistema laboratorial com governação formal estabelecida e com recursos nacionais e externos associados ao planeamento laboratorial.",
+      "contra": "A versão final do PEN-LAB 2024–2028 e o texto integral do memorando não se encontram disponíveis em acesso público. Os montantes dependem da disponibilidade de fundos. Os valores do Fundo Global vêm de uma análise de terceiros. Os indicadores do inquérito OMS/AFRO são autodeclarados.",
+      "justificacao": "Instrumento de planeamento laboratorial (PEN-LAB 2024–2028) com recursos associados documentados.",
+      "forca": "consolidado",
+      "horizonte": "curto",
+      "fontes": [
+        {"nome": "REDISSE Angola, fev. 2024", "url": "https://redisseangola.ao/pt/noticias/Encontro-Preliminar-do-Grupo-Tecnico-e-Partes-Interessadas-para-Analise-do-PEN-LAB---2024-2028"},
+        {"nome": "OMS/AFRO, AFR/RC76/INF.DOC/3", "url": "https://www.afro.who.int/sites/default/files/2026-06/AFR-RC76-INF-DOC-3%20Progress%20report%20on%20the%20Regional%20strategy%20on%20diagnostic%20and%20laboratory%20services%20and%20systems%202023-2032.pdf"},
+        {"nome": "Departamento de Estado dos EUA, 19 mar. 2026", "url": "https://www.state.gov/releases/office-of-the-spokesperson/2026/03/implementing-the-trump-administrations-america-first-global-health-strategy-in-angola/"}
+      ],
+      "indicios": [
+        {"data": "2026-03-19", "texto": "Memorando de saúde EUA–Angola: 121 milhões USD no total (71 milhões dos EUA e 50 milhões de Angola); 30% da contrapartida angolana para laboratório e produtos de saúde; 5 milhões USD para capacidade laboratorial em zonas remotas.", "fonte": "Departamento de Estado dos EUA", "url": "https://www.state.gov/releases/office-of-the-spokesperson/2026/03/implementing-the-trump-administrations-america-first-global-health-strategy-in-angola/", "tipo": "documento oficial"},
+        {"data": "2026-04-09", "texto": "Fundo Global, ciclo GC8: mais de 151 milhões USD para Angola, incluindo reforço de sistemas laboratoriais, com incentivo a que o Estado pague testes e reagentes.", "fonte": "Aidspan", "url": "https://aidspan.org/Blog/view/32613/transition_is_the_word_what_the_global_fund_s_new_allocation_letters_really_mean", "tipo": "análise"},
+        {"data": "2026-06-03", "texto": "Angola é o único PALOP que reporta sistema nacional de gestão da qualidade laboratorial, parcerias público-privadas e reporte regular à OMS.", "fonte": "OMS/AFRO, AFR/RC76/INF.DOC/3", "url": "https://www.afro.who.int/sites/default/files/2026-06/AFR-RC76-INF-DOC-3%20Progress%20report%20on%20the%20Regional%20strategy%20on%20diagnostic%20and%20laboratory%20services%20and%20systems%202023-2032.pdf", "tipo": "documento oficial"},
+        {"data": "2026-09", "texto": "Missão da OMS ao laboratório de Imunologia do INIS com vista à acreditação.", "fonte": "Pan African Visions", "url": "https://panafricanvisions.com/2026/10/angola-takes-another-step-towards-the-accreditation-of-its-laboratories/", "tipo": "notícia"}
+      ]
+    },
+    {
+      "id": "palop-verticais",
+      "titulo": "Nos PALOP, o diagnóstico em vigor está sobretudo dentro dos programas de doença",
+      "paises": ["angola", "cabo-verde", "guine-bissau", "guine-equatorial", "mocambique", "sao-tome"],
+      "data": "2026-11-26",
+      "tipo": "Padrão transversal",
+      "sinal": "Nos seis países, os documentos em vigor com componente laboratorial explícita são maioritariamente planos de tuberculose, VIH, malária, resistência antimicrobiana e segurança sanitária. Nenhum país tem um plano laboratorial geral em vigor com texto disponível em acesso público. O diagnóstico continua financiado sobretudo através de instrumentos de doença, mas os novos instrumentos (memorandos com os EUA, ciclo GC8 do Fundo Global) introduzem componentes laboratoriais transversais e exigências de integração.",
+      "leitura": "Pode indicar que o laboratório clínico de rotina (hematologia, bioquímica, microbiologia hospitalar, urgência) não tem ainda um enquadramento político próprio, ficando a sua organização dependente de programas e financiamentos verticais.",
+      "contra": "Instrumentos laboratoriais gerais podem existir a nível institucional sem publicação. Quatro dos seis países reportam à OMS política laboratorial aprovada.",
+      "forca": "emergente",
+      "horizonte": "medio",
+      "fontes": [
+        {"nome": "Registo de documentos desta página (separador Registo)", "url": null},
+        {"nome": "OMS/AFRO, AFR/RC76/INF.DOC/3", "url": "https://www.afro.who.int/sites/default/files/2026-06/AFR-RC76-INF-DOC-3%20Progress%20report%20on%20the%20Regional%20strategy%20on%20diagnostic%20and%20laboratory%20services%20and%20systems%202023-2032.pdf"}
+      ],
+      "indicios": [
+        {"data": "2026-03-25", "texto": "Fundo Global, investimentos catalíticos do GC8: 20 milhões USD para «Integrated lab & surveillance systems».", "fonte": "Fundo Global", "url": "https://resources.theglobalfund.org/media/wypmxeia/cr_2026-03-25-gc8-allocation-catalytic-investments-outcomes_presentation_en.pdf", "tipo": "documento oficial"}
+      ]
+    },
+    {
+      "id": "mz-tb-supranacional",
+      "titulo": "Moçambique: laboratório de referência de TB integra a rede supranacional da OMS",
+      "paises": ["mocambique"],
+      "data": "2026-10-20",
+      "tipo": "Capacidade laboratorial",
+      "sinal": "Segundo a imprensa moçambicana, a OMS integrou o Laboratório Nacional de Referência de Tuberculose do Instituto Nacional de Saúde na Rede Global de Laboratórios Supranacionais de TB. O anúncio foi feito pelo Ministro da Saúde em Maputo, a 19 de outubro de 2026. Antes desta designação, África contava com quatro laboratórios supranacionais.",
+      "leitura": "Pode indicar a consolidação, em Moçambique, de capacidade laboratorial de referência com alcance regional. É compatível com o padrão em que a capacidade laboratorial mais avançada se desenvolve dentro dos programas de doença.",
+      "contra": "O documento primário da OMS sobre a designação não foi localizado; as fontes são de imprensa. A designação diz respeito a um laboratório de referência de tuberculose e não indica, por si, reforço do laboratório clínico de rotina.",
+      "forca": "emergente",
+      "horizonte": "curto",
+      "fontes": [
+        {"nome": "MZNews, 20 out. 2026 (notícia)", "url": "https://mznews.co.mz/laboratorio-de-tb-integra-rede-global-de-laboratorios-supranacionais/"},
+        {"nome": "Jornal Notícias, 20 out. 2026 (notícia)", "url": "https://www.jornalnoticias.co.mz/ciencia-e-ambiente/laboratorio-de-tb-aberto-a-outros-paises/"}
+      ],
+      "indicios": [
+        {"data": "2026-10-19", "texto": "Anúncio da integração do laboratório na rede supranacional, noticiado pela AIM.", "fonte": "AIM", "url": null, "tipo": "notícia"},
+        {"data": "2026-10-20", "texto": "O laboratório passa a integrar a rede supranacional e fica aberto a outros países.", "fonte": "Jornal Notícias", "url": "https://www.jornalnoticias.co.mz/ciencia-e-ambiente/laboratorio-de-tb-aberto-a-outros-paises/", "tipo": "notícia"},
+        {"data": "2026-07-03", "texto": "O Laboratório Nacional de Referência de Biologia Molecular do INS tem certificação ISO 15189 e capacidade para 300 testes de ébola por dia.", "fonte": "AIM", "url": "https://aimnews.org/2026/07/03/mocambique-dispoe-de-capacidade-para-realizar-ate-300-testes-de-ebola/", "tipo": "notícia"}
+      ]
+    },
+    {
+      "id": "stp-anatomia-patologica",
+      "titulo": "São Tomé e Príncipe passa a ter diagnóstico de anatomia patológica no país",
+      "paises": ["sao-tome"],
+      "data": "2026-05-09",
+      "tipo": "Capacidade laboratorial",
+      "sinal": "A 8 de maio de 2026 foi inaugurado no Hospital Dr. Ayres de Menezes o primeiro laboratório de anatomia patológica de São Tomé e Príncipe, destinado ao diagnóstico oncológico. A instalação e a formação de técnicos santomenses foram asseguradas pela Fundação Calouste Gulbenkian, com apoio técnico do IPO-Porto e da Universidade Fernando Pessoa. O ministro associou o laboratório ao fim do envio de amostras para Portugal.",
+      "leitura": "Pode indicar um alargamento da capacidade de diagnóstico clínico para além das doenças transmissíveis, apoiado pela cooperação bilateral e não enquadrado, para já, num instrumento nacional de planeamento laboratorial.",
+      "contra": "Não foi identificado financiamento nacional para o funcionamento do laboratório (pessoal, reagentes, manutenção). No inquérito OMS/AFRO de 2025 o país não reporta política laboratorial aprovada.",
+      "forca": "emergente",
+      "horizonte": "curto",
+      "fontes": [
+        {"nome": "Téla Nón, 9 mai. 2026 (notícia)", "url": "https://www.telanon.info/sociedade/2026/05/09/52848/primeiro-laboratorio-de-anatomia-patologica-marca-novo-capitulo-na-saude-nacional/"},
+        {"nome": "RTP (notícia)", "url": "https://www.rtp.pt/noticias/mundo/sao-tome-e-principe-inaugura-primeiro-laboratorio-de-rastreio-do-cancro_n1740022"}
+      ],
+      "indicios": [
+        {"data": "2026-05-08", "texto": "Inauguração do laboratório; o ministro associou-o ao fim do envio de amostras para Portugal.", "fonte": "Téla Nón", "url": "https://www.telanon.info/sociedade/2026/05/09/52848/primeiro-laboratorio-de-anatomia-patologica-marca-novo-capitulo-na-saude-nacional/", "tipo": "notícia"},
+        {"data": "2026-05-29", "texto": "Reagentes entregues a laboratórios distritais pelo projeto Saúde para Todos.", "fonte": "Téla Nón", "url": "https://www.telanon.info/sociedade/2026/05/29/53084/reagentes-fortalecem-diagnostico-e-vigilancia-no-sistema-de-saude-santomense/", "tipo": "notícia"}
+      ]
+    },
+    {
+      "id": "palop-transicao-bilateral",
+      "titulo": "Transição laboratorial com calendário fixado em acordos bilaterais com os EUA",
+      "paises": ["mocambique", "angola"],
+      "data": "2026-03-19",
+      "tipo": "Financiamento",
+      "sinal": "Os memorandos de saúde com os EUA fixam calendários de transferência de encargos laboratoriais para os Estados. Em Moçambique, os técnicos de laboratório, o transporte de amostras e a otimização da rede transitam para o Governo até 2030, enquanto os produtos laboratoriais continuam financiados pelos EUA até essa data. Em Angola, o memorando fixa uma contrapartida nacional com uma quota de 30% para laboratório e produtos de saúde.",
+      "leitura": "Pode indicar que a transição começa pelos recursos humanos e pela logística, e não pelos reagentes (inferência a partir dos calendários). É compatível com uma mudança do financiamento laboratorial de projeto para compromissos orçamentais nacionais com prazos.",
+      "contra": "O texto do memorando de Moçambique é uma cópia não oficial e o de Angola não foi publicado. Os montantes dependem da disponibilidade de fundos. A execução dos compromissos nacionais ainda não começou.",
+      "forca": "emergente",
+      "horizonte": "curto",
+      "horizonte_fim": "medio",
+      "fontes": [
+        {"nome": "Memorando EUA–Moçambique, dez. 2025 (cópia Public Citizen)", "url": "https://www.citizen.org/wp-content/uploads/2026-0008QN-Mozambique-Health-12.15.2025.pdf"},
+        {"nome": "Departamento de Estado dos EUA, 19 mar. 2026", "url": "https://www.state.gov/releases/office-of-the-spokesperson/2026/03/implementing-the-trump-administrations-america-first-global-health-strategy-in-angola/"},
+        {"nome": "Departamento de Estado dos EUA, set. 2026", "url": "https://www.state.gov/releases/bureau-of-global-health-security-and-diplomacy/2026/09/one-year-of-delivering-results-through-the-trump-administrations-america-first-global-health-strategy/"}
+      ],
+      "indicios": [
+        {"data": "2025-12-15", "texto": "Moçambique: transição de técnicos de laboratório, transporte de amostras e otimização da rede para o Governo até 2030; produtos laboratoriais financiados pelos EUA até 2030.", "fonte": "Memorando EUA–Moçambique (cópia Public Citizen)", "url": "https://www.citizen.org/wp-content/uploads/2026-0008QN-Mozambique-Health-12.15.2025.pdf", "tipo": "documento oficial"},
+        {"data": "2026-03-19", "texto": "Angola: contrapartida nacional de 50 milhões USD, com 30% para laboratório e produtos de saúde.", "fonte": "Departamento de Estado dos EUA", "url": "https://www.state.gov/releases/office-of-the-spokesperson/2026/03/implementing-the-trump-administrations-america-first-global-health-strategy-in-angola/", "tipo": "documento oficial"},
+        {"data": "2026-09", "texto": "35 memorandos assinados no âmbito da estratégia de saúde global dos EUA.", "fonte": "Departamento de Estado dos EUA", "url": "https://www.state.gov/releases/bureau-of-global-health-security-and-diplomacy/2026/09/one-year-of-delivering-results-through-the-trump-administrations-america-first-global-health-strategy/", "tipo": "documento oficial"},
+        {"data": "2026", "texto": "A transição começa pelos recursos humanos e pela logística, não pelos produtos laboratoriais.", "fonte": "Leitura dos calendários dos memorandos", "url": null, "tipo": "inferência", "inferencia": true}
+      ]
+    },
+    {
+      "id": "palop-gc8-reagentes",
+      "titulo": "Fundo Global GC8: redução das alocações e co-financiamento dirigido a testes e reagentes",
+      "paises": ["angola", "mocambique", "guine-bissau"],
+      "data": "2026-04-09",
+      "tipo": "Financiamento",
+      "sinal": "As cartas de alocação do ciclo GC8 do Fundo Global, enviadas a partir de 13 de março de 2026, reduzem os envelopes para 2027–2029. O acesso a 15–20% da alocação fica ligado ao cumprimento dos compromissos de co-financiamento. Em Angola, o Fundo Global incentiva o Estado a assumir o pagamento de testes e reagentes.",
+      "leitura": "Pode indicar uma pressão para que os orçamentos nacionais passem a financiar consumíveis laboratoriais dos programas de VIH, tuberculose e malária.",
+      "contra": "Os valores para Angola e Moçambique vêm de análises de terceiros (Aidspan, KFF), não das cartas de alocação. Os montantes para a Guiné-Bissau não foram localizados.",
+      "forca": "emergente",
+      "horizonte": "curto",
+      "fontes": [
+        {"nome": "Aidspan, 9 abr. 2026 (análise)", "url": "https://aidspan.org/Blog/view/32613/transition_is_the_word_what_the_global_fund_s_new_allocation_letters_really_mean"},
+        {"nome": "KFF, 10 jun. 2026 (análise)", "url": "https://www.kff.org/global-health-policy/analysis-of-u-s-and-global-fund-funding-reductions-in-mou-countries/"},
+        {"nome": "Fundo Global, GC8 Transition Timelines, abr. 2026", "url": "https://www.theglobalfund.org/media/hvkncr4j/cr_gc8-transition-timelines_list_en.pdf"}
+      ],
+      "indicios": [
+        {"data": "2026-03-13", "texto": "Início do envio das cartas de alocação do GC8, com envelopes reduzidos para 2027–2029 e acesso a 15–20% da alocação dependente do co-financiamento.", "fonte": "Aidspan", "url": "https://aidspan.org/Blog/view/32613/transition_is_the_word_what_the_global_fund_s_new_allocation_letters_really_mean", "tipo": "análise"},
+        {"data": "2026-04", "texto": "Calendários de transição do GC8 publicados pelo Fundo Global.", "fonte": "Fundo Global", "url": "https://www.theglobalfund.org/media/hvkncr4j/cr_gc8-transition-timelines_list_en.pdf", "tipo": "documento oficial"},
+        {"data": "2026-04-09", "texto": "Angola: incentivo a que o Estado pague testes e reagentes.", "fonte": "Aidspan", "url": "https://aidspan.org/Blog/view/32613/transition_is_the_word_what_the_global_fund_s_new_allocation_letters_really_mean", "tipo": "análise"},
+        {"data": "2026-06-10", "texto": "Moçambique: segunda maior redução do Fundo Global entre os países com memorando EUA (89 milhões USD).", "fonte": "KFF", "url": "https://www.kff.org/global-health-policy/analysis-of-u-s-and-global-fund-funding-reductions-in-mou-countries/", "tipo": "análise"}
+      ]
+    },
+    {
+      "id": "palop-surtos-teste",
+      "titulo": "Surtos de 2026 testam a capacidade nacional de confirmação e sequenciação",
+      "paises": ["angola", "guine-bissau", "cabo-verde", "mocambique"],
+      "data": "2026-09-18",
+      "tipo": "Capacidade laboratorial",
+      "sinal": "Em 2026, os surtos de mpox em Angola (desde abril) e na Guiné-Bissau (desde junho) foram confirmados por laboratórios nacionais: em Angola com sequenciação no INIS, na Guiné-Bissau no INASA, com controlo de qualidade externo em Dacar. Cabo Verde atualizou o plano de contingência e Moçambique reportou capacidade para 300 testes de ébola por dia.",
+      "leitura": "Pode indicar que a capacidade nacional de confirmação laboratorial, incluindo sequenciação, passou a ser usada na resposta a surtos em vários PALOP.",
+      "contra": "Os factos vêm sobretudo de imprensa. A capacidade de resposta a surtos não indica, por si, a situação do laboratório clínico de rotina. A dependência de controlo externo de qualidade mantém-se na Guiné-Bissau.",
+      "forca": "emergente",
+      "horizonte": "curto",
+      "fontes": [
+        {"nome": "Jornal de Angola, 18 set. 2026 (notícia)", "url": "https://www.pressreader.com/angola/jornal-de-angola/20260918/282187952922433"},
+        {"nome": "OMS/AFRO, 4 jul. 2026", "url": "https://www.afro.who.int/countries/guinea-bissau/news/health-authorities-confirm-mpox-case-guinea-bissau"},
+        {"nome": "Expresso das Ilhas, 26 ago. 2026 (notícia)", "url": "https://expressodasilhas.cv/pais/2026/08/26/instituto-nacional-de-saude-publica-reforca-vigilancia-perante-surto-de-mpox-na-guine-bissau/104285"},
+        {"nome": "AIM, 3 jul. 2026 (notícia)", "url": "https://aimnews.org/2026/07/03/mocambique-dispoe-de-capacidade-para-realizar-ate-300-testes-de-ebola/"}
+      ],
+      "indicios": [
+        {"data": "2026-07-03", "texto": "Moçambique: capacidade para 300 testes de ébola por dia no laboratório de biologia molecular do INS.", "fonte": "AIM", "url": "https://aimnews.org/2026/07/03/mocambique-dispoe-de-capacidade-para-realizar-ate-300-testes-de-ebola/", "tipo": "notícia"},
+        {"data": "2026-07-04", "texto": "Guiné-Bissau: primeiro caso de mpox confirmado no INASA, com controlo externo no Institut Pasteur de Dakar.", "fonte": "OMS/AFRO", "url": "https://www.afro.who.int/countries/guinea-bissau/news/health-authorities-confirm-mpox-case-guinea-bissau", "tipo": "documento oficial"},
+        {"data": "2026-08-26", "texto": "Cabo Verde: o INSP reforça a vigilância e atualiza o plano de contingência perante o surto de mpox na Guiné-Bissau.", "fonte": "Expresso das Ilhas", "url": "https://expressodasilhas.cv/pais/2026/08/26/instituto-nacional-de-saude-publica-reforca-vigilancia-perante-surto-de-mpox-na-guine-bissau/104285", "tipo": "notícia"},
+        {"data": "2026-09-18", "texto": "Angola: mpox desde abril de 2026, com sequenciação no INIS.", "fonte": "Jornal de Angola", "url": "https://www.pressreader.com/angola/jornal-de-angola/20260918/282187952922433", "tipo": "notícia"}
+      ]
+    },
+    {
+      "id": "palop-genomica",
+      "titulo": "A genómica passa a ter instrumentos próprios",
+      "paises": ["mocambique", "guine-equatorial", "angola"],
+      "data": "2026-09",
+      "tipo": "Capacidade laboratorial",
+      "sinal": "Moçambique adotou um Plano Estratégico da Genómica Integrada (PLAGIM) 2026–2035. Na Guiné Equatorial houve formação em sequenciação molecular de malária e estão projetados laboratórios com vigilância genómica. Em Angola, a sequenciação foi usada na resposta à mpox.",
+      "leitura": "Pode indicar a formação de uma agenda genómica com instrumentos e projetos próprios, separada do planeamento laboratorial geral.",
+      "contra": "Só Moçambique tem um instrumento formal; nos outros dois países os indícios são de imprensa e referem-se a atividades e projetos. As fontes sobre o PLAGIM consultadas para este sinal são secundárias.",
+      "forca": "emergente",
+      "horizonte": "medio",
+      "fontes": [
+        {"nome": "GenPath Africa (análise)", "url": "https://www.genpath-africa.org/news/blog/mozambique-integrated-genomics-plan"},
+        {"nome": "Ahora EG, 5 ago. 2026 (notícia)", "url": "https://ahoraeg.com/politica/2026/08/05/el-ministerio-de-sanidad-fortalece-la-capacidad-nacional-para-mejorar-la-vigilancia-molecular-del-paludismo/"},
+        {"nome": "Rádio Zango 8000, set. 2026 (notícia)", "url": "https://www.radiozango8000.com/2026/09/inis-reforca-resposta-de-angola-as.html"}
+      ],
+      "indicios": [
+        {"data": "2025-11", "texto": "Moçambique: lançamento do PLAGIM 2026–2035 pelo INS.", "fonte": "GenPath Africa", "url": "https://www.genpath-africa.org/news/blog/mozambique-integrated-genomics-plan", "tipo": "análise"},
+        {"data": "2026-08-05", "texto": "Guiné Equatorial: formação em sequenciação molecular de malária; laboratórios com vigilância genómica projetados.", "fonte": "Ahora EG", "url": "https://ahoraeg.com/politica/2026/08/05/el-ministerio-de-sanidad-fortalece-la-capacidad-nacional-para-mejorar-la-vigilancia-molecular-del-paludismo/", "tipo": "notícia"},
+        {"data": "2026-09", "texto": "Angola: sequenciação usada pelo INIS na resposta à mpox.", "fonte": "Rádio Zango 8000", "url": "https://www.radiozango8000.com/2026/09/inis-reforca-resposta-de-angola-as.html", "tipo": "notícia"}
+      ]
+    },
+    {
+      "id": "cv-ram-laboratorial",
+      "titulo": "Vigilância laboratorial da resistência antimicrobiana em Cabo Verde",
+      "paises": ["cabo-verde"],
+      "data": "2026-06-15",
+      "tipo": "Capacidade laboratorial",
+      "sinal": "O INSP produziu uma carta microbiológica (2023/24) e reporta resistência à penicilina. O projeto PREPARA-M.CV, financiado pela Fundação Calouste Gulbenkian (179 920 EUR) e executado pela Universidade de Cabo Verde, pelo INSP, pelo Hospital Universitário Agostinho Neto e pelo IHMT-NOVA, inclui vigilância laboratorial da resistência antimicrobiana em crianças.",
+      "leitura": "Pode indicar a formação de capacidade de vigilância laboratorial da resistência antimicrobiana, num país cujo plano de ação nacional terminou em 2022 sem sucessor publicado.",
+      "contra": "Trata-se de um projeto de investigação com financiamento externo e duração limitada. As fontes são de imprensa e institucionais.",
+      "forca": "emergente",
+      "horizonte": "curto",
+      "horizonte_fim": "medio",
+      "fontes": [
+        {"nome": "Expresso das Ilhas, 19 fev. 2026 (notícia)", "url": "https://expressodasilhas.cv/pais/2026/02/19/cabo-verde-tem-constatado-resistencia-a-penicilina-presidente-do-insp/101491"},
+        {"nome": "IHMT-NOVA, 10 mar. 2026 (notícia)", "url": "https://www.ihmt.unl.pt/ihmt-nova-integra-consorcio-internacional-para-estudar-infecoes-respiratorias-pediatricas-e-resistencia-antimicrobiana-em-cabo-verde/"},
+        {"nome": "Forbes África Lusófona, 15 jun. 2026 (notícia)", "url": "https://forbesafricalusofona.com/uni-cv-lanca-projecto-de-resistencia-aos-antibioticos-nas-criancas-cabo-verdianas/"}
+      ],
+      "indicios": [
+        {"data": "2026-02-19", "texto": "O INSP refere uma carta microbiológica (2023/24) e resistência à penicilina.", "fonte": "Expresso das Ilhas", "url": "https://expressodasilhas.cv/pais/2026/02/19/cabo-verde-tem-constatado-resistencia-a-penicilina-presidente-do-insp/101491", "tipo": "notícia"},
+        {"data": "2026-03-10", "texto": "O IHMT-NOVA integra o consórcio do projeto PREPARA-M.CV.", "fonte": "IHMT-NOVA", "url": "https://www.ihmt.unl.pt/ihmt-nova-integra-consorcio-internacional-para-estudar-infecoes-respiratorias-pediatricas-e-resistencia-antimicrobiana-em-cabo-verde/", "tipo": "notícia"},
+        {"data": "2026-06-15", "texto": "Lançamento do PREPARA-M.CV pela Uni-CV, com financiamento Gulbenkian de 179 920 EUR.", "fonte": "Forbes África Lusófona", "url": "https://forbesafricalusofona.com/uni-cv-lanca-projecto-de-resistencia-aos-antibioticos-nas-criancas-cabo-verdianas/", "tipo": "notícia"}
+      ]
+    },
+    {
+      "id": "regional-regulacao-diagnosticos",
+      "titulo": "A regulação de diagnósticos ganha estratégia regional",
+      "paises": ["angola", "cabo-verde", "guine-bissau", "guine-equatorial", "mocambique", "sao-tome"],
+      "data": "2026-08-26",
+      "tipo": "Enquadramento regional",
+      "sinal": "O Comité Regional da OMS para África adotou a 26 de agosto de 2026 (Resolução AFR/RC76/R4) a estratégia regional de regulação de produtos médicos 2026–2035 (AFR/RC76/7), que abrange os dispositivos de diagnóstico e os laboratórios nacionais de controlo de qualidade.",
+      "leitura": "Pode vir a enquadrar a regulação dos produtos de diagnóstico e dos laboratórios de controlo de qualidade nos PALOP.",
+      "contra": "A tradução nacional nos PALOP ainda não está documentada. Uma estratégia regional não obriga, por si, a medidas nacionais.",
+      "forca": "fraco",
+      "horizonte": "medio",
+      "horizonte_fim": "longo",
+      "fontes": [
+        {"nome": "OMS/AFRO, AFR/RC76/7", "url": "https://www.afro.who.int/sites/default/files/2026-07/AFR-RC76-7%20Regional%20strategy%20on%20regulation%20of%20medical%20products%20in%20the%20African%20Region.pdf"}
+      ],
+      "indicios": [
+        {"data": "2026-08-26", "texto": "Adoção da estratégia regional de regulação de produtos médicos 2026–2035 (Resolução AFR/RC76/R4).", "fonte": "OMS/AFRO, AFR/RC76/7", "url": "https://www.afro.who.int/sites/default/files/2026-07/AFR-RC76-7%20Regional%20strategy%20on%20regulation%20of%20medical%20products%20in%20the%20African%20Region.pdf", "tipo": "documento oficial"}
+      ]
+    }
+  ]
+}
