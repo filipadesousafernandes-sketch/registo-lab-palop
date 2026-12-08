@@ -1,0 +1,604 @@
+{
+  "revisto": "2026-12-08",
+  "nota": "Decisões tomadas fora dos países e propostas de reforma com ponto de ligação ao laboratório clínico. Cada célula descreve o que existe publicamente no país; a ligação é de leitura, não de causa.",
+  "nota_fr": "Décisions prises hors des pays et propositions de réforme ayant un point de liaison avec le laboratoire clinique. Chaque cellule décrit ce qui existe publiquement dans le pays ; le lien relève de la lecture, non de la causalité.",
+  "nota_en": "Decisions taken outside the countries and reform proposals with a point of connection to the clinical laboratory. Each cell describes what is publicly available in the country; the link is one of reading, not of cause.",
+  "nota_es": "Decisiones tomadas fuera de los países y propuestas de reforma con punto de conexión con el laboratorio clínico. Cada celda describe lo que existe públicamente en el país; la conexión es de lectura, no de causa.",
+  "entradas": [
+    {
+      "id": "g1",
+      "tipo": "decisao",
+      "data": "2023-05-23",
+      "titulo": "O diagnóstico como componente essencial dos sistemas de saúde",
+      "titulo_fr": "Le diagnostic, composante essentielle des systèmes de santé",
+      "titulo_en": "Diagnostics as an essential component of health systems",
+      "titulo_es": "El diagnóstico como componente esencial de los sistemas de salud",
+      "quem_quando": "Assembleia Mundial da Saúde, resolução WHA76.5 (23 de maio de 2023); Comité Regional da OMS para a África, Estratégia regional sobre serviços e sistemas de diagnóstico e de laboratório 2023–2032 (73.ª sessão, Gaborone, agosto–setembro de 2023).",
+      "quem_quando_fr": "Assemblée mondiale de la Santé, résolution WHA76.5 (23 mai 2023) ; Comité régional de l’OMS pour l’Afrique, Stratégie régionale pour les services et systèmes de diagnostic et de laboratoire 2023–2032 (73e session, Gaborone, août–septembre 2023).",
+      "quem_quando_en": "World Health Assembly, resolution WHA76.5 (23 May 2023); WHO Regional Committee for Africa, Regional strategy on diagnostic and laboratory services and systems 2023–2032 (73rd session, Gaborone, August–September 2023).",
+      "quem_quando_es": "Asamblea Mundial de la Salud, resolución WHA76.5 (23 de mayo de 2023); Comité Regional de la OMS para África, Estrategia regional sobre servicios y sistemas de diagnóstico y de laboratorio 2023–2032 (73.ª sesión, Gaborone, agosto–septiembre de 2023).",
+      "decidido": "A resolução reconhece o acesso ao diagnóstico como parte da cobertura universal de saúde e pede aos Estados que reforcem a capacidade de diagnóstico, incluindo recursos humanos e infraestruturas. A estratégia regional pede serviços de diagnóstico e de laboratório de qualidade em todos os níveis do sistema, com prioridade aos cuidados primários.",
+      "decidido_fr": "La résolution reconnaît l’accès au diagnostic comme partie intégrante de la couverture sanitaire universelle et demande aux États de renforcer la capacité de diagnostic, y compris les ressources humaines et les infrastructures. La stratégie régionale demande des services de diagnostic et de laboratoire de qualité à tous les niveaux du système, en donnant la priorité aux soins de santé primaires.",
+      "decidido_en": "The resolution recognises access to diagnostics as part of universal health coverage and asks States to strengthen diagnostic capacity, including human resources and infrastructure. The regional strategy calls for quality diagnostic and laboratory services at all levels of the system, with priority to primary health care.",
+      "decidido_es": "La resolución reconoce el acceso al diagnóstico como parte de la cobertura sanitaria universal y pide a los Estados que refuercen la capacidad de diagnóstico, incluidos los recursos humanos y las infraestructuras. La estrategia regional pide servicios de diagnóstico y de laboratorio de calidad en todos los niveles del sistema, con prioridad a la atención primaria.",
+      "ligacao_lab": "É o enquadramento de referência para os planos nacionais de laboratório.",
+      "ligacao_lab_fr": "C’est le cadre de référence des plans nationaux de laboratoire.",
+      "ligacao_lab_en": "It is the reference framework for national laboratory plans.",
+      "ligacao_lab_es": "Es el marco de referencia para los planes nacionales de laboratorio.",
+      "fontes": [
+        {
+          "nome": "OMS, Strengthening diagnostics capacity",
+          "url": "https://www.who.int/activities/strengthening-diagnostics-capacity"
+        },
+        {
+          "nome": "OMS/AFRO, AFR/RC73/7",
+          "url": "https://www.afro.who.int/sites/default/files/2023-08/AFR-RC73-7-Estrat%C3%A9gia%20regional%20sobre%20servi%C3%A7os%20e%20sistemas%20de%20diagn%C3%B3stico%20e%20de%20laborat%C3%B3rio%20%282023-2032%29%20para%20a%20Regi%C3%A3o%20Africana%20da%20OMS%29.pdf"
+        }
+      ],
+      "paises": {
+        "angola": {
+          "texto": "PEN-LAB 2024–2028 em atualização e validação (2024); versão final não disponível em acesso público.",
+          "texto_fr": "PEN-LAB 2024–2028 en cours de mise à jour et de validation (2024) ; version finale non disponible en libre accès.",
+          "texto_en": "PEN-LAB 2024–2028 being updated and validated (2024); final version not publicly available.",
+          "texto_es": "PEN-LAB 2024–2028 en actualización y validación (2024); versión final no disponible en acceso público.",
+          "fonte": [
+            {
+              "nome": "REDISSE Angola, fev. 2024",
+              "url": "https://redisseangola.ao/pt/noticias/Encontro-Preliminar-do-Grupo-Tecnico-e-Partes-Interessadas-para-Analise-do-PEN-LAB---2024-2028"
+            }
+          ]
+        },
+        "cabo-verde": {
+          "texto": "Plano estratégico e POP da Rede Nacional de Laboratório previstos no plano de segurança sanitária; atividade registada como não iniciada.",
+          "texto_fr": "Plan stratégique et POS du Réseau national de laboratoire prévus dans le plan de sécurité sanitaire ; activité enregistrée comme non commencée.",
+          "texto_en": "Strategic plan and SOPs of the National Laboratory Network foreseen in the health security plan; activity recorded as not started.",
+          "texto_es": "Plan estratégico y PNT de la Red Nacional de Laboratorio previstos en el plan de seguridad sanitaria; actividad registrada como no iniciada.",
+          "fonte": [
+            {
+              "nome": "INSP Cabo Verde, PNASS 2022–2026",
+              "url": "https://insp.gov.cv/wp-content/uploads/2024/02/PNASS_PT_12-10_FINAL.cleaned.pdf"
+            },
+            {
+              "nome": "OMS, registo REMAP",
+              "url": "https://extranet.who.int/sph/naphs-health-security-activity-cabo-verde-detect-35"
+            }
+          ]
+        },
+        "guine-bissau": {
+          "texto": "Plano Estratégico da Rede de Laboratórios de Saúde 2023–2028 previsto no PNDS III; texto não disponível em acesso público.",
+          "texto_fr": "Plan stratégique du réseau de laboratoires de santé 2023–2028 prévu dans le PNDS III ; texte non disponible en libre accès.",
+          "texto_en": "Strategic Plan for the Health Laboratory Network 2023–2028 foreseen in PNDS III; text not publicly available.",
+          "texto_es": "Plan Estratégico de la Red de Laboratorios de Salud 2023–2028 previsto en el PNDS III; texto no disponible en acceso público.",
+          "fonte": [
+            {
+              "nome": "PNDS III 2023–2028, pp. 63–64",
+              "url": "https://convencaocidada.gw/assets/docs/anexos/a3849c8d-1055-4615-938f-6df2b7eb98f8_Plano_Nacional_de_Desenvolvimento_Sanit%C3%A1rio_(PNDS_III)__2023-2028.pdf"
+            }
+          ]
+        },
+        "guine-equatorial": {
+          "texto": "Política Nacional de Laboratórios elaborada em atelier (maio de 2024) e reportada como aprovada num inquérito regional de 2025; textos não disponíveis em acesso público.",
+          "texto_fr": "Politique nationale des laboratoires élaborée lors d’un atelier (mai 2024) et déclarée comme approuvée dans une enquête régionale de 2025 ; textes non disponibles en libre accès.",
+          "texto_en": "National Laboratory Policy drafted at a workshop (May 2024) and reported as approved in a 2025 regional survey; texts not publicly available.",
+          "texto_es": "Política Nacional de Laboratorios elaborada en un taller (mayo de 2024) y notificada como aprobada en una encuesta regional de 2025; textos no disponibles en acceso público.",
+          "fonte": [
+            {
+              "nome": "Guinea Ecuatorial Press (notícia)",
+              "url": "https://www.guineaecuatorialpress.com/noticias/clausura_del_taller_de_elaboracion_de_la_politica_nacional_de_laboratorios"
+            },
+            {
+              "nome": "OMS/AFRO, AFR/RC76/INF.DOC/3",
+              "url": "https://www.afro.who.int/sites/default/files/2026-06/AFR-RC76-INF-DOC-3%20Progress%20report%20on%20the%20Regional%20strategy%20on%20diagnostic%20and%20laboratory%20services%20and%20systems%202023-2032.pdf"
+            }
+          ]
+        },
+        "mocambique": {
+          "texto": "Estratégia laboratorial 2026–2035 anunciada em março de 2026, com base no mapeamento de 511 laboratórios; texto não disponível em acesso público.",
+          "texto_fr": "Stratégie de laboratoire 2026–2035 annoncée en mars 2026, fondée sur la cartographie de 511 laboratoires ; texte non disponible en libre accès.",
+          "texto_en": "Laboratory strategy 2026–2035 announced in March 2026, based on the mapping of 511 laboratories; text not publicly available.",
+          "texto_es": "Estrategia de laboratorio 2026–2035 anunciada en marzo de 2026, basada en el mapeo de 511 laboratorios; texto no disponible en acceso público.",
+          "fonte": [
+            {
+              "nome": "ASLM, mar. 2026",
+              "url": "https://aslm.org/mapping-diagnostics-for-impact-how-african-countriesare-using-gis-to-strengthen-laboratory-systems/"
+            }
+          ]
+        },
+        "sao-tome": {
+          "texto": "Último plano identificado: PENLAB 2016–2018; sem sucessor público identificado.",
+          "texto_fr": "Dernier plan identifié : PENLAB 2016–2018 ; aucun successeur public identifié.",
+          "texto_en": "Last plan identified: PENLAB 2016–2018; no public successor identified.",
+          "texto_es": "Último plan identificado: PENLAB 2016–2018; sin sucesor público identificado.",
+          "fonte": [
+            {
+              "nome": "OMS, Avaliação Externa Conjunta 2019",
+              "url": "https://extranet.who.int/sph/sites/default/files/document-library/document/JEE%20Report%20Sao%20Tome%20and%20Principe%202019.pdf"
+            }
+          ]
+        }
+      },
+      "sinais": [
+        "ao-atualizacao",
+        "cv-seguranca-sanitaria",
+        "gb-politica-sem-orcamento",
+        "ge-entrada-agenda",
+        "mz-estrategia-2035",
+        "stp-estrategia-integrada"
+      ]
+    },
+    {
+      "id": "g2",
+      "tipo": "decisao",
+      "data": "2021-01-01",
+      "titulo": "Listas nacionais de diagnósticos essenciais",
+      "titulo_fr": "Listes nationales des produits de diagnostic essentiels",
+      "titulo_en": "National essential diagnostics lists",
+      "titulo_es": "Listas nacionales de pruebas diagnósticas esenciales",
+      "quem_quando": "OMS — Lista modelo de diagnósticos in vitro essenciais (1.ª edição em 2018, revista periodicamente) e orientação de 2021 para elaborar listas nacionais.",
+      "quem_quando_fr": "OMS — Liste modèle des produits de diagnostic in vitro essentiels (1re édition en 2018, révisée périodiquement) et orientations de 2021 pour l’élaboration de listes nationales.",
+      "quem_quando_en": "WHO — Model List of Essential In Vitro Diagnostics (1st edition in 2018, revised periodically) and 2021 guidance for developing national lists.",
+      "quem_quando_es": "OMS — Lista modelo de pruebas diagnósticas in vitro esenciales (1.ª edición en 2018, revisada periódicamente) y orientación de 2021 para elaborar listas nacionales.",
+      "decidido": "A OMS recomenda que cada país adote uma lista nacional dos testes que devem estar disponíveis em cada nível de cuidados, à semelhança das listas de medicamentos essenciais.",
+      "decidido_fr": "L’OMS recommande que chaque pays adopte une liste nationale des tests qui doivent être disponibles à chaque niveau de soins, à l’image des listes de médicaments essentiels.",
+      "decidido_en": "WHO recommends that each country adopt a national list of the tests that should be available at each level of care, similar to essential medicines lists.",
+      "decidido_es": "La OMS recomienda que cada país adopte una lista nacional de las pruebas que deben estar disponibles en cada nivel de atención, a semejanza de las listas de medicamentos esenciales.",
+      "ligacao_lab": "Define o pacote de testes por nível, ou seja, o que cada laboratório deve fazer, e orienta a compra de equipamento e reagentes.",
+      "ligacao_lab_fr": "Définit le paquet de tests par niveau, c’est-à-dire ce que chaque laboratoire doit réaliser, et oriente l’achat d’équipements et de réactifs.",
+      "ligacao_lab_en": "Defines the package of tests by level, that is, what each laboratory should perform, and guides the procurement of equipment and reagents.",
+      "ligacao_lab_es": "Define el paquete de pruebas por nivel, es decir, lo que debe hacer cada laboratorio, y orienta la compra de equipamiento y reactivos.",
+      "fontes": [
+        {
+          "nome": "OMS, First WHO Model List of Essential In Vitro Diagnostics (2018)",
+          "url": "https://www.who.int/publications/i/item/9789241210263"
+        },
+        {
+          "nome": "OMS, publicação de 2021",
+          "url": "https://www.who.int/publications/i/item/9789240030923"
+        }
+      ],
+      "paises": {
+        "angola": {
+          "texto": null,
+          "fonte": []
+        },
+        "cabo-verde": {
+          "texto": null,
+          "fonte": []
+        },
+        "guine-bissau": {
+          "texto": null,
+          "fonte": []
+        },
+        "guine-equatorial": {
+          "texto": null,
+          "fonte": []
+        },
+        "mocambique": {
+          "texto": "Lista Nacional de Diagnósticos Essenciais, 1.ª edição, lançada pelo MISAU a 14 de maio de 2025 (68 testes); texto não disponível em acesso público.",
+          "texto_fr": "Liste nationale des produits de diagnostic essentiels, 1re édition, lancée par le MISAU le 14 mai 2025 (68 tests) ; texte non disponible en libre accès.",
+          "texto_en": "National Essential Diagnostics List, 1st edition, launched by MISAU on 14 May 2025 (68 tests); text not publicly available.",
+          "texto_es": "Lista Nacional de Pruebas Diagnósticas Esenciales, 1.ª edición, lanzada por el MISAU el 14 de mayo de 2025 (68 pruebas); texto no disponible en acceso público.",
+          "fonte": [
+            {
+              "nome": "MZNews (notícia)",
+              "url": "https://mznews.co.mz/en/misau-lanca-primeira-lista-nacional-de-diagnosticos-essenciais-para-reforcar-o-acesso-a-saude/"
+            },
+            {
+              "nome": "AIM, 14 mai. 2025 (notícia)",
+              "url": "https://aimnews.org/2025/05/14/misau-garante-acesso-universal-aos-diagnosticos-essenciais/"
+            }
+          ]
+        },
+        "sao-tome": {
+          "texto": null,
+          "fonte": []
+        }
+      },
+      "sinais": [
+        "mz-lnde",
+        "palop-verticais"
+      ]
+    },
+    {
+      "id": "g3",
+      "tipo": "decisao",
+      "data": "2025-09-18",
+      "titulo": "Memorandos bilaterais de saúde dos EUA",
+      "titulo_fr": "Mémorandums bilatéraux de santé des États-Unis",
+      "titulo_en": "US bilateral health memoranda",
+      "titulo_es": "Memorandos bilaterales de salud de EE. UU.",
+      "quem_quando": "Governo dos EUA, Estratégia de Saúde Global «America First» (18 de setembro de 2025), executada através de memorandos bilaterais de cinco anos.",
+      "quem_quando_fr": "Gouvernement des États-Unis, Stratégie de santé mondiale « America First » (18 septembre 2025), mise en œuvre par des mémorandums bilatéraux de cinq ans.",
+      "quem_quando_en": "US Government, “America First” Global Health Strategy (18 September 2025), implemented through five-year bilateral memoranda.",
+      "quem_quando_es": "Gobierno de EE. UU., Estrategia de Salud Global «America First» (18 de septiembre de 2025), ejecutada mediante memorandos bilaterales de cinco años.",
+      "decidido": "O financiamento dos EUA à saúde global passa a ser negociado país a país, em troca de compromissos de aumento da despesa interna em saúde.",
+      "decidido_fr": "Le financement américain de la santé mondiale est désormais négocié pays par pays, en échange d’engagements d’augmentation des dépenses intérieures de santé.",
+      "decidido_en": "US global health funding is now negotiated country by country, in exchange for commitments to increase domestic health spending.",
+      "decidido_es": "La financiación de EE. UU. a la salud global pasa a negociarse país por país, a cambio de compromisos de aumento del gasto interno en salud.",
+      "ligacao_lab": "Os memorandos podem incluir verbas para produtos laboratoriais e para capacidade laboratorial, e redistribuem o financiamento que antes chegava por outras vias.",
+      "ligacao_lab_fr": "Les mémorandums peuvent comprendre des fonds pour les produits de laboratoire et la capacité de laboratoire, et redistribuent le financement qui arrivait auparavant par d’autres voies.",
+      "ligacao_lab_en": "The memoranda may include funds for laboratory commodities and laboratory capacity, and redistribute funding that previously arrived through other channels.",
+      "ligacao_lab_es": "Los memorandos pueden incluir fondos para productos de laboratorio y para capacidad de laboratorio, y redistribuyen la financiación que antes llegaba por otras vías.",
+      "fontes": [
+        {
+          "nome": "Public Citizen, lista de acordos bilaterais de saúde dos EUA",
+          "url": "https://www.citizen.org/article/u-s-bilateral-health-agreements-case-act-reporting/"
+        }
+      ],
+      "paises": {
+        "angola": {
+          "texto": "Memorando assinado a 19 de março de 2026: 71 milhões USD dos EUA e 50 milhões USD de Angola, dos quais 30% destinados a produtos laboratoriais e de saúde essenciais; inclui 5 milhões USD para capacidade laboratorial, sobretudo em zonas remotas.",
+          "texto_fr": "Mémorandum signé le 19 mars 2026 : 71 millions USD des États-Unis et 50 millions USD de l’Angola, dont 30 % destinés aux produits de laboratoire et de santé essentiels ; comprend 5 millions USD pour la capacité de laboratoire, surtout dans les zones reculées.",
+          "texto_en": "Memorandum signed on 19 March 2026: USD 71 million from the US and USD 50 million from Angola, of which 30% for essential laboratory and health commodities; includes USD 5 million for laboratory capacity, mainly in remote areas.",
+          "texto_es": "Memorando firmado el 19 de marzo de 2026: 71 millones USD de EE. UU. y 50 millones USD de Angola, de los cuales el 30 % se destina a productos de laboratorio y de salud esenciales; incluye 5 millones USD para capacidad de laboratorio, sobre todo en zonas remotas.",
+          "fonte": [
+            {
+              "nome": "Departamento de Estado dos EUA, 19 mar. 2026",
+              "url": "https://www.state.gov/releases/office-of-the-spokesperson/2026/03/implementing-the-trump-administrations-america-first-global-health-strategy-in-angola/"
+            }
+          ]
+        },
+        "cabo-verde": {
+          "texto": "Sem memorando identificado na lista pública de acordos assinados.",
+          "texto_fr": "Aucun mémorandum identifié dans la liste publique des accords signés.",
+          "texto_en": "No memorandum identified in the public list of signed agreements.",
+          "texto_es": "Sin memorando identificado en la lista pública de acuerdos firmados.",
+          "fonte": [
+            {
+              "nome": "Public Citizen, lista de acordos bilaterais de saúde dos EUA",
+              "url": "https://www.citizen.org/article/u-s-bilateral-health-agreements-case-act-reporting/"
+            }
+          ]
+        },
+        "guine-bissau": {
+          "texto": "Sem memorando identificado na lista pública de acordos assinados.",
+          "texto_fr": "Aucun mémorandum identifié dans la liste publique des accords signés.",
+          "texto_en": "No memorandum identified in the public list of signed agreements.",
+          "texto_es": "Sin memorando identificado en la lista pública de acuerdos firmados.",
+          "fonte": [
+            {
+              "nome": "Public Citizen, lista de acordos bilaterais de saúde dos EUA",
+              "url": "https://www.citizen.org/article/u-s-bilateral-health-agreements-case-act-reporting/"
+            }
+          ]
+        },
+        "guine-equatorial": {
+          "texto": "Sem memorando identificado na lista pública de acordos assinados.",
+          "texto_fr": "Aucun mémorandum identifié dans la liste publique des accords signés.",
+          "texto_en": "No memorandum identified in the public list of signed agreements.",
+          "texto_es": "Sin memorando identificado en la lista pública de acuerdos firmados.",
+          "fonte": [
+            {
+              "nome": "Public Citizen, lista de acordos bilaterais de saúde dos EUA",
+              "url": "https://www.citizen.org/article/u-s-bilateral-health-agreements-case-act-reporting/"
+            }
+          ]
+        },
+        "mocambique": {
+          "texto": "Memorando assinado a 15 de dezembro de 2025: até 1,8 mil milhões USD dos EUA; Moçambique compromete-se a aumentar em cerca de 30% a parte do orçamento do Estado destinada à saúde, em cinco anos. O comunicado não menciona o laboratório.",
+          "texto_fr": "Mémorandum signé le 15 décembre 2025 : jusqu’à 1,8 milliard USD des États-Unis ; le Mozambique s’engage à augmenter d’environ 30 % la part du budget de l’État consacrée à la santé, en cinq ans. Le communiqué ne mentionne pas le laboratoire.",
+          "texto_en": "Memorandum signed on 15 December 2025: up to USD 1.8 billion from the US; Mozambique commits to increasing the share of the State budget allocated to health by about 30% over five years. The press release does not mention the laboratory.",
+          "texto_es": "Memorando firmado el 15 de diciembre de 2025: hasta 1800 millones USD de EE. UU.; Mozambique se compromete a aumentar en cerca de un 30 % la parte del presupuesto del Estado destinada a la salud, en cinco años. El comunicado no menciona el laboratorio.",
+          "fonte": [
+            {
+              "nome": "Departamento de Estado dos EUA, dez. 2025",
+              "url": "https://www.state.gov/releases/office-of-the-spokesman/2025/12/empowering-resilience-in-mozambique-under-the-america-first-global-health-strategy"
+            }
+          ]
+        },
+        "sao-tome": {
+          "texto": "Sem memorando identificado na lista pública de acordos assinados.",
+          "texto_fr": "Aucun mémorandum identifié dans la liste publique des accords signés.",
+          "texto_en": "No memorandum identified in the public list of signed agreements.",
+          "texto_es": "Sin memorando identificado en la lista pública de acuerdos firmados.",
+          "fonte": [
+            {
+              "nome": "Public Citizen, lista de acordos bilaterais de saúde dos EUA",
+              "url": "https://www.citizen.org/article/u-s-bilateral-health-agreements-case-act-reporting/"
+            }
+          ]
+        }
+      },
+      "sinais": [
+        "mz-financiamento",
+        "ao-atualizacao"
+      ]
+    },
+    {
+      "id": "g4",
+      "tipo": "decisao",
+      "data": "2026-03-13",
+      "titulo": "Fundo Global — 8.º ciclo de subvenções",
+      "titulo_fr": "Fonds mondial — 8e cycle de subventions",
+      "titulo_en": "Global Fund — 8th grant cycle",
+      "titulo_es": "Fondo Mundial — 8.º ciclo de subvenciones",
+      "quem_quando": "Conselho do Fundo Global (fevereiro de 2026); cartas de alocação enviadas aos países a 13 de março de 2026.",
+      "quem_quando_fr": "Conseil d’administration du Fonds mondial (février 2026) ; lettres d’allocation envoyées aux pays le 13 mars 2026.",
+      "quem_quando_en": "Global Fund Board (February 2026); allocation letters sent to countries on 13 March 2026.",
+      "quem_quando_es": "Consejo del Fondo Mundial (febrero de 2026); cartas de asignación enviadas a los países el 13 de marzo de 2026.",
+      "decidido": "10,78 mil milhões USD para os países em 2026–2028, menos 17,9% do que no ciclo anterior, com trajetórias de transição definidas para alguns países.",
+      "decidido_fr": "10,78 milliards USD pour les pays en 2026–2028, soit 17,9 % de moins qu’au cycle précédent, avec des trajectoires de transition définies pour certains pays.",
+      "decidido_en": "USD 10.78 billion for countries in 2026–2028, 17.9% less than in the previous cycle, with transition pathways set for some countries.",
+      "decidido_es": "10 780 millones USD para los países en 2026–2028, un 17,9 % menos que en el ciclo anterior, con trayectorias de transición definidas para algunos países.",
+      "ligacao_lab": "Nos PALOP, a testagem dos programas de VIH, tuberculose e malária depende em parte destas subvenções (ver o sinal sobre os programas de doença).",
+      "ligacao_lab_fr": "Dans les PALOP, le dépistage des programmes VIH, tuberculose et paludisme dépend en partie de ces subventions (voir le signal sur les programmes de lutte contre les maladies).",
+      "ligacao_lab_en": "In the PALOP countries, testing in HIV, tuberculosis and malaria programmes depends partly on these grants (see the signal on disease programmes).",
+      "ligacao_lab_es": "En los PALOP, las pruebas de los programas de VIH, tuberculosis y malaria dependen en parte de estas subvenciones (ver la señal sobre los programas de enfermedades).",
+      "fontes": [
+        {
+          "nome": "Fundo Global, GC8 allocation outcomes, 25 mar. 2026",
+          "url": "https://resources.theglobalfund.org/media/wypmxeia/cr_2026-03-25-gc8-allocation-catalytic-investments-outcomes_presentation_en.pdf"
+        },
+        {
+          "nome": "Aidspan (análise)",
+          "url": "https://aidspan.org/Blog/view/32611/gc8_allocation_letters_confirm_a_global_fund_that_is_more_constrained_more_selective_and_more_political"
+        }
+      ],
+      "paises": {
+        "angola": {
+          "texto": null,
+          "fonte": []
+        },
+        "cabo-verde": {
+          "texto": "O 8.º ciclo é a última alocação do Fundo Global para as componentes de VIH e de tuberculose (esta em financiamento de transição).",
+          "texto_fr": "Le 8e cycle est la dernière allocation du Fonds mondial pour les composantes VIH et tuberculose (cette dernière en financement de transition).",
+          "texto_en": "The 8th cycle is the last Global Fund allocation for the HIV and tuberculosis components (the latter under transition funding).",
+          "texto_es": "El 8.º ciclo es la última asignación del Fondo Mundial para los componentes de VIH y de tuberculosis (este en financiación de transición).",
+          "fonte": [
+            {
+              "nome": "Fundo Global, GC8 Transition Timelines",
+              "url": "https://www.theglobalfund.org/media/hvkncr4j/cr_gc8-transition-timelines_list_en.pdf"
+            }
+          ]
+        },
+        "guine-bissau": {
+          "texto": null,
+          "fonte": []
+        },
+        "guine-equatorial": {
+          "texto": null,
+          "fonte": []
+        },
+        "mocambique": {
+          "texto": "709 milhões USD anunciados até 2029 (junho de 2026), menos 89 milhões USD do que a alocação original do ciclo anterior. O Governo comprometeu-se a 20 de novembro de 2026 a mobilizar pelo menos 245,6 milhões USD de cofinanciamento interno para 2027–2029.",
+          "texto_fr": "709 millions USD annoncés jusqu’en 2029 (juin 2026), soit 89 millions USD de moins que l’allocation initiale du cycle précédent. Le Gouvernement s’est engagé le 20 novembre 2026 à mobiliser au moins 245,6 millions USD de cofinancement intérieur pour 2027–2029.",
+          "texto_en": "USD 709 million announced up to 2029 (June 2026), USD 89 million less than the original allocation of the previous cycle. On 20 November 2026 the Government committed to mobilising at least USD 245.6 million in domestic co-financing for 2027–2029.",
+          "texto_es": "709 millones USD anunciados hasta 2029 (junio de 2026), 89 millones USD menos que la asignación original del ciclo anterior. El Gobierno se comprometió el 20 de noviembre de 2026 a movilizar al menos 245,6 millones USD de cofinanciación interna para 2027–2029.",
+          "fonte": [
+            {
+              "nome": "Notícias ao Minuto (notícia)",
+              "url": "https://www.noticiasaominuto.com/economia/3004290/fundo-global-apoia-com-612-milhoes-cuidados-de-saude-em-mocambique"
+            },
+            {
+              "nome": "KFF, 10 jun. 2026 (análise)",
+              "url": "https://kff.org/global-health-policy/analysis-of-u-s-and-global-fund-funding-reductions-in-mou-countries/"
+            },
+            {
+              "nome": "Diário Económico, 25 nov. 2026 (notícia)",
+              "url": "https://www.diarioeconomico.co.mz/2026/11/25/economia/investimento/quanto-tera-mocambique-de-investir-para-garantir-o-apoio-do-fundo-global/"
+            }
+          ]
+        },
+        "sao-tome": {
+          "texto": null,
+          "fonte": []
+        }
+      },
+      "sinais": [
+        "mz-financiamento",
+        "palop-verticais"
+      ]
+    },
+    {
+      "id": "g5",
+      "tipo": "decisao",
+      "data": "2026-05-23",
+      "titulo": "Plano de ação global sobre a resistência aos antimicrobianos 2026–2036",
+      "titulo_fr": "Plan d’action mondial sur la résistance aux antimicrobiens 2026–2036",
+      "titulo_en": "Global action plan on antimicrobial resistance 2026–2036",
+      "titulo_es": "Plan de acción mundial sobre la resistencia a los antimicrobianos 2026–2036",
+      "quem_quando": "Assembleia Mundial da Saúde (WHA79), 23 de maio de 2026.",
+      "quem_quando_fr": "Assemblée mondiale de la Santé (WHA79), 23 mai 2026.",
+      "quem_quando_en": "World Health Assembly (WHA79), 23 May 2026.",
+      "quem_quando_es": "Asamblea Mundial de la Salud (WHA79), 23 de mayo de 2026.",
+      "decidido": "Um novo plano de dez anos. Na parte do diagnóstico, pede redes laboratoriais com garantia de qualidade, com antibiograma e identificação de agentes como padrão (§28), e que os serviços de diagnóstico sejam integrados nos serviços laboratoriais nacionais, com gestão do uso do diagnóstico (§39).",
+      "decidido_fr": "Un nouveau plan de dix ans. Pour le diagnostic, il demande des réseaux de laboratoires avec assurance de la qualité, avec l’antibiogramme et l’identification des agents comme norme (§28), et que les services de diagnostic soient intégrés aux services nationaux de laboratoire, avec une gestion de l’utilisation du diagnostic (§39).",
+      "decidido_en": "A new ten-year plan. On diagnostics, it calls for quality-assured laboratory networks, with antimicrobial susceptibility testing and pathogen identification as standard (§28), and for diagnostic services to be integrated into national laboratory services, with diagnostic stewardship (§39).",
+      "decidido_es": "Un nuevo plan de diez años. En la parte de diagnóstico, pide redes de laboratorios con garantía de calidad, con antibiograma e identificación de agentes como norma (§28), y que los servicios de diagnóstico se integren en los servicios nacionales de laboratorio, con gestión del uso del diagnóstico (§39).",
+      "ligacao_lab": "Microbiologia clínica e antibiograma.",
+      "ligacao_lab_fr": "Microbiologie clinique et antibiogramme.",
+      "ligacao_lab_en": "Clinical microbiology and antimicrobial susceptibility testing.",
+      "ligacao_lab_es": "Microbiología clínica y antibiograma.",
+      "fontes": [
+        {
+          "nome": "OMS, A79/5 Add.2",
+          "url": "https://apps.who.int/gb/ebwha/pdf_files/WHA79/A79_5Add2-en.pdf"
+        },
+        {
+          "nome": "OMS, notícia de 25 mai. 2026",
+          "url": "https://who.int/news/item/25-05-2026-the-world-health-assembly-adopts-updated-global-action-plan-on-antimicrobial-resistance-(2026-2036)"
+        }
+      ],
+      "paises": {
+        "angola": {
+          "texto": null,
+          "fonte": []
+        },
+        "cabo-verde": {
+          "texto": null,
+          "fonte": []
+        },
+        "guine-bissau": {
+          "texto": null,
+          "fonte": []
+        },
+        "guine-equatorial": {
+          "texto": null,
+          "fonte": []
+        },
+        "mocambique": {
+          "texto": null,
+          "fonte": []
+        },
+        "sao-tome": {
+          "texto": null,
+          "fonte": []
+        }
+      },
+      "sinais": [
+        "cv-ram-laboratorial"
+      ]
+    },
+    {
+      "id": "g6",
+      "tipo": "decisao",
+      "data": "2026-05-23",
+      "titulo": "Medicina de precisão",
+      "titulo_fr": "Médecine de précision",
+      "titulo_en": "Precision medicine",
+      "titulo_es": "Medicina de precisión",
+      "quem_quando": "Assembleia Mundial da Saúde, resolução WHA79.8 (23 de maio de 2026).",
+      "quem_quando_fr": "Assemblée mondiale de la Santé, résolution WHA79.8 (23 mai 2026).",
+      "quem_quando_en": "World Health Assembly, resolution WHA79.8 (23 May 2026).",
+      "quem_quando_es": "Asamblea Mundial de la Salud, resolución WHA79.8 (23 de mayo de 2026).",
+      "decidido": "Insta os Estados a reforçar capacidades nacionais e regionais, investindo em infraestrutura laboratorial e de diagnóstico, bases de dados genómicas e plataformas digitais.",
+      "decidido_fr": "Exhorte les États à renforcer les capacités nationales et régionales, en investissant dans les infrastructures de laboratoire et de diagnostic, les bases de données génomiques et les plateformes numériques.",
+      "decidido_en": "Urges States to strengthen national and regional capacities, investing in laboratory and diagnostic infrastructure, genomic databases and digital platforms.",
+      "decidido_es": "Insta a los Estados a reforzar las capacidades nacionales y regionales, invirtiendo en infraestructura de laboratorio y de diagnóstico, bases de datos genómicas y plataformas digitales.",
+      "ligacao_lab": "Aumenta o que se espera da rede laboratorial (biologia molecular, qualidade, dados).",
+      "ligacao_lab_fr": "Accroît ce qui est attendu du réseau de laboratoires (biologie moléculaire, qualité, données).",
+      "ligacao_lab_en": "Raises what is expected of the laboratory network (molecular biology, quality, data).",
+      "ligacao_lab_es": "Aumenta lo que se espera de la red de laboratorios (biología molecular, calidad, datos).",
+      "fontes": [
+        {
+          "nome": "OMS, WHA79.8",
+          "url": "https://apps.who.int/gb/ebwha/pdf_files/WHA79/A79_R8-en.pdf"
+        }
+      ],
+      "paises": {
+        "angola": {
+          "texto": null,
+          "fonte": []
+        },
+        "cabo-verde": {
+          "texto": null,
+          "fonte": []
+        },
+        "guine-bissau": {
+          "texto": null,
+          "fonte": []
+        },
+        "guine-equatorial": {
+          "texto": null,
+          "fonte": []
+        },
+        "mocambique": {
+          "texto": null,
+          "fonte": []
+        },
+        "sao-tome": {
+          "texto": null,
+          "fonte": []
+        }
+      },
+      "sinais": []
+    },
+    {
+      "id": "g7",
+      "tipo": "proposta",
+      "data": "2026-09-21",
+      "titulo": "Accra Reset — «A Sovereign Future for Health»",
+      "titulo_fr": "Accra Reset — « A Sovereign Future for Health »",
+      "titulo_en": "Accra Reset — “A Sovereign Future for Health”",
+      "titulo_es": "Accra Reset — «A Sovereign Future for Health»",
+      "quem_quando": "Painel de Alto Nível da iniciativa Accra Reset. O relatório foi apresentado pelo Presidente do Gana, John Dramani Mahama, num evento à margem da 81.ª Assembleia Geral da ONU (Nova Iorque, 21 de setembro de 2026). Copresidentes: Budi Gunadi Sadikin (Indonésia), Elhadj As Sy (Senegal), Peter Piot (Bélgica) e Priscila Ferraz (Brasil).",
+      "quem_quando_fr": "Panel de haut niveau de l’initiative Accra Reset. Le rapport a été présenté par le Président du Ghana, John Dramani Mahama, lors d’un événement en marge de la 81e Assemblée générale des Nations Unies (New York, 21 septembre 2026). Coprésidents : Budi Gunadi Sadikin (Indonésie), Elhadj As Sy (Sénégal), Peter Piot (Belgique) et Priscila Ferraz (Brésil).",
+      "quem_quando_en": "High-Level Panel of the Accra Reset initiative. The report was presented by the President of Ghana, John Dramani Mahama, at a side event of the 81st UN General Assembly (New York, 21 September 2026). Co-chairs: Budi Gunadi Sadikin (Indonesia), Elhadj As Sy (Senegal), Peter Piot (Belgium) and Priscila Ferraz (Brazil).",
+      "quem_quando_es": "Panel de Alto Nivel de la iniciativa Accra Reset. El informe fue presentado por el Presidente de Ghana, John Dramani Mahama, en un evento paralelo a la 81.ª Asamblea General de la ONU (Nueva York, 21 de septiembre de 2026). Copresidentes: Budi Gunadi Sadikin (Indonesia), Elhadj As Sy (Senegal), Peter Piot (Bélgica) y Priscila Ferraz (Brasil).",
+      "decidido": "Relatório de um painel de alto nível com recomendações, não uma decisão adotada por Estados. Propõe que os países controlem as decisões, os quadros de financiamento e os dados da saúde. Entre as dez recomendações estão um pacto único por país («um plano, um orçamento, uma plataforma»), em 12 meses e liderado pelos ministérios da Saúde, Finanças e Planeamento (rec. 1), e uma transição para financiamento interno sustentável, com metas orçamentais mensuráveis e com prazo (rec. 2).",
+      "decidido_fr": "Rapport d’un panel de haut niveau contenant des recommandations, et non une décision adoptée par des États. Il propose que les pays maîtrisent les décisions, les cadres de financement et les données de santé. Parmi les dix recommandations figurent un pacte unique par pays (« un plan, un budget, une plateforme »), en 12 mois et piloté par les ministères de la Santé, des Finances et du Plan (rec. 1), et une transition vers un financement intérieur durable, avec des objectifs budgétaires mesurables et assortis d’échéances (rec. 2).",
+      "decidido_en": "Report of a high-level panel with recommendations, not a decision adopted by States. It proposes that countries control health decisions, financing frameworks and data. The ten recommendations include a single compact per country (“one plan, one budget, one platform”), within 12 months and led by the ministries of Health, Finance and Planning (rec. 1), and a transition to sustainable domestic financing, with measurable, time-bound budget targets (rec. 2).",
+      "decidido_es": "Informe de un panel de alto nivel con recomendaciones, no una decisión adoptada por Estados. Propone que los países controlen las decisiones, los marcos de financiación y los datos de salud. Entre las diez recomendaciones figuran un pacto único por país («un plan, un presupuesto, una plataforma»), en 12 meses y liderado por los ministerios de Salud, Finanzas y Planificación (rec. 1), y una transición hacia una financiación interna sostenible, con metas presupuestarias medibles y con plazo (rec. 2).",
+      "ligacao_lab": "Indireto. O relatório não trata do laboratório clínico. A ligação está no financiamento: se o financiamento externo diminui e os orçamentos nacionais passam a ser a base, a rede laboratorial depende de ter linha própria no orçamento e no plano nacional de saúde. O relatório só refere laboratórios de vigilância e de referência como função regional (rec. 3).",
+      "ligacao_lab_fr": "Indirect. Le rapport ne traite pas du laboratoire clinique. Le lien passe par le financement : si le financement extérieur diminue et que les budgets nationaux deviennent la base, le réseau de laboratoires dépend d’une ligne propre dans le budget et dans le plan national de santé. Le rapport ne mentionne les laboratoires de surveillance et de référence que comme fonction régionale (rec. 3).",
+      "ligacao_lab_en": "Indirect. The report does not address the clinical laboratory. The link is through financing: if external funding decreases and national budgets become the base, the laboratory network depends on having its own line in the budget and in the national health plan. The report mentions surveillance and reference laboratories only as a regional function (rec. 3).",
+      "ligacao_lab_es": "Indirecto. El informe no trata del laboratorio clínico. La conexión está en la financiación: si la financiación externa disminuye y los presupuestos nacionales pasan a ser la base, la red de laboratorios depende de tener línea propia en el presupuesto y en el plan nacional de salud. El informe solo menciona laboratorios de vigilancia y de referencia como función regional (rec. 3).",
+      "fontes": [
+        {
+          "nome": "Accra Reset, painel de alto nível (UNGA81)",
+          "url": "https://www.accrareset.org/UNGA81/HLP"
+        },
+        {
+          "nome": "Accra Reset, relatório final",
+          "url": "https://www.accrareset.org/assets/unga81/Accra_Reset_HLP_Report_Final_v6.pdf"
+        }
+      ],
+      "paises": {
+        "angola": {
+          "texto": "No memorando com os EUA (março de 2026), Angola compromete 50 milhões USD, dos quais 30% para produtos laboratoriais e de saúde essenciais.",
+          "texto_fr": "Dans le mémorandum avec les États-Unis (mars 2026), l’Angola engage 50 millions USD, dont 30 % pour les produits de laboratoire et de santé essentiels.",
+          "texto_en": "In the memorandum with the US (March 2026), Angola commits USD 50 million, of which 30% for essential laboratory and health commodities.",
+          "texto_es": "En el memorando con EE. UU. (marzo de 2026), Angola compromete 50 millones USD, de los cuales el 30 % para productos de laboratorio y de salud esenciales.",
+          "fonte": [
+            {
+              "nome": "Departamento de Estado dos EUA, 19 mar. 2026",
+              "url": "https://www.state.gov/releases/office-of-the-spokesperson/2026/03/implementing-the-trump-administrations-america-first-global-health-strategy-in-angola/"
+            }
+          ]
+        },
+        "cabo-verde": {
+          "texto": "O 8.º ciclo é a última alocação do Fundo Global para VIH e tuberculose.",
+          "texto_fr": "Le 8e cycle est la dernière allocation du Fonds mondial pour le VIH et la tuberculose.",
+          "texto_en": "The 8th cycle is the last Global Fund allocation for HIV and tuberculosis.",
+          "texto_es": "El 8.º ciclo es la última asignación del Fondo Mundial para VIH y tuberculosis.",
+          "fonte": [
+            {
+              "nome": "Fundo Global, GC8 Transition Timelines",
+              "url": "https://www.theglobalfund.org/media/hvkncr4j/cr_gc8-transition-timelines_list_en.pdf"
+            }
+          ]
+        },
+        "guine-bissau": {
+          "texto": "O plano estratégico da rede de laboratórios está previsto no PNDS III, sem linha orçamental reportada.",
+          "texto_fr": "Le plan stratégique du réseau de laboratoires est prévu dans le PNDS III, sans ligne budgétaire déclarée.",
+          "texto_en": "The laboratory network strategic plan is foreseen in PNDS III, with no reported budget line.",
+          "texto_es": "El plan estratégico de la red de laboratorios está previsto en el PNDS III, sin línea presupuestaria notificada.",
+          "fonte": [
+            {
+              "nome": "PNDS III 2023–2028, pp. 63–64",
+              "url": "https://convencaocidada.gw/assets/docs/anexos/a3849c8d-1055-4615-938f-6df2b7eb98f8_Plano_Nacional_de_Desenvolvimento_Sanit%C3%A1rio_(PNDS_III)__2023-2028.pdf"
+            }
+          ]
+        },
+        "guine-equatorial": {
+          "texto": null,
+          "fonte": []
+        },
+        "mocambique": {
+          "texto": "Técnicos de laboratório assumidos gradualmente pelo orçamento do Estado; compromisso de cofinanciamento interno de pelo menos 245,6 milhões USD com o Fundo Global para 2027–2029.",
+          "texto_fr": "Techniciens de laboratoire pris en charge progressivement par le budget de l’État ; engagement de cofinancement intérieur d’au moins 245,6 millions USD avec le Fonds mondial pour 2027–2029.",
+          "texto_en": "Laboratory technicians gradually taken onto the State budget; commitment to at least USD 245.6 million in domestic co-financing with the Global Fund for 2027–2029.",
+          "texto_es": "Técnicos de laboratorio asumidos gradualmente por el presupuesto del Estado; compromiso de cofinanciación interna de al menos 245,6 millones USD con el Fondo Mundial para 2027–2029.",
+          "fonte": [
+            {
+              "nome": "Memorando EUA–Moçambique, dez. 2025 (cópia Public Citizen)",
+              "url": "https://www.citizen.org/wp-content/uploads/2026-0008QN-Mozambique-Health-12.15.2025.pdf"
+            },
+            {
+              "nome": "Diário Económico, 25 nov. 2026 (notícia)",
+              "url": "https://www.diarioeconomico.co.mz/2026/11/25/economia/investimento/quanto-tera-mocambique-de-investir-para-garantir-o-apoio-do-fundo-global/"
+            }
+          ]
+        },
+        "sao-tome": {
+          "texto": null,
+          "fonte": []
+        }
+      },
+      "sinais": [
+        "mz-financiamento",
+        "gb-politica-sem-orcamento"
+      ]
+    }
+  ]
+}

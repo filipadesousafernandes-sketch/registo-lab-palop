@@ -46,7 +46,7 @@ function campos(o, fs, onde) {
     for (const l of LS) if (o[f + '_' + l] == null) faltam.push(`${onde} · ${f}_${l}`);
   }
 }
-const P = ler('paises.json'), SN = ler('sinais.json'), AT = ler('atores.json'), SY = ler('sistemas.json'), SR = ler('radar.json'), SITE = ler('site.json');
+const P = ler('paises.json'), SN = ler('sinais.json'), AT = ler('atores.json'), SY = ler('sistemas.json'), SR = ler('radar.json'), SITE = ler('site.json'), GL = ler('global-local.json');
 for (const c of P) {
   campos(c, ['n', 'st', 'nota'], c.k);
   [...c.docs, ...c.acts].forEach(d => campos(d, ['t', 'tp', 'per', 'es', 'am', 'lab', 'ligacao_area', 'ligacao_lab'], `${c.k} · ${d.t}`));
@@ -68,6 +68,8 @@ for (const p of SY.paises) {
 SR.itens.forEach(x => campos(x, ['titulo', 'resumo'], 'radar · ' + x.titulo));
 campos(SITE, ['destaques'], 'site.json');
 campos(SITE.novidades, ['mes', 'itens'], 'site.json · novidades');
+campos(GL, ['nota'], 'global-local.json');
+for (const e of GL.entradas) { campos(e, ['titulo', 'quem_quando', 'decidido', 'ligacao_lab'], e.id); Object.entries(e.paises).forEach(([k, x]) => campos(x, ['texto'], `${e.id} · ${k}`)); }
 igual('Campos de conteúdo sem tradução', faltam, []);
 
 let browser;
@@ -148,6 +150,7 @@ for (const s of SN.sinais) { junta(s, ['titulo', 'sinal', 'leitura', 'contra', '
 AT.ligacoes.forEach(l => junta(l, ['papel', 'objeto']));
 for (const p of SY.paises) p.niveis.forEach(nv => { junta(nv, ['descricao']); nv.laboratorio.forEach(x => junta(x, ['t'])); });
 SR.itens.forEach(x => junta(x, ['titulo', 'resumo']));
+for (const e of GL.entradas) { junta(e, ['titulo', 'quem_quando', 'decidido', 'ligacao_lab']); Object.values(e.paises).forEach(x => junta(x, ['texto'])); }
 
 async function textosVisiveis() {
   return page.evaluate(() => {
@@ -213,6 +216,9 @@ for (const l of LS) {
   procura(l, 'Radar', await textosVisiveis());
   await page.click('[data-rf="p"][data-v="sao-tome"]');
   procura(l, 'Radar · país sem itens', await textosVisiveis());
+  await page.goto(BASE + q + '#global-local');
+  await page.waitForSelector('#g-cards .gcard');
+  procura(l, 'Do global ao local', await textosVisiveis());
 }
 igual('Textos da interface por traduzir', [...porTraduzir.keys()], []);
 igual('Erros de JavaScript', erros, []);

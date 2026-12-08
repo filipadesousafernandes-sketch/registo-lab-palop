@@ -37,7 +37,7 @@ igual('Países válidos', SR.itens.filter(x => x.pais !== 'regional' && !P.some(
 await page.goto(BASE + '#radar');
 await page.waitForSelector('#r-lista .ritem');
 igual('#radar abre a aba Radar', await page.evaluate(() => [document.body.dataset.view, !document.getElementById('sp-radar').hidden, document.getElementById('sp-sinais').hidden, document.querySelector('.subnav a[aria-current=true]').textContent]), ['sinais', true, true, 'Radar']);
-igual('Subnavegação', await page.$$eval('.subnav a', l => l.map(a => a.textContent)), ['Sinais', 'Radar']);
+igual('Subnavegação', await page.$$eval('.subnav a', l => l.map(a => a.textContent)), ['Sinais', 'Radar', 'Do global ao local']);
 
 // Cada item: leitura, país, título, ligação à fonte e «reforça»
 const itens = await page.$$eval('#r-lista .ritem', l => l.map(a => ({

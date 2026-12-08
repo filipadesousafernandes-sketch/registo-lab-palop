@@ -424,6 +424,29 @@ header.band .wrap{position:relative}
 .langs button:focus-visible{outline:2px solid var(--mus);outline-offset:1px}
 .lang-nota{margin:0;font-size:11.5px;color:var(--mute);max-width:26ch;text-align:right;line-height:1.35}
 .lang-nota[hidden]{display:none}
+/* Do global ao local */
+.gcards{display:grid;gap:6px}
+.gcard{background:var(--panel);padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;gap:12px;scroll-margin-top:16px}
+.gcard:target{outline:2px solid var(--mus)}
+.gcard h3{font-size:clamp(22px,2vw,26px);font-weight:400;line-height:1.2;margin:0}
+.gmeta{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;font-size:14px;color:var(--mute);line-height:1.45}
+.gtag{font:600 12px "Source Sans 3",sans-serif;letter-spacing:.07em;text-transform:uppercase;padding:2px 8px;flex:none}
+.gtag.decisao{background:var(--ink);color:var(--bg)}
+.gtag.proposta{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--mus)}
+.gcard .fontes{margin:0;font-size:14px;color:var(--mute)}
+.gcard .fontes a{color:var(--ink)}
+.ggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+@media(max-width:760px){.ggrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gcell{background:var(--bg);padding:10px 12px;font-size:14.5px;line-height:1.45;display:flex;flex-direction:column;gap:4px}
+.gcell b{font-size:13px;letter-spacing:.03em}
+.gcell p{margin:0}
+.gcell .gsrc{font-size:12.5px;color:var(--mute)}
+.gcell .gsrc a{color:var(--mute)}
+.gcell.vazio{background:transparent;outline:1.5px dashed var(--grey);outline-offset:-1.5px;color:var(--mute)}
+.gh4{margin:0 0 8px;font:600 12.5px "Source Sans 3",sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.gsin{display:flex;flex-wrap:wrap;gap:6px}
+.glig{margin:0;font-size:14px}
+.glig a{color:var(--ink)}
 /* Links externos: ícone ↗ discreto (o texto para leitores de ecrã vem de #ext-desc) */
 a.ext::after{content:"\2197";display:inline-block;margin-left:.18em;font-size:.78em;line-height:1;color:var(--mute);text-decoration:none;font-weight:400}
 small.trad{display:block;font-size:.72em;font-weight:400;color:var(--mute);margin-top:3px;line-height:1.35}
@@ -654,7 +677,7 @@ small.trad{display:block;font-size:.72em;font-weight:400;color:var(--mute);margi
 </div><!-- /v-sistemas -->
 
 <div id="v-sinais" hidden>
-<section class="band" style="padding-block:0"><div class="wrap"><nav class="subnav" aria-label="Secções de Sinais e tendências" data-i18n-al="a010"><a href="#sinais" data-sp="sinais" aria-current="true" data-i18n="h096">Sinais</a><a href="#radar" data-sp="radar" aria-current="false" data-i18n="h097">Radar</a></nav></div></section>
+<section class="band" style="padding-block:0"><div class="wrap"><nav class="subnav" aria-label="Secções de Sinais e tendências" data-i18n-al="a010"><a href="#sinais" data-sp="sinais" aria-current="true" data-i18n="h096">Sinais</a><a href="#radar" data-sp="radar" aria-current="false" data-i18n="h097">Radar</a><a href="#global-local" data-sp="global" aria-current="false" data-i18n="h147">Do global ao local</a></nav></div></section>
 <div id="sp-sinais">
 <section class="band" style="padding-block:0"><div class="wrap">
 <p class="lede" data-i18n="h098">Este separador aplica uma abordagem de prospetiva estratégica (<i>horizon scanning</i>) aos mesmos seis países. Uma política, um orçamento, um acordo ou uma notícia são tratados como <b>sinais</b>: indícios de uma direção possível, que não comprovam compromisso nem implementação. O Registo descreve os documentos localizados e a sua vigência; aqui, cada cartão apresenta uma leitura possível, formulada como hipótese, acompanhada dos sinais em contrário e das lacunas de implementação.</p>
@@ -697,6 +720,7 @@ small.trad{display:block;font-size:.72em;font-weight:400;color:var(--mute);margi
 <li data-i18n="h116">O projeto laboratorial da Guiné Equatorial é noticiado por imprensa governamental, sem documento contratual.</li>
 </ul>
 <p data-i18n="h117">Em cada cartão, os indícios indicam a data, a fonte e o tipo de fonte (documento oficial, notícia ou análise). As inferências estão assinaladas como tal.</p></div>
+<div class="box" style="grid-column:1/-1"><h3 data-i18n="h149">Do global ao local</h3><p data-i18n="h150">«Do global ao local» junta decisões tomadas fora dos países (OMS, Comité Regional, financiadores) e propostas de reforma com ponto de ligação ao laboratório clínico. Cada célula descreve o que existe publicamente no país; não afirma que resulta da decisão global, a ligação é de leitura, não de causa. Sem fonte pública do país, a célula fica vazia. As propostas estão assinaladas e não são decisões adotadas.</p></div>
 </div>
 </div></section>
 </div><!-- /sp-sinais -->
@@ -731,6 +755,15 @@ small.trad{display:block;font-size:.72em;font-weight:400;color:var(--mute);margi
 </div>
 </div></section>
 </div><!-- /sp-radar -->
+<div id="sp-global" hidden>
+<section class="band" style="padding-block:0"><div class="wrap">
+<p class="lede" data-i18n="h148">Decisões tomadas fora dos países (OMS, Comité Regional, financiadores) e propostas de reforma com ponto de ligação ao laboratório clínico, lidas país a país. Cada célula descreve o que existe publicamente no país; a ligação é de leitura, não de causa. As propostas estão assinaladas e não são decisões adotadas.</p>
+<p class="hint"><a href="#sinais-metodologia" data-i18n="h151">Ver a nota metodológica</a></p>
+</div></section>
+<section class="band" style="padding-top:clamp(12px,2vw,24px)"><div class="wrap">
+<div id="g-cards" class="gcards"></div>
+</div></section>
+</div><!-- /sp-global -->
 </div><!-- /v-sinais -->
 <footer class="band"><div class="wrap">
 <p id="f-nota" data-i18n="h138">Registo independente, elaborado a partir de fontes públicas. Não representa posições institucionais.</p>
@@ -817,6 +850,7 @@ const C=__DADOS__;
 const REV='2026-12-07';
 const SY=__SISTEMAS__;
 const SR=__RADAR__;
+const GL=__GLOBAL__;
 const cn=c=>tr(c,'n');
 
 /* ---------- Movimento (ver CLAUDE.md, secção "Movimento") ---------- */
@@ -1037,10 +1071,13 @@ function renderSinais(){
  <div class="blk lei"><h4>${t('s.leitura')}</h4><p>${esc(tr(s,'leitura'))}</p></div>
  <div class="blk"><h4>${t('s.contra')}</h4><p>${esc(tr(s,'contra'))}</p></div>
  ${s.indicios&&s.indicios.length?`<div class="blk"><h4>${t('s.indicios')}</h4><ul class="inds">${[...s.indicios].sort((p,q)=>(p.tipo==='inferência')-(q.tipo==='inferência')||String(p.data).localeCompare(String(q.data))).map(i=>`<li><span class="mono">${esc(fdate(i.data))}</span> ${esc(tr(i,'texto'))}${i.inferencia?` <em class="inf">(${t('itipo.inferência')})</em>`:''} <span class="isrc">— ${i.url?`<a href="${esc(i.url)}">${esc(fnm(i.fonte))}</a>`:`${esc(fnm(i.fonte))}${i.tipo==='inferência'?'':` (${t('lig.porconf')})`}`}${i.tipo&&i.tipo!=='inferência'?` (${esc(indTipo(i.tipo))})`:''}</span></li>`).join('')}</ul></div>`:''}
+ ${tr(s,'incerteza')?`<div class="blk"><h4>${t('s.incerteza')}</h4><p>${esc(tr(s,'incerteza'))}</p></div>`:''}
+ ${tr(s,'mudaria_leitura')?`<div class="blk"><h4>${t('s.mudaria')}</h4><p>${esc(tr(s,'mudaria_leitura'))}</p></div>`:''}
  ${s.justificacao?`<p class="just"><em>${t('s.just')}</em> ${esc(tr(s,'justificacao'))}</p>`:''}
  <div class="cfoot"><span>${fsq(s.forca)}<em>${t('forca')}:</em> ${FL[s.forca]||esc(s.forca)}</span><span><em>${t('horizonte')}:</em> ${s.horizonte_fim?t('h.intervalo',{a:HS[s.horizonte],b:HL[s.horizonte_fim].toLowerCase()}):HL[s.horizonte]||esc(s.horizonte)}</span></div>
  <p class="fontes">${t('fontes')}: ${s.fontes.map(f=>f.url?`<a href="${esc(f.url)}">${esc(fnm(f.nome))}</a>`:esc(fnm(f.nome))).join(' · ')}</p>
  ${(n=>n?`<p style="margin:0"><button type="button" class="rlink" data-rs="${esc(s.id)}">${t(n===1?'n.itemradar':'n.itensradar',{n})}</button></p>`:'')(SR.itens.filter(x=>x.sinal===s.id).length)}
+ ${(l=>l.length?`<p class="glig">${t('gl.ligado')}: ${l.map(e=>`<a href="#g-${esc(e.id)}">${esc(tr(e,'titulo'))}</a>`).join(' · ')}</p>`:'')(gOrd().filter(e=>e.sinais.includes(s.id)))}
  </article>`).join(''):`<p class="hint">${t('s.nenhum')}</p>`;
  scan(document.getElementById('s-cards'),AGAIN);
 }
@@ -1123,6 +1160,7 @@ document.getElementById('f-nota').textContent=t('f.nota',{d:flong([REV,SN.revist
    ['atores.json',JSON.stringify(AT,null,2)],
    ['sistemas.json',JSON.stringify(SY,null,2)],
    ['radar.json',JSON.stringify(SR,null,2)],
+   ['global-local.json',JSON.stringify(GL,null,2)],
    ['paises.csv',csv(['k','pais','categoria_documental','categoria_inquerito',...INDPT,'situacao','nota'],
      C.map(c=>[c.k,c.n,c.doc,c.dec,...IK.map(k=>ind(c.d?c.d[k]:null)),c.st,c.nota]))],
    ['paises-documentos.csv',csv(['k','pais','lista','titulo','tipo','periodo','estado','ambito_ou_resumo_laboratorial','vigencia','texto_integral','fonte','ligacao_fonte'],
@@ -1155,6 +1193,7 @@ document.getElementById('f-nota').textContent=t('f.nota',{d:flong([REV,SN.revist
     '• paises-documentos.csv — um instrumento ou plano de ação por linha, com a vigência calculada.',
     '• sinais.csv — um sinal por linha; fontes e indícios separados por « | ».',
     '• atores.csv — uma ligação ator–país por linha.',
+    '• global-local.json — entradas «Do global ao local» (decisões e propostas globais, com uma célula por país).',
     '• radar.json e radar.csv — itens do Radar (notícias e documentos do mês resumidos por palavras próprias), um por linha no CSV.',
     '• sistemas.json e sistemas.csv — organização dos cuidados, financiamento, carga de doença e contexto, um país por linha no CSV. Os números do CSV usam ponto decimal.',
     'Os CSV usam ponto e vírgula como separador e codificação UTF-8. Os CSV e este ficheiro estão em português (versão de referência); os JSON incluem as traduções em francês, inglês e espanhol (campos terminados em _fr, _en e _es).',
@@ -1358,11 +1397,32 @@ let subAtual=null,radarFeito=false;
 /* Itens desde a revisão anterior («arquivo_antes»; sem esse campo, o mesmo dia do mês anterior a «revisto»); os anteriores vão para o Arquivo */
 const rLimite=SR.arquivo_antes||(()=>{const [a,m,d]=SR.revisto.split('-').map(Number),pm=m===1?12:m-1,pa=m===1?a-1:a;return `${pa}-${String(pm).padStart(2,'0')}-${String(d).padStart(2,'0')}`})();
 const rItens=()=>SR.itens.map((x,i)=>({...x,i})).sort((p,q)=>q.data.localeCompare(p.data)||p.i-q.i);
+/* Do global ao local (data/global-local.json): decisões da mais recente para a mais antiga; propostas no fim */
+let globalFeito=false;
+function gOrd(){return [...GL.entradas].sort((p,q)=>(p.tipo==='proposta')-(q.tipo==='proposta')||q.data.localeCompare(p.data)||p.id.localeCompare(q.id))}
+const gFontes=l=>l.map(f=>f.url?`<a href="${esc(f.url)}">${esc(fnm(f.nome))}</a>`:esc(fnm(f.nome))).join(' · ');
+function renderGlobal(){
+ globalFeito=true;
+ document.getElementById('g-cards').innerHTML=gOrd().map(e=>{const pr=e.tipo==='proposta';
+  return `<article class="gcard" id="g-${esc(e.id)}" data-tipo="${e.tipo}">
+ <div class="gmeta"><span class="gtag ${e.tipo}">${t(pr?'gl.proposta':'gl.decisao')}</span><span>${esc(tr(e,'quem_quando'))}</span></div>
+ <h3>${esc(tr(e,'titulo'))}</h3>
+ <div class="blk"><h4>${t(pr?'gl.proposto':'gl.decidido')}</h4><p>${esc(tr(e,'decidido'))}</p></div>
+ <div class="blk lei"><h4>${t('gl.ponto')}</h4><p>${esc(tr(e,'ligacao_lab'))}</p></div>
+ <p class="fontes">${t('fontes')}: ${gFontes(e.fontes)}</p>
+ <div><h4 class="gh4">${t('gl.signif')}</h4>
+ <div class="ggrid">${C.map(c=>{const x=e.paises[c.k]||{};const tx=tr(x,'texto');
+  return `<div class="gcell${tx?'':' vazio'}" data-gp="${c.k}"><b>${esc(cn(c))}</b><p>${tx?esc(tx):t('gl.semdados')}</p>${tx&&x.fonte&&x.fonte.length?`<p class="gsrc">${t('fonte')}: ${gFontes(x.fonte)}</p>`:''}</div>`}).join('')}</div></div>
+ ${e.sinais.length?`<div><h4 class="gh4">${t('gl.sinais')}</h4><div class="gsin chips">${e.sinais.map(id=>{const s=SN.sinais.find(x=>x.id===id);return s?`<a class="rref" href="#s-${esc(id)}">${esc(tr(s,'titulo'))}</a>`:''}).join('')}</div></div>`:''}
+ </article>`}).join('');
+ scan(document.getElementById('g-cards'),AGAIN);
+}
 function subS(p){
  const antes=subAtual;subAtual=p;
- for(const k of ['sinais','radar']){const el=document.getElementById('sp-'+k);el.hidden=k!==p}
+ for(const k of ['sinais','radar','global']){const el=document.getElementById('sp-'+k);el.hidden=k!==p}
  for(const a of document.querySelectorAll('.subnav a'))a.setAttribute('aria-current',a.dataset.sp===p);
  if(p==='radar'&&!radarFeito)renderRadar(false);
+ if(p==='global'&&!globalFeito)renderGlobal();
  if(antes&&antes!==p)play(document.getElementById('sp-'+p),'fade-in');
 }
 function rItem(x){
@@ -1565,6 +1625,8 @@ const fromHash=()=>{
  const up=()=>{const tt=document.querySelector('header').offsetHeight;if(!first&&scrollY>tt)scrollTo(0,tt)};
  if(h==='sinais'){view('sinais');subS('sinais');up()}
  else if(h==='radar'){view('sinais');subS('radar');up()}
+ else if(h==='global-local'){view('sinais');subS('global');up()}
+ else if(h.startsWith('g-')&&GL.entradas.some(e=>'g-'+e.id===h)){view('sinais');subS('global');if(!AGAIN||!first)document.getElementById(h).scrollIntoView()}
  else if(h==='sinais-metodologia'){view('sinais');subS('sinais');if(!AGAIN||!first)document.getElementById('sinais-metodologia').scrollIntoView()}
  else if(h==='atores'){view('atores');up()}
  else if(h==='sistemas'){view('sistemas');up()}
