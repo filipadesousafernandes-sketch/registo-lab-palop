@@ -231,7 +231,15 @@
      "grupo": "transmissíveis, maternas, neonatais e nutricionais"
     }
    ],
-   "dalys_fonte": "https://www.healthdata.org/research-analysis/health-by-location/profiles (location_id 168)"
+   "dalys_fonte": "https://www.healthdata.org/research-analysis/health-by-location/profiles (location_id 168)",
+   "contexto_pais": {
+    "rendimento": "LMC",
+    "fundo_global": "elegivel",
+    "texto": "VIH, tuberculose e malária: elegíveis para o 8.º ciclo (2026–2028).",
+    "texto_fr": "VIH, tuberculose et paludisme : éligibles au 8e cycle (2026–2028).",
+    "texto_en": "HIV, tuberculosis and malaria: eligible for the 8th cycle (2026–2028).",
+    "texto_es": "VIH, tuberculosis y malaria: elegibles para el 8.º ciclo (2026–2028)."
+   }
   },
   {
    "nome": "Cabo Verde",
@@ -452,7 +460,15 @@
      "grupo": "não transmissíveis"
     }
    ],
-   "dalys_fonte": "https://www.healthdata.org/research-analysis/health-by-location/profiles (location_id 203)"
+   "dalys_fonte": "https://www.healthdata.org/research-analysis/health-by-location/profiles (location_id 203)",
+   "contexto_pais": {
+    "rendimento": "UMC",
+    "fundo_global": "transicao",
+    "texto": "VIH: elegível, com o 8.º ciclo como última alocação; tuberculose: financiamento de transição (2026); malária: não elegível.",
+    "texto_fr": "VIH : éligible, le 8e cycle étant la dernière allocation ; tuberculose : financement de transition (2026) ; paludisme : non éligible.",
+    "texto_en": "HIV: eligible, with the 8th cycle as the last allocation; tuberculosis: transition funding (2026); malaria: not eligible.",
+    "texto_es": "VIH: elegible, con el 8.º ciclo como última asignación; tuberculosis: financiación de transición (2026); malaria: no elegible."
+   }
   },
   {
    "nome": "Guiné-Bissau",
@@ -669,7 +685,15 @@
      "grupo": "transmissíveis, maternas, neonatais e nutricionais"
     }
    ],
-   "dalys_fonte": "https://www.healthdata.org/research-analysis/health-by-location/profiles (location_id 209)"
+   "dalys_fonte": "https://www.healthdata.org/research-analysis/health-by-location/profiles (location_id 209)",
+   "contexto_pais": {
+    "rendimento": "LIC",
+    "fundo_global": "elegivel",
+    "texto": "VIH, tuberculose e malária: elegíveis para o 8.º ciclo (2026–2028).",
+    "texto_fr": "VIH, tuberculose et paludisme : éligibles au 8e cycle (2026–2028).",
+    "texto_en": "HIV, tuberculosis and malaria: eligible for the 8th cycle (2026–2028).",
+    "texto_es": "VIH, tuberculosis y malaria: elegibles para el 8.º ciclo (2026–2028)."
+   }
   },
   {
    "nome": "Guiné Equatorial",
@@ -889,7 +913,15 @@
      "grupo": "transmissíveis, maternas, neonatais e nutricionais"
     }
    ],
-   "dalys_fonte": "https://www.healthdata.org/research-analysis/health-by-location/profiles (location_id 172)"
+   "dalys_fonte": "https://www.healthdata.org/research-analysis/health-by-location/profiles (location_id 172)",
+   "contexto_pais": {
+    "rendimento": "UMC",
+    "fundo_global": "elegivel",
+    "texto": "VIH, tuberculose e malária: elegíveis para o 8.º ciclo (2026–2028).",
+    "texto_fr": "VIH, tuberculose et paludisme : éligibles au 8e cycle (2026–2028).",
+    "texto_en": "HIV, tuberculosis and malaria: eligible for the 8th cycle (2026–2028).",
+    "texto_es": "VIH, tuberculosis y malaria: elegibles para el 8.º ciclo (2026–2028)."
+   }
   },
   {
    "nome": "Moçambique",
@@ -1110,7 +1142,15 @@
      "grupo": "transmissíveis, maternas, neonatais e nutricionais"
     }
    ],
-   "dalys_fonte": "https://www.healthdata.org/research-analysis/health-by-location/profiles (location_id 184)"
+   "dalys_fonte": "https://www.healthdata.org/research-analysis/health-by-location/profiles (location_id 184)",
+   "contexto_pais": {
+    "rendimento": "LIC",
+    "fundo_global": "elegivel",
+    "texto": "VIH, tuberculose e malária: elegíveis para o 8.º ciclo (2026–2028).",
+    "texto_fr": "VIH, tuberculose et paludisme : éligibles au 8e cycle (2026–2028).",
+    "texto_en": "HIV, tuberculosis and malaria: eligible for the 8th cycle (2026–2028).",
+    "texto_es": "VIH, tuberculosis y malaria: elegibles para el 8.º ciclo (2026–2028)."
+   }
   },
   {
    "nome": "São Tomé e Príncipe",
@@ -1334,7 +1374,39 @@
      "grupo": "não transmissíveis"
     }
    ],
-   "dalys_fonte": "https://www.healthdata.org/research-analysis/health-by-location/profiles (location_id 215)"
+   "dalys_fonte": "https://www.healthdata.org/research-analysis/health-by-location/profiles (location_id 215)",
+   "contexto_pais": {
+    "rendimento": "LMC",
+    "fundo_global": "elegivel",
+    "texto": "VIH, tuberculose e malária: elegíveis para o 8.º ciclo (2026–2028).",
+    "texto_fr": "VIH, tuberculose et paludisme : éligibles au 8e cycle (2026–2028).",
+    "texto_en": "HIV, tuberculosis and malaria: eligible for the 8th cycle (2026–2028).",
+    "texto_es": "VIH, tuberculosis y malaria: elegibles para el 8.º ciclo (2026–2028)."
+   }
   }
- ]
+ ],
+ "contexto_pais": {
+  "consultado": "2026-12-10",
+  "rendimento_fonte": [
+   {
+    "nome": "Banco Mundial, API de países (classificação do ano fiscal 2027)",
+    "url": "https://api.worldbank.org/v2/country/AGO;CPV;GNB;GNQ;MOZ;STP?format=json"
+   },
+   {
+    "nome": "Banco Mundial, World Bank Country and Lending Groups",
+    "url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups"
+   }
+  ],
+  "rendimento_ano": "AF2027",
+  "fundo_global_fonte": [
+   {
+    "nome": "Fundo Global, Eligibility List 2026 (atualizada a 22 jan. 2026)",
+    "url": "https://archive.theglobalfund.org/media/axqf0p1r/archive_eligible-countries-2026_list_en.pdf"
+   },
+   {
+    "nome": "Fundo Global, GC8 Transition Timelines, abr. 2026",
+    "url": "https://resources.theglobalfund.org/media/hvkncr4j/cr_gc8-transition-timelines_list_en.pdf"
+   }
+  ]
+ }
 }

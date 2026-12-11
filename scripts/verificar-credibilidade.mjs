@@ -1,0 +1,145 @@
+// Verifica as melhorias de credibilidade contra data/ (corre com npm run verificar):
+// campos estado_nivel, dimensoes, instrumento e historico; números da página inicial calculados a partir dos dados
+// (e os filtros para onde levam); matriz país × dimensão coerente com os documentos; etiquetas nas fichas;
+// página «O que falta saber» gerada; fontes, histórico e revisão nos sinais; contexto de cada país; «Como citar».
+// Sem argumento verifica dist/index.html; com um endereço (por ex. o site público) verifica esse endereço.
+import {readFileSync} from 'fs';
+import {resolve} from 'path';
+import {pathToFileURL} from 'url';
+import {chromium} from 'playwright';
+
+const ler = f => JSON.parse(readFileSync('data/' + f, 'utf8'));
+const P = ler('paises.json'), SN = ler('sinais.json'), SY = ler('sistemas.json'), GL = ler('global-local.json'), AT = ler('atores.json'), SITE = ler('site.json');
+const BASE = process.argv[2] || pathToFileURL(resolve('dist/index.html')).href;
+const NIV = ['vigor_publico', 'vigor_sem_texto', 'previsto', 'concluido', 'avaliacao', 'sem_info'];
+const vigorPleno = d => d.estado_nivel === 'vigor_publico' && !d.adocao_por_confirmar;
+const DIMS = ['gov', 'rede', 'qual', 'rh', 'equip', 'transp', 'sil', 'fin', 'reg'];
+
+let n = 0;
+const dif = [];
+function igual(rotulo, visto, esperado) {
+  n++;
+  const a = JSON.stringify(visto), b = JSON.stringify(esperado);
+  if (a !== b) dif.push(`${rotulo}\n    site:  ${a}\n    dados: ${b}`);
+}
+
+// Dados
+const D = P.flatMap(c => [...c.docs.map((d, i) => ({...d, k: c.k, lista: 'd', i})), ...c.acts.map((d, i) => ({...d, k: c.k, lista: 'a', i}))]);
+igual('estado_nivel válido em todos os documentos', D.filter(d => !NIV.includes(d.estado_nivel)).map(d => d.t), []);
+igual('dimensoes válidas em todos os documentos', D.filter(d => !Array.isArray(d.dimensoes) || d.dimensoes.some(x => !DIMS.includes(x))).map(d => d.t), []);
+igual('instrumento válido', D.filter(d => d.instrumento && !['plano_lab', 'lnde'].includes(d.instrumento)).map(d => d.t), []);
+igual('historico em todos os sinais, a terminar na força atual', SN.sinais.filter(s => !Array.isArray(s.historico) || !s.historico.length || s.historico.at(-1).forca !== s.forca || s.historico.some(h => !/^\d{4}-\d{2}-\d{2}$/.test(h.data))).map(s => s.id), []);
+igual('fontes classificadas (primária / independente)', SN.sinais.flatMap(s => [...s.fontes, ...(s.indicios || []).filter(i => i.tipo !== 'inferência')].filter(x => typeof x.primaria !== 'boolean' || typeof x.independente !== 'boolean').map(x => s.id + ' · ' + (x.nome || x.fonte))), []);
+igual('Contexto de cada país em sistemas.json', SY.paises.filter(p => !p.contexto_pais || !['LIC', 'LMC', 'UMC', 'HIC'].includes(p.contexto_pais.rendimento) || !['elegivel', 'transicao', 'nao_elegivel'].includes(p.contexto_pais.fundo_global)).map(p => p.k), []);
+igual('Fontes e data do contexto', [!!SY.contexto_pais?.rendimento_fonte?.[0]?.url, !!SY.contexto_pais?.fundo_global_fonte?.[0]?.url, /^\d{4}-\d{2}-\d{2}$/.test(SY.contexto_pais?.consultado || '')], [true, true, true]);
+const MP = GL.entradas.find(e => e.id === 'maputo-2008');
+igual('Entrada Maputo 2008 (decisão, 2008, fontes da OMS)', MP && [MP.tipo, MP.data.slice(0, 4), MP.fontes.every(f => /who\.int/.test(f.url))], ['decisao', '2008', true]);
+
+const semTexto = d => !d.u || /texto(?: integral)? (?:não|nao) (?:disponível|publicado)|não publicado|texto não disponível/i.test(d.es || '');
+const celula = (k, dm) => { const L = D.filter(d => d.k === k && d.dimensoes.includes(dm)); return L.some(vigorPleno) ? 'cheio' : L.some(d => ['vigor_publico', 'vigor_sem_texto', 'previsto'].includes(d.estado_nivel)) ? 'vazio' : 'nada'; };
+const n1 = new Set(D.filter(d => d.instrumento === 'plano_lab' && vigorPleno(d)).map(d => d.k)).size;
+const n2 = new Set(D.filter(d => d.instrumento === 'lnde').map(d => d.k)).size;
+const n3 = D.filter(semTexto).length;
+
+let browser;
+try { browser = await chromium.launch(); }
+catch { browser = await chromium.launch({channel: 'msedge'}); }
+const page = await browser.newPage({viewport: {width: 1400, height: 950}, reducedMotion: 'reduce'});
+const erros = [];
+page.on('pageerror', e => erros.push(e.message));
+
+// Página inicial: números calculados
+await page.goto(BASE);
+await page.waitForSelector('#i-nums .inum');
+const nums = await page.$$eval('#i-nums .inum', l => l.map(a => [a.dataset.in, a.querySelector('b').firstChild.textContent.trim(), (a.querySelector('b small') || {}).textContent || '', a.getAttribute('href')]));
+igual('Números da página inicial', nums, [
+  ['n1', String(n1), 'de ' + P.length, '#documentos/instrumento/plano_lab/nivel/vigor_publico'],
+  ['n2', String(n2), 'de ' + P.length, '#documentos/instrumento/lnde'],
+  ['n3', String(n3), 'de ' + D.length, '#documentos/texto/nao'],
+  ['n4', '2008', '', '#g-maputo-2008']]);
+igual('Frase por baixo dos números e ligação às lacunas', await page.$eval('.inum-nota', e => [e.querySelector('span').textContent, e.querySelector('a').getAttribute('href')]), ['O registo mede o que é publicamente visível, não o que existe.', '#lacunas']);
+// Cada número leva ao filtro com o número certo de documentos
+const esperadoFiltro = {n1: D.filter(d => d.instrumento === 'plano_lab' && vigorPleno(d)), n2: D.filter(d => d.instrumento === 'lnde'), n3: D.filter(semTexto)};
+for (const [id, , , href] of nums.slice(0, 3)) {
+  await page.goto(BASE + href);
+  await page.waitForSelector('#documentos');
+  igual(`Número ${id} → filtro do Registo`, await page.evaluate(() => [document.body.dataset.view, document.querySelectorAll('#d-lista .ditem').length, document.getElementById('d-ativo').hidden]), ['registo', esperadoFiltro[id].length, false]);
+}
+await page.goto(BASE + '#g-maputo-2008');
+await page.waitForSelector('#g-maputo-2008');
+igual('2008 → entrada Maputo em «Do global ao local»', await page.evaluate(() => !document.getElementById('sp-global').hidden), true);
+
+// Registo: matriz e lista
+await page.goto(BASE + '#documentos');
+await page.waitForSelector('#d-matriz button');
+igual('Sem filtro, a lista de documentos fica fechada', await page.$$eval('#d-lista .ditem', l => l.length), 0);
+const cels = await page.$$eval('#d-matriz button', l => l.map(b => [b.dataset.dm, b.dataset.dp, b.dataset.cel]));
+igual('Matriz coerente com os documentos', cels, DIMS.flatMap(dm => P.map(c => [dm, c.k, celula(c.k, dm)])));
+igual('Nota das dimensões por analisar', await page.$eval('#d-nota', e => e.textContent), `Dimensões atribuídas a partir do resumo de cada documento; ${D.filter(d => !d.dimensoes.length).length} documentos ainda por analisar.`);
+igual('Avaliações fora da matriz e adoção por confirmar visível', [D.filter(d => d.estado_nivel === 'avaliacao').length > 0, D.filter(d => d.adocao_por_confirmar).length], [true, 3]);
+igual('Legenda da matriz', await page.$$eval('#d-leg span', l => l.length), 3);
+for (const [dm, k] of [['rede', 'angola'], ['fin', 'mocambique'], ['reg', 'sao-tome']]) {
+  await page.click(`#d-matriz [data-dm="${dm}"][data-dp="${k}"]`);
+  igual(`Célula ${k} × ${dm} filtra o Registo`, await page.$$eval('#d-lista .ditem', l => l.map(x => x.dataset.dk)), D.filter(d => d.k === k && d.dimensoes.includes(dm)).map(d => d.k));
+  await page.click(`#d-matriz [data-dm="${dm}"][data-dp="${k}"]`);
+}
+for (const nv of NIV) {
+  await page.click(`[data-df="nivel"][data-v="${nv}"]`);
+  igual(`Filtro de estado ${nv}`, await page.$$eval('#d-lista .ditem', l => l.map(x => x.dataset.dn)), D.filter(d => d.estado_nivel === nv).map(() => nv));
+}
+await page.click('[data-df="nivel"][data-v=""]');
+for (const dm of DIMS) {
+  await page.click(`[data-df="dim"][data-v="${dm}"]`);
+  igual(`Filtro de dimensão ${dm}`, await page.$$eval('#d-lista .ditem', l => l.length), D.filter(d => d.dimensoes.includes(dm)).length);
+}
+// Fichas: etiqueta do estado e dimensões em cada documento; contexto do país
+// (a ordem das fichas segue a vigência; a comparação é feita por título)
+for (const c of P) {
+  await page.goto(BASE + '#' + c.k);
+  await page.waitForSelector('#ficha .doc');
+  const vistos = await page.$$eval('#ficha .doc', l => l.map(d => [d.querySelector('h4').firstChild.textContent, d.querySelector('[data-nv]')?.dataset.nv, [...d.querySelectorAll('[data-dim]')].map(x => x.dataset.dim).join(',')]).sort());
+  igual(`Ficha ${c.k}: «adoção por confirmar» visível`, await page.$$eval('#ficha .doc [data-adoc]', l => l.length), [...c.docs, ...c.acts].filter(d => d.adocao_por_confirmar).length);
+  igual(`Ficha ${c.k}: estado e dimensões por documento`, vistos, [...c.docs, ...c.acts].map(d => [d.t, d.estado_nivel, d.dimensoes.join(',')]).sort());
+  const p = SY.paises.find(x => x.k === c.k);
+  igual(`Ficha ${c.k}: contexto do país`, await page.$eval('#ficha .pctx', e => e.textContent.includes('Banco Mundial') && e.textContent.includes('Fundo Global')), true);
+  igual(`Ficha ${c.k}: grupo de rendimento`, await page.$eval('#ficha .pctx', e => e.textContent), `Banco Mundial: ${{LIC: 'rendimento baixo', LMC: 'rendimento médio-baixo', UMC: 'rendimento médio-alto', HIC: 'rendimento elevado'}[p.contexto_pais.rendimento]} (ano fiscal ${SY.contexto_pais.rendimento_ano.slice(2)}) · Fundo Global: ${{elegivel: 'elegível', transicao: 'em transição', nao_elegivel: 'não elegível'}[p.contexto_pais.fundo_global]}`);
+}
+
+// «O que falta saber»
+const LAC = Object.fromEntries(P.map(c => [c.k, 0]));
+for (const d of D) if (['sem_info', 'previsto'].includes(d.estado_nivel)) LAC[d.k]++;
+for (const c of P) for (const dm of DIMS) if (celula(c.k, dm) === 'nada') LAC[c.k]++;
+for (const e of GL.entradas) for (const c of P) if (!e.paises[c.k]?.texto) LAC[c.k]++;
+for (const s of SN.sinais) if (s.incerteza) for (const k of s.paises) if (k in LAC) LAC[k]++;
+await page.goto(BASE + '#lacunas');
+await page.waitForSelector('#l-lista .lpais');
+igual('Página «O que falta saber»: lacunas por país', await page.$$eval('#l-lista .lpais', l => l.map(s => [s.dataset.lp, s.querySelectorAll('li').length])), P.map(c => [c.k, LAC[c.k]]));
+igual('Página «O que falta saber»: total', await page.$eval('#l-count', e => e.textContent), `${Object.values(LAC).reduce((a, b) => a + b, 0)} lacunas nos seis países.`);
+igual('«Escreva-nos» só com contacto definido', await page.$$eval('#l-lista a.lm', l => l.length > 0), !!SITE.contacto);
+igual('Ligação na Metodologia', await page.evaluate(() => [...document.querySelectorAll('#metodologia a')].some(a => a.getAttribute('href') === '#lacunas')), true);
+
+// Sinais: fontes, histórico, revisão, contestação e contexto dos países
+await page.goto(BASE + '#sinais');
+await page.waitForSelector('#s-cards .card');
+for (const s of SN.sinais) {
+  const U = new Map(); for (const x of [...s.fontes, ...(s.indicios || [])]) if ('primaria' in x) U.set(x.url || ('@' + (x.nome || x.fonte)), x);
+  const L = [...U.values()];
+  igual(`Sinal ${s.id}: fontes e independentes`, await page.$eval(`[data-sm="${s.id}"] [data-nf]`, e => [+e.dataset.nf, +e.dataset.ni]), [L.length, L.filter(x => x.independente).length]);
+  igual(`Sinal ${s.id}: histórico`, await page.$eval(`[data-sm="${s.id}"] [data-hist]`, e => (e.textContent.match(/\d{2}\.\d{2}\.\d{4}/g) || []).length), s.historico.length);
+  igual(`Sinal ${s.id}: contexto dos países`, await page.$$eval(`#s-${s.id} .pctx`, l => l.map(e => e.dataset.ctx)), s.paises.filter(k => SY.paises.some(p => p.k === k)));
+  igual(`Sinal ${s.id}: contestação só com contacto`, await page.$$eval(`[data-sm="${s.id}"] a.contest`, l => l.length), SITE.contacto ? 1 : 0);
+}
+igual('Tabela de critérios de força na Metodologia', await page.$$eval('table.crit tr', l => l.length), 3);
+
+// Como citar (rodapé e metodologia), com a data da revisão mais recente
+const rv = [SN.revisto, AT.revisto, SY.revisto, GL.revisto, readFileSync('src/template.html', 'utf8').match(/const REV='(\d{4}-\d{2}-\d{2})'/)[1]].sort().pop();
+const MESL = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const [a, m, d] = rv.split('-');
+const cite = `Fernandes, F. S. (${a}). Registo das políticas de laboratório clínico nos PALOP. Versão de ${+d} de ${MESL[m - 1]} de ${a}. https://filipadesousafernandes-sketch.github.io/registo-lab-palop/.`;
+igual('Como citar (rodapé e metodologia)', await page.evaluate(() => [document.getElementById('f-cite').textContent, document.getElementById('m-cite').textContent]), [cite, cite]);
+igual('Declaração de interesses', await page.evaluate(() => document.querySelector('[data-i18n="h083"]').textContent.includes('O registo não avalia projetos nem organizações, incluindo aqueles em que a autora participa.')), true);
+igual('Erros de JavaScript', erros, []);
+
+await browser.close();
+console.log(`Credibilidade: ${n} verificações, ${dif.length} diferenças`);
+if (dif.length) { console.log(dif.join('\n')); process.exitCode = 1; }

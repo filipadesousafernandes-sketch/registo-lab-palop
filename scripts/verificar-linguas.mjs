@@ -159,7 +159,7 @@ async function textosVisiveis() {
     while (w.nextNode()) {
       const t = w.currentNode, el = t.parentElement, s = t.textContent.replace(/\s+/g, ' ').trim();
       if (!s || !el || el.closest('script,style,small.trad,[hidden]')) continue;
-      if (el.closest('a[href^="http"], .src, .isrc, .fontes, .lr-f, .yfonte, .rsrc, .doc h4, .aa b, .lr-h b, .asum b')) continue;
+      if (el.closest('a[href^="http"], .src, .isrc, .fontes, .lr-f, .yfonte, .rsrc, .doc h4, .ditem h4, .aa b, .lr-h b, .asum b')) continue;
       out.push(s);
     }
     for (const e of document.querySelectorAll('#app [aria-label], #app [title]'))
@@ -216,6 +216,12 @@ for (const l of LS) {
   procura(l, 'Radar', await textosVisiveis());
   await page.click('[data-rf="p"][data-v="sao-tome"]');
   procura(l, 'Radar · país sem itens', await textosVisiveis());
+  await page.goto(BASE + q + '#documentos/texto/nao');
+  await page.waitForSelector('#d-lista .ditem');
+  procura(l, 'Registo · documentos e matriz', await textosVisiveis());
+  await page.goto(BASE + q + '#lacunas');
+  await page.waitForSelector('#l-lista .lpais');
+  procura(l, 'O que falta saber', await textosVisiveis());
   await page.goto(BASE + q + '#global-local');
   await page.waitForSelector('#g-cards .gcard');
   procura(l, 'Do global ao local', await textosVisiveis());

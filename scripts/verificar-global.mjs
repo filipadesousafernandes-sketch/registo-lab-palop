@@ -28,7 +28,7 @@ igual('Seis países em cada entrada', GL.entradas.filter(e => P.some(c => !(c.k 
 igual('Células com texto têm fonte', GL.entradas.flatMap(e => Object.entries(e.paises).filter(([, x]) => x.texto && !(x.fonte || []).length).map(([k]) => e.id + ' · ' + k)), []);
 igual('Sinais relacionados existem', GL.entradas.flatMap(e => e.sinais.filter(s => !SN.sinais.some(x => x.id === s)).map(s => e.id + ' · ' + s)), []);
 igual('Sem pontos «por verificar» nem notas para a autora', JSON.stringify(GL).match(/por verificar|Nota para a autora/gi), null);
-igual('Proposta de incerteza fica fora de sinais.json (campos opcionais vazios)', SN.sinais.filter(s => 'incerteza' in s || 'mudaria_leitura' in s).map(s => s.id), []);
+igual('Incerteza aprovada: campos com as quatro línguas', SN.sinais.filter(s => s.incerteza && ['fr', 'en', 'es'].some(l => !s['incerteza_' + l])).map(s => s.id), []);
 
 let browser;
 try { browser = await chromium.launch(); }
@@ -68,7 +68,8 @@ for (const s of SN.sinais) {
   igual(`Sinal ${s.id}: «Ligado a»`, await page.$eval('#s-' + s.id, el => { const p = el.querySelector('.glig'); return p ? [p.textContent.split(':')[0], [...p.querySelectorAll('a')].map(a => a.getAttribute('href'))] : null; }),
     esp.length ? ['Ligado a', esp.map(e => '#g-' + e.id)] : null);
 }
-igual('Sem campos de incerteza, os blocos não aparecem', await page.$$eval('#s-cards .blk h4', l => l.map(h => h.textContent).filter(t => /ainda não se sabe|mudaria esta leitura/.test(t))), []);
+igual('Blocos de incerteza só quando os campos têm texto', await page.$$eval('#s-cards .card', l => l.map(c => [c.id.slice(2), [...c.querySelectorAll('.blk h4')].filter(h => /ainda não se sabe|mudaria esta leitura/.test(h.textContent)).length])),
+  SN.sinais.map(s => [s.id, (s.incerteza ? 1 : 0) + (s.mudaria_leitura ? 1 : 0)]));
 
 // Âncora #g-<id> e metodologia
 await page.goto(BASE + '#g-g7');

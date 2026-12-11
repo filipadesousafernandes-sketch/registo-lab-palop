@@ -1,5 +1,5 @@
 {
-  "revisto": "2026-12-08",
+  "revisto": "2026-12-10",
   "nota": "Decisões tomadas fora dos países e propostas de reforma com ponto de ligação ao laboratório clínico. Cada célula descreve o que existe publicamente no país; a ligação é de leitura, não de causa.",
   "nota_fr": "Décisions prises hors des pays et propositions de réforme ayant un point de liaison avec le laboratoire clinique. Chaque cellule décrit ce qui existe publiquement dans le pays ; le lien relève de la lecture, non de la causalité.",
   "nota_en": "Decisions taken outside the countries and reform proposals with a point of connection to the clinical laboratory. Each cell describes what is publicly available in the country; the link is one of reading, not of cause.",
@@ -598,6 +598,131 @@
       "sinais": [
         "mz-financiamento",
         "gb-politica-sem-orcamento"
+      ]
+    },
+    {
+      "id": "maputo-2008",
+      "tipo": "decisao",
+      "data": "2008-09-02",
+      "titulo": "Declaração de Maputo e resolução AFR/RC58/R2: políticas e planos nacionais de laboratório",
+      "titulo_fr": "Déclaration de Maputo et résolution AFR/RC58/R2 : politiques et plans nationaux de laboratoire",
+      "titulo_en": "Maputo Declaration and resolution AFR/RC58/R2: national laboratory policies and plans",
+      "titulo_es": "Declaración de Maputo y resolución AFR/RC58/R2: políticas y planes nacionales de laboratorio",
+      "quem_quando": "«The Maputo Declaration on Strengthening of Laboratory Systems», reunião de consenso de governos, agências multilaterais, parceiros, associações profissionais e instituições académicas (Maputo, 22–24 de janeiro de 2008; publicada pela OMS). Comité Regional da OMS para a África, resolução AFR/RC58/R2 «Strengthening public health laboratories in the WHO African Region: a critical need for disease control» (58.ª sessão, Yaoundé, adotada a 2 de setembro de 2008).",
+      "quem_quando_fr": "« The Maputo Declaration on Strengthening of Laboratory Systems », réunion de consensus de gouvernements, d’agences multilatérales, de partenaires, d’associations professionnelles et d’institutions universitaires (Maputo, 22–24 janvier 2008 ; publiée par l’OMS). Comité régional de l’OMS pour l’Afrique, résolution AFR/RC58/R2 « Strengthening public health laboratories in the WHO African Region: a critical need for disease control » (58e session, Yaoundé, adoptée le 2 septembre 2008).",
+      "quem_quando_en": "“The Maputo Declaration on Strengthening of Laboratory Systems”, consensus meeting of governments, multilateral agencies, partners, professional associations and academic institutions (Maputo, 22–24 January 2008; published by WHO). WHO Regional Committee for Africa, resolution AFR/RC58/R2 “Strengthening public health laboratories in the WHO African Region: a critical need for disease control” (58th session, Yaoundé, adopted on 2 September 2008).",
+      "quem_quando_es": "«The Maputo Declaration on Strengthening of Laboratory Systems», reunión de consenso de gobiernos, agencias multilaterales, socios, asociaciones profesionales e instituciones académicas (Maputo, 22–24 de enero de 2008; publicada por la OMS). Comité Regional de la OMS para África, resolución AFR/RC58/R2 «Strengthening public health laboratories in the WHO African Region: a critical need for disease control» (58.ª sesión, Yaundé, adoptada el 2 de septiembre de 2008).",
+      "decidido": "A Declaração de Maputo apela aos governos para desenvolverem uma política nacional de laboratório, integrada no plano nacional de desenvolvimento sanitário, que oriente a execução de um plano estratégico nacional de laboratório, e para criarem um departamento de sistemas laboratoriais no Ministério da Saúde. A resolução AFR/RC58/R2 insta os Estados-Membros a desenvolver ou reforçar políticas nacionais de laboratório abrangentes, a assegurar o financiamento dos serviços de laboratório de saúde pública com recursos do orçamento do Estado e a elaborar planos para equipar e dotar de pessoal os laboratórios nacionais de referência e os laboratórios clínicos.",
+      "decidido_fr": "La Déclaration de Maputo appelle les gouvernements à élaborer une politique nationale de laboratoire, intégrée au plan national de développement sanitaire, qui guide la mise en œuvre d’un plan stratégique national de laboratoire, et à créer un département des systèmes de laboratoire au sein du ministère de la Santé. La résolution AFR/RC58/R2 exhorte les États Membres à élaborer ou renforcer des politiques nationales de laboratoire complètes, à assurer le financement des services de laboratoire de santé publique sur les ressources du budget de l’État et à élaborer des plans pour équiper et doter en personnel les laboratoires nationaux de référence et les laboratoires cliniques.",
+      "decidido_en": "The Maputo Declaration calls on governments to develop a national laboratory policy, within the national health development plan, to guide the implementation of a national strategic laboratory plan, and to establish a department of laboratory systems within the Ministry of Health. Resolution AFR/RC58/R2 urges Member States to develop or strengthen comprehensive national laboratory policies, to ensure funding for public health laboratory services from government budgetary resources, and to develop plans to fully equip and staff national public health reference and clinical laboratories.",
+      "decidido_es": "La Declaración de Maputo pide a los gobiernos que elaboren una política nacional de laboratorio, integrada en el plan nacional de desarrollo sanitario, que oriente la ejecución de un plan estratégico nacional de laboratorio, y que creen un departamento de sistemas de laboratorio en el Ministerio de Salud. La resolución AFR/RC58/R2 insta a los Estados Miembros a elaborar o reforzar políticas nacionales de laboratorio integrales, a asegurar la financiación de los servicios de laboratorio de salud pública con recursos del presupuesto del Estado y a elaborar planes para equipar y dotar de personal a los laboratorios nacionales de referencia y a los laboratorios clínicos.",
+      "ligacao_lab": "Pede diretamente políticas e planos estratégicos nacionais de laboratório, financiados pelo orçamento do Estado: é o pedido de partida dos instrumentos que o Registo acompanha.",
+      "ligacao_lab_fr": "Demande directement des politiques et des plans stratégiques nationaux de laboratoire, financés par le budget de l’État : c’est la demande de départ des instruments que suit le Registre.",
+      "ligacao_lab_en": "It directly calls for national laboratory policies and strategic plans, funded from the State budget: it is the starting request behind the instruments the Register follows.",
+      "ligacao_lab_es": "Pide directamente políticas y planes estratégicos nacionales de laboratorio, financiados por el presupuesto del Estado: es la petición de partida de los instrumentos que sigue el Registro.",
+      "fontes": [
+        {
+          "nome": "OMS, The Maputo Declaration on Strengthening of Laboratory Systems (24 jan. 2008)",
+          "url": "https://www.who.int/publications/m/item/the-maputo-declaration-on-strengthening-of-laboratory-systems"
+        },
+        {
+          "nome": "OMS, texto da Declaração de Maputo (PDF)",
+          "url": "https://cdn.who.int/media/docs/default-source/inaugural-who-partners-forum/lab-system-strengthening-maputo-declaration-200850aaec2a-1644-4209-801a-cb477d270e2e.pdf?sfvrsn=9d2694f0_1&download=true"
+        },
+        {
+          "nome": "OMS/AFRO, AFR/RC58/20, relatório final do Comité Regional (resolução AFR/RC58/R2, pp. 11–12)",
+          "url": "https://afro.who.int/sites/default/files/sessions/final-reports/AFR-RC58-20_-_Final_Report.pdf"
+        }
+      ],
+      "paises": {
+        "angola": {
+          "texto": "PEN-LAB 2024–2028 em atualização e validação (2024); versão final não disponível em acesso público.",
+          "texto_fr": "PEN-LAB 2024–2028 en cours de mise à jour et de validation (2024) ; version finale non disponible en libre accès.",
+          "texto_en": "PEN-LAB 2024–2028 being updated and validated (2024); final version not publicly available.",
+          "texto_es": "PEN-LAB 2024–2028 en actualización y validación (2024); versión final no disponible en acceso público.",
+          "fonte": [
+            {
+              "nome": "REDISSE Angola, fev. 2024",
+              "url": "https://redisseangola.ao/pt/noticias/Encontro-Preliminar-do-Grupo-Tecnico-e-Partes-Interessadas-para-Analise-do-PEN-LAB---2024-2028"
+            }
+          ]
+        },
+        "cabo-verde": {
+          "texto": "Plano estratégico e POP da Rede Nacional de Laboratório previstos no plano de segurança sanitária; atividade registada como não iniciada.",
+          "texto_fr": "Plan stratégique et POS du Réseau national de laboratoire prévus dans le plan de sécurité sanitaire ; activité enregistrée comme non commencée.",
+          "texto_en": "Strategic plan and SOPs of the National Laboratory Network foreseen in the health security plan; activity recorded as not started.",
+          "texto_es": "Plan estratégico y PNT de la Red Nacional de Laboratorio previstos en el plan de seguridad sanitaria; actividad registrada como no iniciada.",
+          "fonte": [
+            {
+              "nome": "INSP Cabo Verde, PNASS 2022–2026",
+              "url": "https://insp.gov.cv/wp-content/uploads/2024/02/PNASS_PT_12-10_FINAL.cleaned.pdf"
+            },
+            {
+              "nome": "OMS, registo REMAP",
+              "url": "https://extranet.who.int/sph/naphs-health-security-activity-cabo-verde-detect-35"
+            }
+          ]
+        },
+        "guine-bissau": {
+          "texto": "Plano Estratégico da Rede de Laboratórios de Saúde 2023–2028 previsto no PNDS III; texto não disponível em acesso público.",
+          "texto_fr": "Plan stratégique du réseau de laboratoires de santé 2023–2028 prévu dans le PNDS III ; texte non disponible en libre accès.",
+          "texto_en": "Strategic Plan for the Health Laboratory Network 2023–2028 foreseen in PNDS III; text not publicly available.",
+          "texto_es": "Plan Estratégico de la Red de Laboratorios de Salud 2023–2028 previsto en el PNDS III; texto no disponible en acceso público.",
+          "fonte": [
+            {
+              "nome": "PNDS III 2023–2028, pp. 63–64",
+              "url": "https://convencaocidada.gw/assets/docs/anexos/a3849c8d-1055-4615-938f-6df2b7eb98f8_Plano_Nacional_de_Desenvolvimento_Sanit%C3%A1rio_(PNDS_III)__2023-2028.pdf"
+            }
+          ]
+        },
+        "guine-equatorial": {
+          "texto": "Política Nacional de Laboratórios elaborada em atelier (maio de 2024) e reportada como aprovada num inquérito regional de 2025; textos não disponíveis em acesso público.",
+          "texto_fr": "Politique nationale des laboratoires élaborée lors d’un atelier (mai 2024) et déclarée comme approuvée dans une enquête régionale de 2025 ; textes non disponibles en libre accès.",
+          "texto_en": "National Laboratory Policy drafted at a workshop (May 2024) and reported as approved in a 2025 regional survey; texts not publicly available.",
+          "texto_es": "Política Nacional de Laboratorios elaborada en un taller (mayo de 2024) y notificada como aprobada en una encuesta regional de 2025; textos no disponibles en acceso público.",
+          "fonte": [
+            {
+              "nome": "Guinea Ecuatorial Press (notícia)",
+              "url": "https://www.guineaecuatorialpress.com/noticias/clausura_del_taller_de_elaboracion_de_la_politica_nacional_de_laboratorios"
+            },
+            {
+              "nome": "OMS/AFRO, AFR/RC76/INF.DOC/3",
+              "url": "https://www.afro.who.int/sites/default/files/2026-06/AFR-RC76-INF-DOC-3%20Progress%20report%20on%20the%20Regional%20strategy%20on%20diagnostic%20and%20laboratory%20services%20and%20systems%202023-2032.pdf"
+            }
+          ]
+        },
+        "mocambique": {
+          "texto": "Estratégia laboratorial 2026–2035 anunciada em março de 2026, com base no mapeamento de 511 laboratórios; texto não disponível em acesso público.",
+          "texto_fr": "Stratégie de laboratoire 2026–2035 annoncée en mars 2026, fondée sur la cartographie de 511 laboratoires ; texte non disponible en libre accès.",
+          "texto_en": "Laboratory strategy 2026–2035 announced in March 2026, based on the mapping of 511 laboratories; text not publicly available.",
+          "texto_es": "Estrategia de laboratorio 2026–2035 anunciada en marzo de 2026, basada en el mapeo de 511 laboratorios; texto no disponible en acceso público.",
+          "fonte": [
+            {
+              "nome": "ASLM, mar. 2026",
+              "url": "https://aslm.org/mapping-diagnostics-for-impact-how-african-countriesare-using-gis-to-strengthen-laboratory-systems/"
+            }
+          ]
+        },
+        "sao-tome": {
+          "texto": "Último plano identificado: PENLAB 2016–2018; sem sucessor público identificado.",
+          "texto_fr": "Dernier plan identifié : PENLAB 2016–2018 ; aucun successeur public identifié.",
+          "texto_en": "Last plan identified: PENLAB 2016–2018; no public successor identified.",
+          "texto_es": "Último plan identificado: PENLAB 2016–2018; sin sucesor público identificado.",
+          "fonte": [
+            {
+              "nome": "OMS, Avaliação Externa Conjunta 2019",
+              "url": "https://extranet.who.int/sph/sites/default/files/document-library/document/JEE%20Report%20Sao%20Tome%20and%20Principe%202019.pdf"
+            }
+          ]
+        }
+      },
+      "sinais": [
+        "ao-atualizacao",
+        "cv-seguranca-sanitaria",
+        "gb-politica-sem-orcamento",
+        "ge-entrada-agenda",
+        "mz-estrategia-2035",
+        "stp-estrategia-integrada"
       ]
     }
   ]

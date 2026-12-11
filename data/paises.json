@@ -12,6 +12,13 @@
         "es_fr": "Validé en novembre 2023 ; approbation ministérielle non confirmée",
         "es_en": "Validated in November 2023; ministerial approval not confirmed",
         "es_es": "Validado en noviembre de 2023; aprobación ministerial no confirmada",
+        "estado_nivel": "vigor_publico",
+        "adocao_por_confirmar": true,
+        "dimensoes": [
+          "rede",
+          "qual",
+          "equip"
+        ],
         "lab": "Baciloscopia e GeneXpert; expansão dos laboratórios com baciloscopia de 167 para 247 até 2027; laboratório de referência no INIS; participação irregular no controlo externo da qualidade.",
         "lab_fr": "Bacilloscopie et GeneXpert ; extension des laboratoires pratiquant la bacilloscopie de 167 à 247 d’ici 2027 ; laboratoire de référence à l’INIS ; participation irrégulière à l’évaluation externe de la qualité.",
         "lab_en": "Sputum smear microscopy and GeneXpert; expansion of laboratories performing smear microscopy from 167 to 247 by 2027; reference laboratory at INIS; irregular participation in external quality assessment.",
@@ -32,6 +39,10 @@
         "es_fr": "En vigueur",
         "es_en": "In force",
         "es_es": "En vigor",
+        "estado_nivel": "vigor_publico",
+        "dimensoes": [
+          "qual"
+        ],
         "lab": "Meta de diagnosticar 75% das pessoas com VIH até 2026; testagem de VIH, hepatites B e C e sífilis em todos os serviços transfusionais; controlo de qualidade interno e externo de testes rápidos; laboratórios de virologia molecular.",
         "lab_fr": "Objectif de diagnostiquer 75 % des personnes vivant avec le VIH d’ici 2026 ; dépistage du VIH, des hépatites B et C et de la syphilis dans tous les services transfusionnels ; contrôle de qualité interne et externe des tests rapides ; laboratoires de virologie moléculaire.",
         "lab_en": "Target of diagnosing 75% of people with HIV by 2026; testing for HIV, hepatitis B and C and syphilis in all blood transfusion services; internal and external quality control of rapid tests; molecular virology laboratories.",
@@ -49,6 +60,10 @@
         "es_fr": "Période achevée ; texte intégral non disponible ; nouveau plan en cours d’élaboration (prévu pour 2026)",
         "es_en": "Period ended; full text not available; new plan being drafted (expected in 2026)",
         "es_es": "Período concluido; texto íntegro no disponible; nuevo plan en elaboración (previsto para 2026)",
+        "estado_nivel": "concluido",
+        "dimensoes": [
+          "equip"
+        ],
         "lab": "Meta de diagnosticar 100% dos casos suspeitos até 2025; necessidades de testes de diagnóstico rápido quantificadas.",
         "lab_fr": "Objectif de diagnostiquer 100 % des cas suspects d’ici 2025 ; besoins en tests de diagnostic rapide quantifiés.",
         "lab_en": "Target of diagnosing 100% of suspected cases by 2025; rapid diagnostic test needs quantified.",
@@ -66,6 +81,8 @@
         "es_fr": "Période achevée",
         "es_en": "Period ended",
         "es_es": "Período concluido",
+        "estado_nivel": "concluido",
+        "dimensoes": [],
         "lab": null,
         "u": "https://espen.afro.who.int/tools-resources/documents/angola-ntd-master-plan-2021-2025-pt",
         "f": "OMS/AFRO, ESPEN"
@@ -80,6 +97,8 @@
         "es_fr": "En préparation ; mission technique de l’OMS commencée le 17 novembre 2025",
         "es_en": "In preparation; WHO technical mission started on 17 November 2025",
         "es_es": "En preparación; misión técnica de la OMS iniciada el 17 de noviembre de 2025",
+        "estado_nivel": "previsto",
+        "dimensoes": [],
         "lab": null,
         "u": "https://onehealthtrust.org/news-media/blog/the-who-mission-trip-to-angola-for-a-national-action-plan-on-amr/",
         "f": "One Health Trust; OMS/AFRO",
@@ -141,6 +160,12 @@
         "es_fr": "En cours de mise à jour et de validation (2024) ; version finale non disponible en libre accès",
         "es_en": "Being updated and validated (2024); final version not publicly available",
         "es_es": "En actualización y validación (2024); versión final no disponible en acceso público",
+        "estado_nivel": "previsto",
+        "dimensoes": [
+          "gov",
+          "rede"
+        ],
+        "instrumento": "plano_lab",
         "am": "Rede nacional de laboratórios, abordagem Uma Só Saúde; alinhado com o projeto do PNDS sobre a rede nacional de laboratórios",
         "am_fr": "Réseau national de laboratoires, approche Une seule santé ; aligné sur le projet du PNDS relatif au réseau national de laboratoires",
         "am_en": "National laboratory network, One Health approach; aligned with the PNDS project on the national laboratory network",
@@ -163,6 +188,11 @@
         "es_fr": "Période achevée",
         "es_en": "Period ended",
         "es_es": "Período concluido",
+        "estado_nivel": "concluido",
+        "dimensoes": [
+          "gov",
+          "rede"
+        ],
         "am": "Geral; inclui projeto de gestão e desenvolvimento da rede nacional de laboratórios",
         "am_fr": "Général ; comprend un projet de gestion et de développement du réseau national de laboratoires",
         "am_en": "General; includes a project for the management and development of the national laboratory network",
@@ -187,6 +217,11 @@
         "es_fr": "Signé le 19 mars 2026 ; texte intégral non publié",
         "es_en": "Signed on 19 March 2026; full text not published",
         "es_es": "Firmado el 19 de marzo de 2026; texto íntegro no publicado",
+        "estado_nivel": "vigor_sem_texto",
+        "dimensoes": [
+          "fin",
+          "equip"
+        ],
         "am": "121 milhões USD (71 milhões dos EUA e 50 milhões de Angola); 30% da contrapartida angolana para laboratório e produtos de saúde; 5 milhões USD para capacidade laboratorial em zonas remotas",
         "am_fr": "121 millions USD (71 millions des États-Unis et 50 millions de l’Angola) ; 30 % de la contrepartie angolaise pour le laboratoire et les produits de santé ; 5 millions USD pour la capacité de laboratoire dans les zones reculées",
         "am_en": "USD 121 million (71 million from the US and 50 million from Angola); 30% of the Angolan counterpart funding for laboratory and health products; USD 5 million for laboratory capacity in remote areas",
@@ -211,6 +246,8 @@
         "es_fr": "En vigueur",
         "es_en": "In force",
         "es_es": "En vigor",
+        "estado_nivel": "vigor_publico",
+        "dimensoes": [],
         "lab": "Elaborado com participação da Rede Nacional de Laboratório e do Laboratório Nacional de Referência.",
         "lab_fr": "Élaboré avec la participation du Réseau national de laboratoire et du Laboratoire national de référence.",
         "lab_en": "Drafted with the participation of the National Laboratory Network and the National Reference Laboratory.",
@@ -228,6 +265,8 @@
         "es_fr": "En vigueur",
         "es_en": "In force",
         "es_es": "En vigor",
+        "estado_nivel": "vigor_publico",
+        "dimensoes": [],
         "lab": null,
         "u": "https://extranet.who.int/cpcd/sites/default/files/public_file_repository/CPV_Cape-Verde_Plan-Estrategico-Nacional_contra-SIDA_2022-2026.pdf",
         "f": "OMS, base CPCD"
@@ -245,6 +284,8 @@
         "es_fr": "En vigueur ; validé en novembre 2022 et publié sur le site de l’INSP en août 2026",
         "es_en": "In force; validated in November 2022 and published on the INSP website in August 2026",
         "es_es": "En vigor; validado en noviembre de 2022 y publicado en el sitio del INSP en agosto de 2026",
+        "estado_nivel": "vigor_publico",
+        "dimensoes": [],
         "lab": null,
         "u": "https://insp.gov.cv/wp-content/uploads/2026/08/Plano_estrategico-OH_Cabo_Verde_10nov22_pos_validacao_30nov22_Final.pdf",
         "f": "INSP Cabo Verde",
@@ -297,6 +338,11 @@
         "es_fr": "Approuvé ; coordination de l’INSP",
         "es_en": "Approved; coordinated by INSP",
         "es_es": "Aprobado; coordinación del INSP",
+        "estado_nivel": "vigor_publico",
+        "dimensoes": [
+          "rede",
+          "fin"
+        ],
         "am": "Custo total de 26,3 milhões USD, dos quais 42,5% para o Sistema Nacional de Laboratório; área de rede nacional de diagnóstico",
         "am_fr": "Coût total de 26,3 millions USD, dont 42,5 % pour le Système national de laboratoire ; domaine du réseau national de diagnostic",
         "am_en": "Total cost of USD 26.3 million, of which 42.5% for the National Laboratory System; national diagnostic network area",
@@ -326,6 +372,13 @@
         "es_fr": "Enregistrée comme non commencée ; coût estimé à 21 947 USD, avec une assistance technique internationale prévue (valeurs à reconfirmer)",
         "es_en": "Recorded as not started; estimated cost of USD 21,947, with international technical assistance foreseen (figures to be reconfirmed)",
         "es_es": "Registrada como no iniciada; coste estimado de 21 947 USD, con previsión de asistencia técnica internacional (valores por reconfirmar)",
+        "estado_nivel": "previsto",
+        "dimensoes": [
+          "gov",
+          "rede",
+          "qual"
+        ],
+        "instrumento": "plano_lab",
         "am": "Rede nacional, abordagem Uma Só Saúde",
         "am_fr": "Réseau national, approche Une seule santé",
         "am_en": "National network, One Health approach",
@@ -350,6 +403,8 @@
         "es_fr": "Publiée au Bulletin officiel",
         "es_en": "Published in the Official Gazette",
         "es_es": "Publicado en el Boletín Oficial",
+        "estado_nivel": "vigor_publico",
+        "dimensoes": [],
         "am": "Rede Nacional de Serviços de Saúde; conteúdo laboratorial por analisar",
         "am_fr": "Réseau national des services de santé ; contenu de laboratoire à analyser",
         "am_en": "National Health Services Network; laboratory content not yet analysed",
@@ -371,6 +426,11 @@
         "es_fr": "Publiée",
         "es_en": "Published",
         "es_es": "Publicada",
+        "estado_nivel": "avaliacao",
+        "dimensoes": [
+          "gov",
+          "rede"
+        ],
         "am": "Recomenda implementar o plano estratégico e os procedimentos da Rede Nacional de Laboratórios e criar um laboratório de referência para RAM",
         "am_fr": "Recommande de mettre en œuvre le plan stratégique et les procédures du Réseau national de laboratoires et de créer un laboratoire de référence pour la RAM",
         "am_en": "Recommends implementing the strategic plan and procedures of the National Laboratory Network and creating a reference laboratory for AMR",
@@ -400,6 +460,11 @@
         "es_fr": "Période achevée",
         "es_en": "Period ended",
         "es_es": "Período concluido",
+        "estado_nivel": "concluido",
+        "dimensoes": [
+          "gov",
+          "rede"
+        ],
         "am": "Recomendava a implementação da Rede Nacional de Laboratórios e do Laboratório Nacional de Saúde Pública",
         "am_fr": "Recommandait la mise en œuvre du Réseau national de laboratoires et du Laboratoire national de santé publique",
         "am_en": "Recommended implementing the National Laboratory Network and the National Public Health Laboratory",
@@ -422,6 +487,11 @@
         "es_fr": "En vigueur",
         "es_en": "In force",
         "es_es": "En vigor",
+        "estado_nivel": "vigor_publico",
+        "dimensoes": [
+          "equip",
+          "transp"
+        ],
         "lab": "38 GeneXpert (VIH/TB) e 2 COBAS; 9 441 cargas virais em 2022 para cerca de 21 000 pessoas em TARV; ruturas de reagentes de PCR, carga viral e CD4; transporte de amostras difícil fora de Bissau.",
         "lab_fr": "38 GeneXpert (VIH/TB) et 2 COBAS ; 9 441 charges virales en 2022 pour environ 21 000 personnes sous TAR ; ruptures de réactifs de PCR, de charge virale et de CD4 ; transport des échantillons difficile hors de Bissau.",
         "lab_en": "38 GeneXpert (HIV/TB) and 2 COBAS; 9,441 viral loads in 2022 for about 21,000 people on ART; stock-outs of PCR, viral load and CD4 reagents; difficult specimen transport outside Bissau.",
@@ -439,6 +509,10 @@
         "es_fr": "En vigueur",
         "es_en": "In force",
         "es_es": "En vigor",
+        "estado_nivel": "vigor_publico",
+        "dimensoes": [
+          "equip"
+        ],
         "lab": "Prevê aquisição de testes de VIH, sífilis, duais e de VHB e revisão dos algoritmos de testagem; refere ruturas de reagentes e cartuchos de PCR.",
         "lab_fr": "Prévoit l’acquisition de tests VIH, syphilis, duo et VHB et la révision des algorithmes de dépistage ; mentionne des ruptures de réactifs et de cartouches de PCR.",
         "lab_en": "Foresees procurement of HIV, syphilis, dual and HBV tests and revision of testing algorithms; reports stock-outs of PCR reagents and cartridges.",
@@ -456,6 +530,11 @@
         "es_fr": "En vigueur ; se termine en 2026 (le fichier de la base CPCD porte le nom 2022–2026)",
         "es_en": "In force; ends in 2026 (the file in the CPCD database is named 2022–2026)",
         "es_es": "En vigor; termina en 2026 (el archivo de la base CPCD lleva el nombre 2022–2026)",
+        "estado_nivel": "vigor_publico",
+        "dimensoes": [
+          "equip",
+          "rede"
+        ],
         "lab": "38 GeneXpert utilizados a cerca de 16% da capacidade; rede de 26 laboratórios de microscopia; cultura irregular no LNR-TB por limitações de biossegurança.",
         "lab_fr": "38 GeneXpert utilisés à environ 16 % de leur capacité ; réseau de 26 laboratoires de microscopie ; culture irrégulière au LNR-TB en raison de limites de biosécurité.",
         "lab_en": "38 GeneXpert used at about 16% of capacity; network of 26 microscopy laboratories; irregular culture at the NRL-TB due to biosafety limitations.",
@@ -473,6 +552,9 @@
         "es_fr": "Publié dans la collection MESA ; adoption et budgétisation à confirmer (succède au plan 2023–2027 en cours de mise en œuvre)",
         "es_en": "Published in the MESA collection; adoption and budgeting to be confirmed (succeeds the 2023–2027 plan under implementation)",
         "es_es": "Publicado en la colección MESA; adopción y presupuestación por confirmar (sucede al plan 2023–2027 en implementación)",
+        "estado_nivel": "vigor_publico",
+        "adocao_por_confirmar": true,
+        "dimensoes": [],
         "lab": "Eixo de diagnóstico biológico e tratamento precoce.",
         "lab_fr": "Axe diagnostic biologique et traitement précoce.",
         "lab_en": "Biological diagnosis and early treatment axis.",
@@ -490,6 +572,11 @@
         "es_fr": "En vigueur",
         "es_en": "In force",
         "es_es": "En vigor",
+        "estado_nivel": "vigor_publico",
+        "dimensoes": [
+          "gov",
+          "rede"
+        ],
         "lab": "Prevê criar e legalizar uma rede de laboratórios, testes de sensibilidade nos laboratórios sentinela, capacidade de vigilância genómica no laboratório de referência e adesão ao GLASS.",
         "lab_fr": "Prévoit de créer et d’officialiser un réseau de laboratoires, des tests de sensibilité dans les laboratoires sentinelles, une capacité de surveillance génomique au laboratoire de référence et l’adhésion à GLASS.",
         "lab_en": "Foresees creating and formalising a laboratory network, susceptibility testing in sentinel laboratories, genomic surveillance capacity at the reference laboratory and enrolment in GLASS.",
@@ -515,6 +602,12 @@
         "es_fr": "En vigueur",
         "es_en": "In force",
         "es_es": "En vigor",
+        "estado_nivel": "vigor_publico",
+        "dimensoes": [
+          "rh",
+          "equip",
+          "sil"
+        ],
         "lab": "Prevê formação, equipamento e reagentes para a rede de laboratórios, um laboratório móvel e uma plataforma digital de ligação à vigilância.",
         "lab_fr": "Prévoit formation, équipement et réactifs pour le réseau de laboratoires, un laboratoire mobile et une plateforme numérique de liaison avec la surveillance.",
         "lab_en": "Foresees training, equipment and reagents for the laboratory network, a mobile laboratory and a digital platform linking to surveillance.",
@@ -540,6 +633,8 @@
         "es_fr": "Mentionnée dans le PNDS III ; texte non disponible en libre accès",
         "es_en": "Referred to in PNDS III; text not publicly available",
         "es_es": "Mencionada en el PNDS III; texto no disponible en acceso público",
+        "estado_nivel": "vigor_sem_texto",
+        "dimensoes": [],
         "lab": "Triagem laboratorial das dádivas de sangue.",
         "lab_fr": "Dépistage en laboratoire des dons de sang.",
         "lab_en": "Laboratory screening of blood donations.",
@@ -557,6 +652,8 @@
         "es_fr": "Adoptée",
         "es_en": "Adopted",
         "es_es": "Adoptada",
+        "estado_nivel": "vigor_publico",
+        "dimensoes": [],
         "lab": "Diagnóstico parasitológico por TDR e microscopia.",
         "lab_fr": "Diagnostic parasitologique par TDR et microscopie.",
         "lab_en": "Parasitological diagnosis by RDT and microscopy.",
@@ -613,6 +710,12 @@
         "es_fr": "Prévu comme produit attendu du PNDS III (p. 63, section 3.1.5) ; texte non disponible en libre accès",
         "es_en": "Foreseen as an expected output of PNDS III (p. 63, section 3.1.5); text not publicly available",
         "es_es": "Previsto como producto esperado del PNDS III (p. 63, sección 3.1.5); texto no disponible en acceso público",
+        "estado_nivel": "previsto",
+        "dimensoes": [
+          "gov",
+          "rede"
+        ],
+        "instrumento": "plano_lab",
         "am": "Rede de laboratórios de saúde; inclusão do diagnóstico clínico por confirmar",
         "am_fr": "Réseau de laboratoires de santé ; inclusion du diagnostic clinique à confirmer",
         "am_en": "Health laboratory network; inclusion of clinical diagnostics to be confirmed",
@@ -635,6 +738,11 @@
         "es_fr": "Version finale de juin 2023 ; approuvé par le décret n° 31/2024",
         "es_en": "Final version of June 2023; approved by Decree No. 31/2024",
         "es_es": "Versión final de junio de 2023; aprobado por el Decreto n.º 31/2024",
+        "estado_nivel": "vigor_publico",
+        "dimensoes": [
+          "gov",
+          "rede"
+        ],
         "am": "Geral; secção 3.10 «Rede de laboratórios» (pp. 53–54)",
         "am_fr": "Général ; section 3.10 « Réseau de laboratoires » (pp. 53–54)",
         "am_en": "General; section 3.10 “Laboratory network” (pp. 53–54)",
@@ -656,6 +764,11 @@
         "es_fr": "Publiée",
         "es_en": "Published",
         "es_es": "Publicada",
+        "estado_nivel": "avaliacao",
+        "dimensoes": [
+          "fin",
+          "equip"
+        ],
         "am": "Inclui recomendações sobre financiamento e aquisição de equipamento laboratorial",
         "am_fr": "Comprend des recommandations sur le financement et l’acquisition d’équipements de laboratoire",
         "am_en": "Includes recommendations on financing and procurement of laboratory equipment",
@@ -689,6 +802,10 @@
         "es_fr": "Mentionné par l’UNICEF (programme de pays 2024–2028) ; texte non disponible",
         "es_en": "Referred to by UNICEF (country programme 2024–2028); text not available",
         "es_es": "Mencionado por UNICEF (programa de país 2024–2028); texto no disponible",
+        "estado_nivel": "sem_info",
+        "dimensoes": [
+          "rede"
+        ],
         "lab": "Descentralização de CD4 e TB-LAM e introdução prevista da carga viral, segundo o MINSABS.",
         "lab_fr": "Décentralisation des CD4 et du TB-LAM et introduction prévue de la charge virale, selon le MINSABS.",
         "lab_en": "Decentralisation of CD4 and TB-LAM and planned introduction of viral load testing, according to MINSABS.",
@@ -706,6 +823,8 @@
         "es_fr": "En cours d’élaboration ; pas de plan adopté",
         "es_en": "Being drafted; no plan adopted",
         "es_es": "En elaboración; sin plan adoptado",
+        "estado_nivel": "previsto",
+        "dimensoes": [],
         "lab": null,
         "u": "https://ghsindex.org/ahs/justifications/equatorial-guinea-score-justification-summary/",
         "f": "GHS Index 2026",
@@ -728,6 +847,8 @@
         "es_fr": "Période achevée",
         "es_en": "Period ended",
         "es_es": "Período concluido",
+        "estado_nivel": "concluido",
+        "dimensoes": [],
         "lab": null,
         "u": "https://espen.afro.who.int/sites/default/files/content/document/EQUATORIAL_GUINEA_NTD_Master_Plan_2018_2022.pdf",
         "f": "OMS/AFRO, ESPEN"
@@ -785,6 +906,12 @@
         "es_fr": "Politique déclarée comme approuvée (enquête 2025) ; textes non disponibles en libre accès",
         "es_en": "Policy reported as approved (2025 survey); texts not publicly available",
         "es_es": "Política notificada como aprobada (encuesta 2025); textos no disponibles en acceso público",
+        "estado_nivel": "vigor_sem_texto",
+        "dimensoes": [
+          "gov",
+          "rede"
+        ],
+        "instrumento": "plano_lab",
         "am": "Rede nacional de laboratórios",
         "am_fr": "Réseau national de laboratoires",
         "am_en": "National laboratory network",
@@ -807,6 +934,8 @@
         "es_fr": "Période achevée",
         "es_en": "Period ended",
         "es_es": "Período concluido",
+        "estado_nivel": "concluido",
+        "dimensoes": [],
         "am": "Geral; identifica como problema a capacidade operativa dos laboratórios biomédicos e dos serviços de transfusão",
         "am_fr": "Général ; identifie comme problème la capacité opérationnelle des laboratoires biomédicaux et des services de transfusion",
         "am_en": "General; identifies the operational capacity of biomedical laboratories and transfusion services as a problem",
@@ -831,6 +960,10 @@
         "es_fr": "Objectif d’un projet ISCIII / Fondation CSAI, financé par l’AECID",
         "es_en": "Objective of an ISCIII / CSAI Foundation project, funded by AECID",
         "es_es": "Objetivo de un proyecto del ISCIII / Fundación CSAI, financiado por la AECID",
+        "estado_nivel": "previsto",
+        "dimensoes": [
+          "rede"
+        ],
         "am": "Laboratórios de referência para paludismo, tuberculose, VIH/sida e doenças tropicais negligenciadas",
         "am_fr": "Laboratoires de référence pour le paludisme, la tuberculose, le VIH/sida et les maladies tropicales négligées",
         "am_en": "Reference laboratories for malaria, tuberculosis, HIV/AIDS and neglected tropical diseases",
@@ -856,6 +989,10 @@
         "es_fr": "En préparation ; annoncé le 17 septembre 2026, sans document contractuel publié",
         "es_en": "In preparation; announced on 17 September 2026, with no published contractual document",
         "es_es": "En preparación; anunciado el 17 de septiembre de 2026, sin documento contractual publicado",
+        "estado_nivel": "previsto",
+        "dimensoes": [
+          "rede"
+        ],
         "am": "Complexo nacional de laboratórios de referência, com mais de 15 milhões USD",
         "am_fr": "Complexe national de laboratoires de référence, pour plus de 15 millions USD",
         "am_en": "National reference laboratory complex, worth more than USD 15 million",
@@ -879,6 +1016,8 @@
         "es_fr": "En vigueur (Maputo, 25 avril 2023)",
         "es_en": "In force (Maputo, 25 April 2023)",
         "es_es": "En vigor (Maputo, 25 de abril de 2023)",
+        "estado_nivel": "vigor_publico",
+        "dimensoes": [],
         "lab": null,
         "u": "https://mesamalaria.org/wp-content/uploads/2026/07/Plano_Estrategico_Malaria-MOCAMBIQUE-2023-2030.pdf",
         "f": "MISAU / PNCM, via MESA"
@@ -893,6 +1032,8 @@
         "es_fr": "En vigueur ; texte non disponible en libre accès",
         "es_en": "In force; text not publicly available",
         "es_es": "En vigor; texto no disponible en acceso público",
+        "estado_nivel": "vigor_sem_texto",
+        "dimensoes": [],
         "lab": null,
         "u": null,
         "f": "MISAU / PNCT (citado na literatura)"
@@ -907,6 +1048,8 @@
         "es_fr": "Publié par l’INS (février 2026)",
         "es_en": "Published by INS (February 2026)",
         "es_es": "Publicado por el INS (febrero de 2026)",
+        "estado_nivel": "vigor_publico",
+        "dimensoes": [],
         "lab": "Reforço da capacidade laboratorial de análise de água em 5 províncias; tempo de resposta laboratorial inferior a 48 horas para surtos prioritários.",
         "lab_fr": "Renforcement de la capacité de laboratoire d’analyse de l’eau dans 5 provinces ; délai de réponse du laboratoire inférieur à 48 heures pour les flambées prioritaires.",
         "lab_en": "Strengthening of laboratory water testing capacity in 5 provinces; laboratory turnaround time of less than 48 hours for priority outbreaks.",
@@ -932,6 +1075,11 @@
         "es_fr": "Document du MISAU",
         "es_en": "MISAU document",
         "es_es": "Documento del MISAU",
+        "estado_nivel": "vigor_publico",
+        "adocao_por_confirmar": true,
+        "dimensoes": [
+          "sil"
+        ],
         "lab": "Interoperabilidade (HL7 FHIR) e integração dos sistemas de informação, relevante para os sistemas de informação laboratorial.",
         "lab_fr": "Interopérabilité (HL7 FHIR) et intégration des systèmes d’information, pertinentes pour les systèmes d’information de laboratoire.",
         "lab_en": "Interoperability (HL7 FHIR) and integration of information systems, relevant to laboratory information systems.",
@@ -949,6 +1097,8 @@
         "es_fr": "Période achevée ; PEN VI en cours d’élaboration",
         "es_en": "Period ended; PEN VI being drafted",
         "es_es": "Período concluido; PEN VI en elaboración",
+        "estado_nivel": "concluido",
+        "dimensoes": [],
         "lab": "Inclui áreas programáticas de aconselhamento e testagem e de cuidados e tratamento.",
         "lab_fr": "Comprend les domaines programmatiques du conseil et dépistage et des soins et traitement.",
         "lab_en": "Includes the programme areas of counselling and testing and of care and treatment.",
@@ -966,6 +1116,11 @@
         "es_fr": "Période achevée ; pas de nouveau plan publié",
         "es_en": "Period ended; no new plan published",
         "es_es": "Período concluido; sin nuevo plan publicado",
+        "estado_nivel": "concluido",
+        "dimensoes": [
+          "rede",
+          "sil"
+        ],
         "lab": "Prevê laboratórios sentinela, base de dados nacional e participação no GLASS.",
         "lab_fr": "Prévoit des laboratoires sentinelles, une base de données nationale et la participation à GLASS.",
         "lab_en": "Foresees sentinel laboratories, a national database and participation in GLASS.",
@@ -1030,6 +1185,12 @@
         "es_fr": "Annoncé en mars 2026 (désigné dans la même source comme plan stratégique et comme stratégie des laboratoires cliniques) ; titre exact à confirmer ; texte non disponible en libre accès",
         "es_en": "Announced in March 2026 (referred to in the same source both as a strategic plan and as a clinical laboratory strategy); exact title to be confirmed; text not publicly available",
         "es_es": "Anunciado en marzo de 2026 (designado en la misma fuente como plan estratégico y como estrategia de laboratorios clínicos); título exacto por confirmar; texto no disponible en acceso público",
+        "estado_nivel": "previsto",
+        "dimensoes": [
+          "gov",
+          "rede"
+        ],
+        "instrumento": "plano_lab",
         "am": "Rede nacional de laboratórios, com base no mapeamento de 511 laboratórios",
         "am_fr": "Réseau national de laboratoires, fondé sur la cartographie de 511 laboratoires",
         "am_en": "National laboratory network, based on the mapping of 511 laboratories",
@@ -1055,6 +1216,11 @@
         "es_fr": "Lancée par le MISAU ; texte non disponible en libre accès",
         "es_en": "Launched by MISAU; text not publicly available",
         "es_es": "Lanzada por el MISAU; texto no disponible en acceso público",
+        "estado_nivel": "vigor_sem_texto",
+        "dimensoes": [
+          "rede"
+        ],
+        "instrumento": "lnde",
         "am": "68 testes de diagnóstico in vitro de cuidados gerais, 73 específicos de doenças e 5 categorias de triagem de sangue, em três níveis",
         "am_fr": "68 tests de diagnostic in vitro de soins généraux, 73 spécifiques à des maladies et 5 catégories de dépistage du sang, à trois niveaux",
         "am_en": "68 general-care in vitro diagnostic tests, 73 disease-specific tests and 5 blood screening categories, at three levels",
@@ -1077,6 +1243,11 @@
         "es_fr": "Publié par l’INS (octobre 2025)",
         "es_en": "Published by INS (October 2025)",
         "es_es": "Publicado por el INS (octubre de 2025)",
+        "estado_nivel": "vigor_publico",
+        "dimensoes": [
+          "gov"
+        ],
+        "instrumento": "plano_lab",
         "am": "Vigilância laboratorial genómica, Uma Só Saúde. Apoio financeiro e técnico da ASLM, APHL e CDC Moçambique",
         "am_fr": "Surveillance génomique de laboratoire, Une seule santé. Appui financier et technique de l’ASLM, de l’APHL et du CDC Mozambique",
         "am_en": "Genomic laboratory surveillance, One Health. Financial and technical support from ASLM, APHL and CDC Mozambique",
@@ -1106,6 +1277,12 @@
         "es_fr": "Période achevée ; existence confirmée par le MISAU lors d’une réunion ASLM/Africa CDC ; texte non disponible en libre accès",
         "es_en": "Period ended; existence confirmed by MISAU at an ASLM/Africa CDC meeting; text not publicly available",
         "es_es": "Período concluido; existencia confirmada por el MISAU en una reunión ASLM/Africa CDC; texto no disponible en acceso público",
+        "estado_nivel": "concluido",
+        "dimensoes": [
+          "gov",
+          "rede"
+        ],
+        "instrumento": "plano_lab",
         "am": "Análises clínicas e saúde pública, todos os níveis do SNS",
         "am_fr": "Analyses de biologie médicale et santé publique, tous les niveaux du SNS",
         "am_en": "Clinical laboratory testing and public health, all levels of the NHS",
@@ -1127,6 +1304,12 @@
         "es_fr": "Historique",
         "es_en": "Historical",
         "es_es": "Histórico",
+        "estado_nivel": "concluido",
+        "dimensoes": [
+          "gov",
+          "rede"
+        ],
+        "instrumento": "plano_lab",
         "am": "Rede nacional",
         "am_fr": "Réseau national",
         "am_en": "National network",
@@ -1148,6 +1331,15 @@
         "es_fr": "Signé le 15 décembre 2025 ; texte consulté dans une copie non officielle",
         "es_en": "Signed on 15 December 2025; text consulted in an unofficial copy",
         "es_es": "Firmado el 15 de diciembre de 2025; texto consultado en una copia no oficial",
+        "estado_nivel": "vigor_publico",
+        "dimensoes": [
+          "rede",
+          "fin",
+          "equip",
+          "rh",
+          "transp",
+          "sil"
+        ],
         "am": "Visão 2030 de uma rede integrada de 529 laboratórios; financiamento dos EUA de produtos laboratoriais (cerca de 32,2 milhões USD/ano) até 2030; transição para o Estado dos técnicos de laboratório, do transporte de amostras e da otimização da rede até 2030; SIS-LAB como sistema de gestão laboratorial",
         "am_fr": "Vision 2030 d’un réseau intégré de 529 laboratoires ; financement par les États-Unis des produits de laboratoire (environ 32,2 millions USD/an) jusqu’en 2030 ; transition vers l’État des techniciens de laboratoire, du transport des échantillons et de l’optimisation du réseau d’ici 2030 ; SIS-LAB comme système de gestion de laboratoire",
         "am_en": "2030 vision of an integrated network of 529 laboratories; US funding of laboratory commodities (about USD 32.2 million/year) until 2030; transition to the State of laboratory technicians, specimen transport and network optimisation by 2030; SIS-LAB as the laboratory information management system",
@@ -1170,6 +1362,11 @@
         "es_fr": "En vigueur (avril 2023)",
         "es_en": "In force (April 2023)",
         "es_es": "En vigor (abril de 2023)",
+        "estado_nivel": "vigor_publico",
+        "dimensoes": [
+          "rede",
+          "equip"
+        ],
         "lab": "Secção dedicada ao reforço da capacidade laboratorial; laboratório nacional de referência TB/VIH; GeneXpert; regista a inexistência de plano estratégico de laboratório.",
         "lab_fr": "Section consacrée au renforcement de la capacité de laboratoire ; laboratoire national de référence TB/VIH ; GeneXpert ; constate l’absence de plan stratégique de laboratoire.",
         "lab_en": "Section on strengthening laboratory capacity; national TB/HIV reference laboratory; GeneXpert; records the absence of a laboratory strategic plan.",
@@ -1187,6 +1384,8 @@
         "es_fr": "En vigueur",
         "es_en": "In force",
         "es_es": "En vigor",
+        "estado_nivel": "vigor_publico",
+        "dimensoes": [],
         "lab": null,
         "u": "https://mesamalaria.org/wp-content/uploads/2026/09/SAO-TOME-and-PRINCIPE_Plano-Estrategico-Nacional-para-a-eliminacao-do-paludismo_2023-27.pdf",
         "f": "Centro Nacional de Endemias, via MESA"
@@ -1201,6 +1400,8 @@
         "es_fr": "En vigueur",
         "es_en": "In force",
         "es_es": "En vigor",
+        "estado_nivel": "vigor_publico",
+        "dimensoes": [],
         "lab": "Preparação e resposta, com componente laboratorial.",
         "lab_fr": "Préparation et riposte, avec une composante de laboratoire.",
         "lab_en": "Preparedness and response, with a laboratory component.",
@@ -1226,6 +1427,8 @@
         "es_fr": "Historique ; remplacé par le plan intégré 2023–2027",
         "es_en": "Historical; replaced by the integrated plan 2023–2027",
         "es_es": "Histórico; sustituido por el plan integrado 2023–2027",
+        "estado_nivel": "concluido",
+        "dimensoes": [],
         "lab": null,
         "u": "https://extranet.who.int/cpcd/sites/default/files/public_file_repository/STP_Sao-Tome_National-Strategic-Plan-HIV-Hepatitis-STI_2018-2022.pdf",
         "f": "OMS, base CPCD"
@@ -1240,6 +1443,11 @@
         "es_fr": "Historique",
         "es_en": "Historical",
         "es_es": "Histórico",
+        "estado_nivel": "concluido",
+        "dimensoes": [
+          "qual",
+          "rede"
+        ],
         "lab": "Controlo de qualidade da microscopia e ligação a laboratório supranacional.",
         "lab_fr": "Contrôle de qualité de la microscopie et liaison avec un laboratoire supranational.",
         "lab_en": "Quality control of microscopy and link with a supranational laboratory.",
@@ -1296,6 +1504,11 @@
         "es_fr": "Mentionnés dans l’Évaluation externe conjointe de 2019 ; non en vigueur ; texte non disponible en libre accès",
         "es_en": "Referred to in the 2019 Joint External Evaluation; not in force; text not publicly available",
         "es_es": "Mencionados en la Evaluación Externa Conjunta de 2019; no vigentes; texto no disponible en acceso público",
+        "estado_nivel": "concluido",
+        "dimensoes": [
+          "gov"
+        ],
+        "instrumento": "plano_lab",
         "am": "Por confirmar",
         "am_fr": "À confirmer",
         "am_en": "To be confirmed",
@@ -1318,6 +1531,11 @@
         "es_fr": "Adopté en 2023",
         "es_en": "Adopted in 2023",
         "es_es": "Adoptado en 2023",
+        "estado_nivel": "vigor_publico",
+        "dimensoes": [
+          "rede",
+          "qual"
+        ],
         "am": "Geral; inclui referências à rede laboratorial e ao processo SLIPTA",
         "am_fr": "Général ; comprend des références au réseau de laboratoires et au processus SLIPTA",
         "am_en": "General; includes references to the laboratory network and the SLIPTA process",
@@ -1339,6 +1557,10 @@
         "es_fr": "Publiée",
         "es_en": "Published",
         "es_es": "Publicada",
+        "estado_nivel": "vigor_publico",
+        "dimensoes": [
+          "rede"
+        ],
         "am": "Prevê um laboratório de controlo de qualidade de medicamentos e a estruturação dos laboratórios de saúde pública",
         "am_fr": "Prévoit un laboratoire de contrôle de la qualité des médicaments et la structuration des laboratoires de santé publique",
         "am_en": "Foresees a medicines quality control laboratory and the structuring of public health laboratories",

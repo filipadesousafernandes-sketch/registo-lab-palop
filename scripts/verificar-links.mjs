@@ -75,6 +75,9 @@ for (const l of ['pt', 'fr', 'en', 'es']) {
   await page.waitForSelector('#r-lista .ritem');
   await page.$$eval('#r-lista details', d => d.forEach(x => x.open = true));
   await confere(l, 'Radar');
+  await page.goto(BASE + q + '#lacunas');
+  await page.waitForSelector('#l-lista .lpais');
+  await confere(l, 'O que falta saber');
   await page.goto(BASE + q + '#global-local');
   await page.waitForSelector('#g-cards .gcard');
   await confere(l, 'Do global ao local');
