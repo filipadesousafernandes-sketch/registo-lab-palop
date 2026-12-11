@@ -607,8 +607,24 @@ header.band h1{font-size:clamp(24px,3vw,36px);max-width:none}
 .crit{border-collapse:collapse;font-size:14.5px}
 .crit th{text-align:left;padding:6px 14px 6px 0;white-space:nowrap;vertical-align:top}
 .crit td{padding:6px 0;border-bottom:1px solid var(--line)}
-.lpais{margin-bottom:clamp(18px,2.4vw,28px)}
-.lpais h3{font-size:clamp(20px,1.8vw,24px);font-weight:400;margin:0 0 8px}
+.lpais{margin-bottom:32px}
+.lpais h3{font-size:clamp(22px,2vw,28px);font-weight:400;margin:0 0 12px}
+.lgr{margin-bottom:20px}
+.lgr h4{margin:0 0 8px;font:600 12.5px "Source Sans 3",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mus-ink);text-align:left}
+.ldocs{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.lpais .ldocs li{font-size:15px;line-height:1.45;text-align:left;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;background:none;padding:0}
+.ldocs a{color:var(--ink)}
+.lsin{margin:0 0 12px}
+.lsin-t{display:block;font-weight:600;color:var(--ink);font-size:15.5px;margin-bottom:4px;text-align:left}
+.lsin p{margin:0;font-size:15px;line-height:1.5;color:var(--mute)}
+.ltags{margin:0;text-align:left;line-height:2;font-size:14.5px}
+.ltag{display:inline-block;background:var(--panel2);padding:2px 9px;color:var(--ink);text-decoration:none;box-shadow:inset 0 -2px 0 var(--mus);line-height:1.5}
+.ltag:hover{background:var(--panel)}
+.lsep{color:var(--soft)}
+.lidx{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 24px}
+.lidx button{font:600 14px "Source Sans 3",sans-serif;background:var(--panel);color:var(--ink);border:0;padding:8px 12px;min-height:40px;cursor:pointer}
+.lidx button span{font-weight:400;color:var(--mute)}
+.lidx button:hover,.lidx button:focus-visible{box-shadow:inset 0 -3px 0 var(--mus);outline:none}
 .lpais ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .lpais li{background:var(--panel);padding:10px 14px;font-size:14.5px;line-height:1.45;display:grid;gap:3px}
 .lpais li .lt{font:600 12px "Source Sans 3",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
@@ -759,6 +775,7 @@ small.trad{display:block;font-size:.72em;font-weight:400;color:var(--mute);margi
 <p class="lede" data-i18n="h173">Lista gerada a partir dos dados do registo: documentos previstos ou sem informação pública, células vazias da matriz de dimensões e de «Do global ao local», e sinais com pontos ainda por saber. Uma lacuna é falta de informação pública, não ausência confirmada.</p>
 <p class="hint" id="l-count"></p>
 <div id="l-contacto"></div>
+<nav class="lidx" id="l-indice" aria-label="Países" data-i18n-al="a006"></nav>
 </div></section>
 <section class="band" style="padding-top:clamp(12px,2vw,24px)"><div class="wrap"><div id="l-lista"></div></div></section>
 </div><!-- /v-lacunas -->
@@ -1382,17 +1399,31 @@ document.getElementById('documentos').addEventListener('click',e=>{
 /* ---------- «O que falta saber»: lacunas geradas a partir dos dados, por país ---------- */
 function lacunas(){
  const L=Object.fromEntries(C.map(c=>[c.k,[]]));
- for(const d of allDocs())if(d.estado_nivel==='sem_info'||d.estado_nivel==='previsto')L[d.k].push({tipo:'doc',txt:`${tr(d,'t')}: ${t('nv.'+d.estado_nivel).toLowerCase()}`,ref:'#'+d.k,id:'doc:'+d.k+'.'+d.lista+d.i});
- for(const c of C)for(const dm of DIMS)if(celula(c.k,dm)==='nada')L[c.k].push({tipo:'matriz',txt:t('lac.mx',{d:t('dim.'+dm)}),ref:'#documentos/pais/'+c.k+'/dim/'+dm,id:'mx:'+c.k+'.'+dm});
- for(const e of GL.entradas)for(const c of C){const x=e.paises[c.k];if(!x||!x.texto)L[c.k].push({tipo:'global',txt:tr(e,'titulo'),ref:'#g-'+e.id,id:'gl:'+e.id+'.'+c.k})}
- for(const s of SN.sinais)if(tr(s,'incerteza'))for(const k of s.paises)if(L[k])L[k].push({tipo:'sinal',txt:`${tr(s,'titulo')}: ${tr(s,'incerteza')}`,ref:'#s-'+s.id,id:'s:'+s.id+'.'+k});
+ for(const d of allDocs().sort(ordEst))if(d.estado_nivel==='sem_info'||d.estado_nivel==='previsto')L[d.k].push({tipo:'doc',txt:`${tr(d,'t')}: ${t('nv.'+d.estado_nivel).toLowerCase()}`,tit:tr(d,'t'),est:d.estado_nivel,ref:'#'+d.k,id:'doc:'+d.k+'.'+d.lista+d.i});
+ for(const c of C)for(const dm of DIMS)if(celula(c.k,dm)==='nada')L[c.k].push({tipo:'matriz',txt:t('lac.mx',{d:t('dim.'+dm)}),tit:t('dim.'+dm),ref:'#documentos/pais/'+c.k+'/dim/'+dm,id:'mx:'+c.k+'.'+dm});
+ for(const e of GL.entradas)for(const c of C){const x=e.paises[c.k];if(!x||!x.texto)L[c.k].push({tipo:'global',txt:tr(e,'titulo'),tit:tituloCurto(tr(e,'titulo')),ref:'#g-'+e.id,id:'gl:'+e.id+'.'+c.k})}
+ for(const s of SN.sinais)if(tr(s,'incerteza'))for(const k of s.paises)if(L[k])L[k].push({tipo:'sinal',txt:`${tr(s,'titulo')}: ${tr(s,'incerteza')}`,tit:tr(s,'titulo'),inc:tr(s,'incerteza'),ref:'#s-'+s.id,id:'s:'+s.id+'.'+k});
  return L;
+}
+/* Título curto de uma entrada de «Do global ao local»: o que vem antes de « — » ou de «:» */
+const tituloCurto=s=>String(s).split(/ — |: /)[0];
+/* «O que falta saber» de um país, em quatro grupos (só os que têm itens): documentos, sinais, dimensões, Do global ao local */
+const LGR=['doc','sinal','matriz','global'];
+function lacGrupos(L){
+ return LGR.map(g=>{const I=L.filter(x=>x.tipo===g);if(!I.length)return '';
+  let corpo;
+  if(g==='doc')corpo=`<ul class="ldocs">${I.map(x=>`<li data-lt="doc" data-lid="${esc(x.id)}"><a href="${esc(x.ref)}">${esc(x.tit)}</a> ${nvTag(x.est)}</li>`).join('')}</ul>`;
+  else if(g==='sinal')corpo=I.map(x=>`<div class="lsin" data-lt="sinal" data-lid="${esc(x.id)}"><a class="lsin-t" href="${esc(x.ref)}">${esc(x.tit)}</a><p>${esc(x.inc)}</p></div>`).join('');
+  else corpo=`<p class="ltags">${I.map(x=>`<a class="ltag" data-lt="${g}" data-lid="${esc(x.id)}" href="${esc(x.ref)}">${esc(x.tit)}</a>`).join('<span class="lsep" aria-hidden="true"> · </span>')}</p>`;
+  return `<div class="lgr" data-lg="${g}"><h4>${t('lgr.'+g)}</h4>${corpo}</div>`}).join('');
 }
 function renderLacunas(){
  const L=lacunas(),n=Object.values(L).reduce((a,l)=>a+l.length,0);
  document.getElementById('l-count').textContent=t('lac.count',{n});
- document.getElementById('l-lista').innerHTML=C.map(c=>`<section class="lpais" data-lp="${c.k}"><h3>${esc(cn(c))}</h3><ul>${L[c.k].map(x=>`<li data-lt="${x.tipo}" data-lid="${esc(x.id)}"><span class="lt">${t('lac.'+x.tipo)}</span><a href="${esc(x.ref)}">${esc(x.txt)}</a></li>`).join('')}</ul></section>`).join('');
+ document.getElementById('l-indice').innerHTML=C.map(c=>`<button type="button" data-lgo="${c.k}">${esc(cn(c))} <span>(${L[c.k].length})</span></button>`).join('');
+ document.getElementById('l-lista').innerHTML=C.map(c=>`<section class="lpais" data-lp="${c.k}" id="lac-${c.k}"><h3>${esc(cn(c))}</h3>${lacGrupos(L[c.k])}</section>`).join('');
 }
+document.getElementById('v-lacunas').addEventListener('click',e=>{const b=e.target.closest('[data-lgo]');if(b)document.getElementById('lac-'+b.dataset.lgo).scrollIntoView()});
 
 const yn=v=>{const m=mk(v);return `<span class="yn"><i class="${m[0]}"></i>${m[1]}</span>`};
 document.getElementById('m-niveis').innerHTML=NIV.map(n=>`<dt>${nvTag(n)}</dt><dd>${t('nv.'+n+'.d')}</dd>`).join('');
@@ -2156,7 +2187,7 @@ function pSecao(c,sec,D,SS,RI){
  if(sec==='radar')return RI.length?RI.map(rItem).join(''):`<p class="hint">${t('r.semitens',{p:esc(cn(c))})}</p>`;
  if(sec==='falta-saber'){
   const L=lacunas()[k]||[];
-  return `${cNota('ct.lac')}<p class="hint">${t('rd.lac.nota')}</p><ul class="lpais-ul">${L.map(x=>`<li data-lt="${x.tipo}"><span class="lt">${t('lac.'+x.tipo)}</span><a href="${esc(x.ref)}">${esc(x.txt)}</a></li>`).join('')}</ul>`;
+  return `${cNota('ct.lac')}<p class="hint">${t('rd.lac.nota')}</p><div class="lpais">${lacGrupos(L)}</div>`;
  }
  return '';
 }

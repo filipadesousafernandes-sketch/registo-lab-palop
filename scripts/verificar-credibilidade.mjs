@@ -113,7 +113,26 @@ for (const e of GL.entradas) for (const c of P) if (!e.paises[c.k]?.texto) LAC[c
 for (const s of SN.sinais) if (s.incerteza) for (const k of s.paises) if (k in LAC) LAC[k]++;
 await page.goto(BASE + '#lacunas');
 await page.waitForSelector('#l-lista .lpais');
-igual('Página «O que falta saber»: lacunas por país', await page.$$eval('#l-lista .lpais', l => l.map(s => [s.dataset.lp, s.querySelectorAll('li').length])), P.map(c => [c.k, LAC[c.k]]));
+igual('Página «O que falta saber»: lacunas por país', await page.$$eval('#l-lista .lpais', l => l.map(s => [s.dataset.lp, s.querySelectorAll('[data-lt]').length])), P.map(c => [c.k, LAC[c.k]]));
+// Estrutura: grupos por tipo, por esta ordem e só quando têm itens; sem etiqueta repetida em cada item; índice com os seis países
+{
+  const tipos = k => {
+    const o = [];
+    if (D.some(d => d.k === k && ['sem_info', 'previsto'].includes(d.estado_nivel))) o.push('doc');
+    if (SN.sinais.some(s => s.incerteza && s.paises.includes(k))) o.push('sinal');
+    if (DIMS.some(dm => celula(k, dm) === 'nada')) o.push('matriz');
+    if (GL.entradas.some(e => !e.paises[k]?.texto)) o.push('global');
+    return o;
+  };
+  igual('«O que falta saber»: grupos por país e por ordem', await page.$$eval('#l-lista .lpais', l => l.map(s => [s.dataset.lp, [...s.querySelectorAll('.lgr')].map(g => g.dataset.lg)])), P.map(c => [c.k, tipos(c.k)]));
+  igual('«O que falta saber»: subtítulos dos grupos', await page.$eval('#l-lista .lpais', s => [...s.querySelectorAll('.lgr h4')].map(h => h.textContent)), tipos(P[0].k).map(g => ({doc: 'Documentos', sinal: 'Sinais', matriz: 'Dimensões sem documento identificado', global: 'Do global ao local'})[g]));
+  igual('«O que falta saber»: sem etiqueta de tipo em cada item', await page.$$eval('#l-lista .lt', l => l.length), 0);
+  igual('«O que falta saber»: dimensões e «Do global ao local» numa linha de etiquetas', await page.$$eval('#l-lista .lgr[data-lg="matriz"], #l-lista .lgr[data-lg="global"]', l => l.every(g => g.querySelectorAll('p.ltags').length === 1 && g.querySelectorAll('li').length === 0)), true);
+  igual('«O que falta saber»: sinais com título e parágrafo fora da ligação', await page.$$eval('#l-lista .lsin', l => l.every(b => b.querySelector('a.lsin-t') && b.querySelector('p') && !b.querySelector('a p'))), true);
+  igual('«O que falta saber»: índice com os seis países e o número de pontos', await page.$$eval('#l-indice [data-lgo]', l => l.map(b => [b.dataset.lgo, +b.querySelector('span').textContent.replace(/\D/g, '')])), P.map(c => [c.k, LAC[c.k]]));
+  await page.click(`#l-indice [data-lgo="${P[3].k}"]`);
+  igual('«O que falta saber»: o índice leva ao país', await page.$eval(`#lac-${P[3].k}`, e => { const r = e.getBoundingClientRect(); return r.top >= -2 && r.top < innerHeight; }), true);
+}
 igual('Página «O que falta saber»: total', await page.$eval('#l-count', e => e.textContent), `${Object.values(LAC).reduce((a, b) => a + b, 0)} lacunas nos seis países.`);
 igual('Sem pedidos de contacto item a item nas lacunas', await page.$$eval('#l-lista a.lm, #l-lista [href^="mailto:"]', l => l.length), 0);
 igual('Ligação na Metodologia', await page.evaluate(() => [...document.querySelectorAll('#metodologia a')].some(a => a.getAttribute('href') === '#lacunas')), true);
