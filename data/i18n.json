@@ -2,7 +2,7 @@
   "nota": "Textos fixos da interface em português (pt, versão de referência), francês, inglês e espanhol. html = elementos com data-i18n; aria = data-i18n-al; ui = textos gerados pelo script. {0}, {1}… repõem as ligações do original; {n}, {d}… são valores.",
   "html": {
     "h001": {"pt":"Diagnóstico laboratorial clínico · PALOP","fr":"Diagnostic de laboratoire clinique · PALOP","en":"Clinical laboratory diagnostics · PALOP","es":"Diagnóstico de laboratorio clínico · PALOP"},
-    "h002": {"pt":"Políticas e planos nacionais de laboratório nos PALOP","fr":"Politiques et plans nationaux de laboratoire dans les PALOP","en":"National laboratory policies and plans in the PALOP countries","es":"Políticas y planes nacionales de laboratorio en los PALOP"},
+    "h002": {"pt":"Políticas públicas e planos nacionais de laboratório nos PALOP","fr":"Politiques publiques et plans nationaux de laboratoire dans les PALOP","en":"Public policies and national laboratory plans in the PALOP countries","es":"Políticas públicas y planes nacionales de laboratorio en los PALOP"},
     "h003": {"pt":"Início","fr":"Accueil","en":"Home","es":"Inicio"},
     "h004": {"pt":"Registo","fr":"Registre","en":"Register","es":"Registro"},
     "h005": {"pt":"Atores","fr":"Acteurs","en":"Actors","es":"Actores"},
@@ -222,7 +222,7 @@
     "a017": {"pt":"Notas metodológicas","fr":"Notes méthodologiques","en":"Methodological notes","es":"Notas metodológicas"}
   },
   "ui": {
-    "titulo": {"pt":"Políticas laboratoriais nos PALOP","fr":"Politiques de laboratoire dans les PALOP","en":"Laboratory policies in the PALOP countries","es":"Políticas de laboratorio en los PALOP"},
+    "titulo": {"pt":"Políticas públicas de laboratório nos PALOP","fr":"Politiques publiques de laboratoire dans les PALOP","en":"Public laboratory policies in the PALOP countries","es":"Políticas públicas de laboratorio en los PALOP"},
     "tab.registo": {"pt":"Registo","fr":"Registre","en":"Register","es":"Registro"},
     "tab.atores": {"pt":"Atores","fr":"Acteurs","en":"Actors","es":"Actores"},
     "tab.sistemas": {"pt":"Sistemas de saúde","fr":"Systèmes de santé","en":"Health systems","es":"Sistemas de salud"},
@@ -499,6 +499,12 @@
     "lgr.sinal": {"pt":"Sinais","fr":"Signaux","en":"Signals","es":"Señales"},
     "lgr.matriz": {"pt":"Dimensões sem documento identificado","fr":"Dimensions sans document identifié","en":"Dimensions with no document identified","es":"Dimensiones sin documento identificado"},
     "lgr.global": {"pt":"Do global ao local","fr":"Du global au local","en":"From global to local","es":"De lo global a lo local"},
+    "cite": {"pt":"Fernandes, F. S. ({a}). Registo das políticas públicas de laboratório clínico nos PALOP. Versão de {d}. {u}.","fr":"Fernandes, F. S. ({a}). Registo das políticas públicas de laboratório clínico nos PALOP. Version du {d}. {u}.","en":"Fernandes, F. S. ({a}). Registo das políticas públicas de laboratório clínico nos PALOP. Version of {d}. {u}.","es":"Fernandes, F. S. ({a}). Registo das políticas públicas de laboratório clínico nos PALOP. Versión del {d}. {u}."},
+    "sn.como": {"pt":"Como ler os sinais","fr":"Comment lire les signaux","en":"How to read the signals","es":"Cómo leer las señales"},
+    "sn.intro": {"pt":"Um sinal é uma mudança observável, descrita a partir de fontes públicas, que pode indicar uma tendência no laboratório clínico. Não é uma previsão nem uma avaliação.","fr":"Un signal est un changement observable, décrit à partir de sources publiques, qui peut indiquer une tendance pour le laboratoire clinique. Ce n’est ni une prévision ni une évaluation.","en":"A signal is an observable change, described from public sources, that may indicate a trend for the clinical laboratory. It is neither a forecast nor an evaluation.","es":"Una señal es un cambio observable, descrito a partir de fuentes públicas, que puede indicar una tendencia en el laboratorio clínico. No es una previsión ni una evaluación."},
+    "sn.forca": {"pt":"A força depende do número e do tipo de fontes:","fr":"La force dépend du nombre et du type de sources :","en":"Strength depends on the number and type of sources:","es":"La fuerza depende del número y del tipo de fuentes:"},
+    "sn.hor": {"pt":"O horizonte indica quando o efeito poderá ser visível:","fr":"L’horizon indique quand l’effet pourrait être visible :","en":"The horizon indicates when the effect could become visible:","es":"El horizonte indica cuándo podría ser visible el efecto:"},
+    "sn.met": {"pt":"Critérios completos na Metodologia →","fr":"Critères complets dans la méthodologie →","en":"Full criteria in the Methodology →","es":"Criterios completos en la Metodología →"},
     "nv.vigor_publico": {"pt":"Em vigor, texto público","fr":"En vigueur, texte public","en":"In force, public text","es":"En vigor, texto público"},
     "nv.vigor_sem_texto": {"pt":"Em vigor, sem texto público","fr":"En vigueur, sans texte public","en":"In force, no public text","es":"En vigor, sin texto público"},
     "nv.previsto": {"pt":"Previsto ou em elaboração","fr":"Prévu ou en élaboration","en":"Planned or being drafted","es":"Previsto o en elaboración"},
@@ -553,7 +559,6 @@
     "s.historico": {"pt":"Histórico da força","fr":"Historique de la force","en":"Strength history","es":"Historial de la fuerza"},
     "s.contestar": {"pt":"Tem uma fonte que muda esta leitura?","fr":"Vous avez une source qui change cette lecture ?","en":"Do you have a source that changes this reading?","es":"¿Tiene una fuente que cambia esta lectura?"},
     "s.assunto": {"pt":"Registo PALOP — sinal {id}","fr":"Registre PALOP — signal {id}","en":"PALOP register — signal {id}","es":"Registro PALOP — señal {id}"},
-    "cite": {"pt":"Fernandes, F. S. ({a}). Registo das políticas de laboratório clínico nos PALOP. Versão de {d}. {u}.","fr":"Fernandes, F. S. ({a}). Registo das políticas de laboratório clínico nos PALOP. Version du {d}. {u}.","en":"Fernandes, F. S. ({a}). Registo das políticas de laboratório clínico nos PALOP. Version of {d}. {u}.","es":"Fernandes, F. S. ({a}). Registo das políticas de laboratório clínico nos PALOP. Versión del {d}. {u}."},
     "lac.titulo": {"pt":"O que falta saber","fr":"Ce qu’il reste à savoir","en":"What is still unknown","es":"Lo que falta saber"},
     "lac.count": {"pt":"{n} lacunas nos seis países.","fr":"{n} lacunes dans les six pays.","en":"{n} gaps across the six countries.","es":"{n} lagunas en los seis países."},
     "lac.doc": {"pt":"Documento","fr":"Document","en":"Document","es":"Documento"},

@@ -129,7 +129,7 @@ igual('Página «O que falta saber»: lacunas por país', await page.$$eval('#l-
   igual('«O que falta saber»: sem etiqueta de tipo em cada item', await page.$$eval('#l-lista .lt', l => l.length), 0);
   igual('«O que falta saber»: dimensões e «Do global ao local» numa linha de etiquetas', await page.$$eval('#l-lista .lgr[data-lg="matriz"], #l-lista .lgr[data-lg="global"]', l => l.every(g => g.querySelectorAll('p.ltags').length === 1 && g.querySelectorAll('li').length === 0)), true);
   igual('«O que falta saber»: sinais com título e parágrafo fora da ligação', await page.$$eval('#l-lista .lsin', l => l.every(b => b.querySelector('a.lsin-t') && b.querySelector('p') && !b.querySelector('a p'))), true);
-  igual('«O que falta saber»: índice com os seis países e o número de pontos', await page.$$eval('#l-indice [data-lgo]', l => l.map(b => [b.dataset.lgo, +b.querySelector('span').textContent.replace(/\D/g, '')])), P.map(c => [c.k, LAC[c.k]]));
+  igual('«O que falta saber»: índice só com os nomes dos seis países, sem contagens', await page.$$eval('#l-indice [data-lgo]', l => l.map(b => [b.dataset.lgo, b.textContent.trim(), /\d/.test(b.textContent)])), P.map(c => [c.k, c.n, false]));
   await page.click(`#l-indice [data-lgo="${P[3].k}"]`);
   igual('«O que falta saber»: o índice leva ao país', await page.$eval(`#lac-${P[3].k}`, e => { const r = e.getBoundingClientRect(); return r.top >= -2 && r.top < innerHeight; }), true);
 }
@@ -154,7 +154,7 @@ igual('Tabela de critérios de força na Metodologia', await page.$$eval('table.
 const rv = [SN.revisto, AT.revisto, SY.revisto, GL.revisto, readFileSync('src/template.html', 'utf8').match(/const REV='(\d{4}-\d{2}-\d{2})'/)[1]].sort().pop();
 const MESL = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const [a, m, d] = rv.split('-');
-const cite = `Fernandes, F. S. (${a}). Registo das políticas de laboratório clínico nos PALOP. Versão de ${+d} de ${MESL[m - 1]} de ${a}. https://filipadesousafernandes-sketch.github.io/registo-lab-palop/.`;
+const cite = `Fernandes, F. S. (${a}). Registo das políticas públicas de laboratório clínico nos PALOP. Versão de ${+d} de ${MESL[m - 1]} de ${a}. https://filipadesousafernandes-sketch.github.io/registo-lab-palop/.`;
 igual('Como citar (rodapé e metodologia)', await page.evaluate(() => [document.getElementById('f-cite').textContent, document.getElementById('m-cite').textContent]), [cite, cite]);
 igual('Declaração de interesses', await page.evaluate(() => document.querySelector('[data-i18n="h083"]').textContent.includes('O registo não avalia projetos nem organizações, incluindo aqueles em que a autora participa.')), true);
 // Ordem das listas de documentos: estado (em vigor com texto, em vigor sem texto, previstos, concluídos, avaliações, sem informação)
@@ -180,6 +180,29 @@ for (const c of P) {
 await page.goto(BASE + '#documentos/texto/nao');
 await page.waitForSelector('#d-lista .ditem');
 igual('Ordem · Registo (tema) · lista filtrável', await page.$$eval('#d-lista > .dsep, #d-lista > .ditem', lerEls), esperadoLista(D.filter(semTexto)));
+// Nota «Como ler os sinais» (texto das escalas de data/sinais.json) e definições nas etiquetas de força e horizonte
+{
+  const EF = SN.escala_forca, EH = SN.escala_horizonte;
+  const minI = s => s.charAt(0).toLowerCase() + s.slice(1);
+  const notaOk = txt => ['fraco', 'emergente', 'consolidado'].every(f => txt.includes(minI(EF[f]))) && ['curto', 'medio', 'longo'].every(h => txt.includes(minI(EH[h]))) && txt.startsWith('Um sinal é uma mudança observável');
+  for (const [h, sel, modo] of [['#pais/guine-bissau/visao-geral', '[data-pv="sinais"] .snota', 'fechada'], ['#pais/guine-bissau/sinais', '#p-corpo .snota', 'aberta'], ['#palop', '#pal-snota .snota', 'aberta']]) {
+    await page.goto(BASE + h);
+    await page.waitForSelector(sel);
+    const v = await page.$eval(sel, e => ({modo: e.dataset.snota, aberta: e.tagName === 'DETAILS' ? e.open : true, resumo: e.querySelector('summary')?.textContent || null, txt: e.querySelector('p').textContent, link: e.querySelector('a').getAttribute('href')}));
+    igual(`Nota dos sinais em ${h}: ${modo}`, [v.modo, v.aberta, v.resumo, v.link], [modo, modo === 'aberta', modo === 'fechada' ? 'Como ler os sinais' : null, '#sinais-metodologia']);
+    igual(`Nota dos sinais em ${h}: usa as escalas de data/sinais.json`, notaOk(v.txt), true);
+  }
+  await page.click('[data-pv="sinais"] .snota summary').catch(() => {});
+  await page.goto(BASE + '#pais/guine-bissau/visao-geral');
+  await page.click('[data-pv="sinais"] .snota summary');
+  igual('Nota dos sinais na Visão geral abre ao clicar', await page.$eval('[data-pv="sinais"] .snota', e => e.open), true);
+  await page.goto(BASE + '#tema/sinais');
+  await page.waitForSelector('#s-cards .card');
+  igual('Etiquetas de força com a definição (title e aria-describedby)', await page.$$eval('#s-cards .card .cfoot [data-def="f"]', l => l.map(e => [e.title, document.getElementById(e.getAttribute('aria-describedby')).textContent])),
+    SN.sinais.map(s => [EF[s.forca], EF[s.forca]]));
+  igual('Etiquetas de horizonte com a definição', await page.$$eval('#s-cards .card .cfoot [data-def="h"]', l => l.map(e => e.title)),
+    SN.sinais.map(s => s.horizonte_fim ? EH[s.horizonte] + ' / ' + EH[s.horizonte_fim] : EH[s.horizonte]));
+}
 // Contacto único: o endereço aparece uma vez por página ou secção, nunca item a item
 const MAIL = 'mailto:' + SITE.contacto;
 igual('Contacto definido em data/site.json', SITE.contacto, 'desousa_github@protonmail.com');
