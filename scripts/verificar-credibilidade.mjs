@@ -138,6 +138,29 @@ const [a, m, d] = rv.split('-');
 const cite = `Fernandes, F. S. (${a}). Registo das políticas de laboratório clínico nos PALOP. Versão de ${+d} de ${MESL[m - 1]} de ${a}. https://filipadesousafernandes-sketch.github.io/registo-lab-palop/.`;
 igual('Como citar (rodapé e metodologia)', await page.evaluate(() => [document.getElementById('f-cite').textContent, document.getElementById('m-cite').textContent]), [cite, cite]);
 igual('Declaração de interesses', await page.evaluate(() => document.querySelector('[data-i18n="h083"]').textContent.includes('O registo não avalia projetos nem organizações, incluindo aqueles em que a autora participa.')), true);
+// Ordem das listas de documentos: estado (em vigor com texto, em vigor sem texto, previstos, concluídos, avaliações, sem informação)
+// e, dentro de cada estado, do mais recente para o mais antigo pelo início do período; separador antes de cada grupo
+const ORD = ['vigor_publico', 'vigor_sem_texto', 'previsto', 'concluido', 'avaliacao', 'sem_info'];
+const anoIni = d => { const m = String(d.per || '').match(/\b(?:19|20)\d{2}\b/) || String(d.es || '').match(/\b(?:19|20)\d{2}\b/); return m ? +m[0] : 0; };
+const ordena = L => [...L].sort((p, q) => ORD.indexOf(p.estado_nivel) - ORD.indexOf(q.estado_nivel) || anoIni(q) - anoIni(p));
+const lerEls = l => l.map(e => e.classList.contains('dsep') ? ['sep', e.dataset.g] : ['doc', e.querySelector('h4').firstChild.textContent]);
+const esperadoLista = L => { const o = []; let g = null; for (const d of ordena(L)) { if (d.estado_nivel !== g) o.push(['sep', d.estado_nivel]); g = d.estado_nivel; o.push(['doc', d.t]); } return o; };
+for (const c of P) {
+  await page.goto(BASE + '#' + c.k);
+  await page.waitForSelector('#ficha .doc');
+  const listas = await page.$$('#ficha .docs');
+  igual(`Ordem · Registo (tema) · ${c.k} · instrumentos`, await listas[0].$$eval('.dsep, .doc', lerEls), esperadoLista(c.docs));
+  igual(`Ordem · Registo (tema) · ${c.k} · planos de ação`, await listas[1].$$eval('.dsep, .doc', lerEls), esperadoLista(c.acts));
+  await page.goto(BASE + '#pais/' + c.k + '/registo');
+  await page.waitForSelector('#p-corpo [data-pd]');
+  igual(`Ordem · País · ${c.k} · registo`, await page.$$eval('#p-corpo .docs > .dsep, #p-corpo .docs > .doc', lerEls), esperadoLista([...c.docs, ...c.acts]));
+  await page.goto(BASE + '#pais/' + c.k + '/visao-geral');
+  const lab = ordena([...c.docs, ...c.acts].filter(d => d.instrumento === 'plano_lab'))[0];
+  igual(`Ordem · País · ${c.k} · instrumento laboratorial principal`, await page.$eval('[data-pv="lab"] p b', e => e.firstChild.textContent).catch(() => null), lab ? lab.t : null);
+}
+await page.goto(BASE + '#documentos/texto/nao');
+await page.waitForSelector('#d-lista .ditem');
+igual('Ordem · Registo (tema) · lista filtrável', await page.$$eval('#d-lista > .dsep, #d-lista > .ditem', lerEls), esperadoLista(D.filter(semTexto)));
 // Contacto único: o endereço aparece uma vez por página ou secção, nunca item a item
 const MAIL = 'mailto:' + SITE.contacto;
 igual('Contacto definido em data/site.json', SITE.contacto, 'desousa_github@protonmail.com');

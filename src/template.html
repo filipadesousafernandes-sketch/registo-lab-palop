@@ -183,7 +183,7 @@ footer .dl:hover{box-shadow:inset 0 -3px 0 var(--mus)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:6px}
 .card{background:var(--panel);padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;gap:12px;scroll-margin-top:16px}
 .card:target,.card.flash{outline:2px solid var(--mus)}
-.cmeta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--mute);align-items:center}
+.cmeta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--mute);align-items:center;margin-bottom:-6px}
 .cmeta .tipo{font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
 .card h3{font-size:clamp(22px,2vw,26px);font-weight:400;line-height:1.2}
 .chips{display:flex;flex-wrap:wrap;gap:4px}
@@ -376,7 +376,8 @@ body[data-view=inicio] footer.band{display:none}
 .rt-dec{background:var(--mus);color:#2b2b2b}
 .rt-ter{border-color:var(--ink);color:var(--ink)}
 .rpais{font-size:13.5px;font-weight:600;color:var(--mute)}
-.rbody h3{font-size:18px;font-weight:600;line-height:1.3;margin:10px 0 6px}
+.rbody h3{font-size:18px;font-weight:600;line-height:1.3;margin:6px 0 6px}
+.rmeta{margin:0}
 .rbody p{margin:0 0 10px;font-size:15.5px;line-height:1.5}
 .rlinks{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
 .rsrc{font-weight:600;font-size:14.5px;color:var(--ink)}
@@ -617,7 +618,10 @@ header.band h1{font-size:clamp(24px,3vw,36px);max-width:none}
 .gcard{background:var(--panel);padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;gap:12px;scroll-margin-top:16px}
 .gcard:target{outline:2px solid var(--mus)}
 .gcard h3{font-size:clamp(22px,2vw,26px);font-weight:400;line-height:1.2;margin:0}
-.gmeta{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;font-size:14px;color:var(--mute);line-height:1.45}
+.gmeta{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;font-size:14px;color:var(--mute);line-height:1.45;margin-bottom:-6px}
+.dsep{grid-column:1/-1;margin:10px 0 0;font:600 12.5px "Source Sans 3",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mus-ink);display:flex;align-items:center;gap:8px}
+.dsep:first-child{margin-top:0}
+.dsep::after{content:"";flex:1;height:1px;background:var(--line)}
 .gtag{font:600 12px "Source Sans 3",sans-serif;letter-spacing:.07em;text-transform:uppercase;padding:2px 8px;flex:none}
 .gtag.decisao{background:var(--ink);color:var(--bg)}
 .gtag.proposta{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--mus)}
@@ -1149,6 +1153,12 @@ const mailto=(assunto)=>SITE.contacto?`mailto:${SITE.contacto}?subject=${encodeU
 const NIV=['vigor_publico','vigor_sem_texto','previsto','concluido','avaliacao','sem_info'];
 /* Em vigor com texto público e adoção confirmada: o único nível que dá círculo cheio na matriz */
 const vigorPleno=d=>d.estado_nivel==='vigor_publico'&&!d.adocao_por_confirmar;
+/* Ordem das listas de documentos: em vigor com texto público, em vigor sem texto, previstos, concluídos, avaliações, sem informação */
+const ORD_EST=['vigor_publico','vigor_sem_texto','previsto','concluido','avaliacao','sem_info'];
+const anoIni=d=>{const m=String(d.per||'').match(/\b(?:19|20)\d{2}\b/)||String(d.es||'').match(/\b(?:19|20)\d{2}\b/);return m?+m[0]:0};
+const ordEst=(p,q)=>ORD_EST.indexOf(p.estado_nivel)-ORD_EST.indexOf(q.estado_nivel)||anoIni(q)-anoIni(p);
+/* Lista com um separador antes de cada grupo de estado */
+const comSep=(L,html)=>{let g=null;return L.map(d=>{const s=d.estado_nivel!==g?`<p class="dsep" data-g="${d.estado_nivel}">${t('sep.'+d.estado_nivel)}</p>`:'';g=d.estado_nivel;return s+html(d)}).join('')};
 const DIMS=['gov','rede','qual','rh','equip','transp','sil','fin','reg'];
 const semTexto=d=>!d.u||/texto(?: integral)? (?:não|nao) (?:disponível|publicado)|não publicado|texto não disponível/i.test(d.es||'');
 const allDocs=()=>C.flatMap(c=>[...c.docs.map((d,i)=>({...d,k:c.k,lista:'d',i})),...c.acts.map((d,i)=>({...d,k:c.k,lista:'a',i}))]);
@@ -1286,7 +1296,7 @@ function vig(x){
 }
 
 let onlyNow=false;
-const sortV=l=>l.map(x=>({...x,v:vig(x)})).sort((p,q)=>VO[p.v]-VO[q.v]);
+const sortV=l=>l.map(x=>({...x,v:vig(x)})).sort(ordEst);
 const cnt=l=>{const n={vigor:0,prep:0,ref:0,past:0};l.forEach(x=>n[x.v]++);return n};
 const sumL=n=>[['vigor','sum.vigor'],['prep','sum.prep'],['ref','sum.ref'],['past','sum.past']].filter(z=>n[z[0]]).map(z=>`${n[z[0]]} ${t(z[1])}`).join(' · ');
 /* Documentos de outras áreas: etiqueta discreta com a área e o ponto de ligação ao laboratório clínico */
@@ -1311,15 +1321,15 @@ function show(k){
  <div class="filt" role="group" aria-label="${t('fic.filtro')}"><span>${t('fic.docs')}</span>
  <button data-f="all" aria-pressed="${!onlyNow}">${t('todos')}</button><button data-f="now" aria-pressed="${onlyNow}">${t('vig.vigor')}</button></div>
  <div class="sub">${ico('doc')}${t('fic.instr')} <span class="cnt">${sumL(nd)}</span></div>
- <div class="docs">${D.map(d=>`<div class="doc ${d.v}">${badge(d.v)}<h4>${orig(d,'t')}</h4>${liga(d)}${dtags(d)}
+ <div class="docs">${comSep(D,d=>`<div class="doc ${d.v}" data-g="${d.estado_nivel}">${badge(d.v)}<h4>${orig(d,'t')}</h4>${liga(d)}${dtags(d)}
  <div class="meta"><span class="t">${esc(tr(d,'tp'))}</span><span>${esc(tr(d,'per'))}</span></div>
  <p><b>${t('fic.estado')}</b> ${esc(tr(d,'es'))}</p><p><b>${t('fic.ambito')}</b> ${esc(tr(d,'am'))}</p>
- <p class="acc">${d.u?`<a href="${esc(d.u)}">${t('fic.abrirdoc')}</a>`:`<span class="miss">${t('fic.semtexto')}</span>`} · <span class="src">${fonteDoc(d)}</span></p></div>`).join('')}</div>${empty(D)}${hid(nd)}
+ <p class="acc">${d.u?`<a href="${esc(d.u)}">${t('fic.abrirdoc')}</a>`:`<span class="miss">${t('fic.semtexto')}</span>`} · <span class="src">${fonteDoc(d)}</span></p></div>`)}</div>${empty(D)}${hid(nd)}
  <div class="sub">${ico('tubo')}${t('fic.planos')} <span class="cnt">${sumL(na)}</span></div>
- <div class="docs">${A.map(a=>`<div class="doc act ${a.v}">${badge(a.v)}<h4>${orig(a,'t')}</h4>${liga(a)}${dtags(a)}
+ <div class="docs">${comSep(A,a=>`<div class="doc act ${a.v}" data-g="${a.estado_nivel}">${badge(a.v)}<h4>${orig(a,'t')}</h4>${liga(a)}${dtags(a)}
  <div class="meta"><span class="t">${esc(tr(a,'per'))}</span><span>${esc(tr(a,'es'))}</span></div>
  <p>${a.lab?`<b>${t('fic.lab')}</b> ${esc(tr(a,'lab'))}`:`<span class="miss">${t('fic.labpor')}</span>`}</p>
- <p class="acc">${a.u?`<a href="${esc(a.u)}">${t('fic.abrirfonte')}</a>`:`<span class="miss">${t('fic.semtexto')}</span>`} · <span class="src">${fonteDoc(a)}</span></p></div>`).join('')}</div>${empty(A)}${hid(na)}
+ <p class="acc">${a.u?`<a href="${esc(a.u)}">${t('fic.abrirfonte')}</a>`:`<span class="miss">${t('fic.semtexto')}</span>`} · <span class="src">${fonteDoc(a)}</span></p></div>`)}</div>${empty(A)}${hid(na)}
  <p class="stamp">${ico('cal')} ${t('fic.consultado')} <span class="mono">${fdate('2026-12-07')}</span></p>`;
  applyFilter(false);
  /* Troca de país: o painel entra com deslize lateral curto, sem animar cada bloco outra vez */
@@ -1332,6 +1342,7 @@ function applyFilter(anim){
  for(const b of f.querySelectorAll('[data-f]'))b.setAttribute('aria-pressed',(b.dataset.f==='now')===onlyNow);
  for(const p of f.querySelectorAll('[data-e]'))setVis(p,p.dataset.e==='all'?!onlyNow:onlyNow,anim);
  for(const d of f.querySelectorAll('.doc'))setVis(d,!onlyNow||d.classList.contains('vigor'),anim);
+ for(const s of f.querySelectorAll('.dsep')){const L=[...s.parentElement.querySelectorAll(`.doc[data-g="${s.dataset.g}"]`)];setVis(s,!onlyNow||L.some(d=>d.classList.contains('vigor')),anim)}
 }
 document.getElementById('ficha').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;onlyNow=b.dataset.f==='now';applyFilter(true)});
 function go(k,scroll){if(location.hash!=='#'+k)history.replaceState(null,'','#'+k);show(k);if(scroll)document.getElementById('fichas').scrollIntoView()}
@@ -1347,7 +1358,7 @@ function renderMatriz(){
  document.getElementById('d-nota').textContent=t('d.notadim',{n:allDocs().filter(d=>!(d.dimensoes||[]).length).length});
  document.getElementById('d-leg').innerHTML=['cheio','vazio','nada'].map(v=>`<span><i class="dot ${MXI[v]}" aria-hidden="true"></i>${t('leg.'+v)}</span>`).join('');
 }
-const docFiltrados=()=>allDocs().filter(d=>(!df.nivel||d.estado_nivel===df.nivel)&&(!df.dim||(d.dimensoes||[]).includes(df.dim))&&(!df.pais||d.k===df.pais)&&(!df.instrumento||d.instrumento===df.instrumento)&&(!df.texto||(df.texto==='nao'?semTexto(d):!semTexto(d))));
+const docFiltrados=()=>allDocs().sort(ordEst).filter(d=>(!df.nivel||d.estado_nivel===df.nivel)&&(!df.dim||(d.dimensoes||[]).includes(df.dim))&&(!df.pais||d.k===df.pais)&&(!df.instrumento||d.instrumento===df.instrumento)&&(!df.texto||(df.texto==='nao'?semTexto(d):!semTexto(d))));
 function renderDocs(anim){
  renderMatriz();
  const grp=(lab,key,opts)=>`<div class="fgroup" role="group" aria-label="${lab}"><span>${lab}</span>${opts.map(([v,tx])=>`<button data-df="${key}" data-v="${v}" aria-pressed="${df[key]===v}">${tx}</button>`).join('')}</div>`;
@@ -1358,7 +1369,7 @@ function renderDocs(anim){
  /* Sem filtro, a lista fica fechada: só o número total e o convite a filtrar */
  document.getElementById('d-count').textContent=ativo?t('d.count',{n:V.length,t:T.length})+t('filtro.ativo'):t('d.escolha',{t:T.length});
  const L=document.getElementById('d-lista');
- L.innerHTML=!ativo?'':V.length?V.map(d=>`<div class="ditem" data-dk="${d.k}" data-dn="${d.estado_nivel}"><h4>${orig(d,'t')}</h4><div class="dmeta">${esc(cn(C.find(c=>c.k===d.k)))} · ${esc(tr(d,'es'))} · <a href="#${d.k}">${t('d.abrirficha')}</a></div>${dtags(d)}</div>`).join(''):`<p class="hint">${t('d.nenhum')}</p>`;
+ L.innerHTML=!ativo?'':V.length?comSep(V,d=>`<div class="ditem" data-dk="${d.k}" data-dn="${d.estado_nivel}"><h4>${orig(d,'t')}</h4><div class="dmeta">${esc(cn(C.find(c=>c.k===d.k)))} · ${esc(tr(d,'es'))} · <a href="#${d.k}">${t('d.abrirficha')}</a></div>${dtags(d)}</div>`):`<p class="hint">${t('d.nenhum')}</p>`;
  if(anim)play(L,'fade-in');
 }
 document.getElementById('documentos').addEventListener('click',e=>{
@@ -2075,11 +2086,11 @@ document.getElementById('v-palop').addEventListener('keydown',e=>{const mk=e.tar
 /* ---------- Página de país (#pais/<país>/<secção>): cada botão mostra só essa secção ---------- */
 const PSECS=['visao-geral','registo','indicadores','sistema','atores','sinais','radar','falta-saber'];
 const pst={k:'',sec:'',dim:'',yn:0};
-const ORDNIV=['vigor_publico','vigor_sem_texto','previsto','concluido','avaliacao','sem_info'];
+const ORDNIV=ORD_EST;
 const docsPais=k=>{const c=C.find(x=>x.k===k);return [...c.docs.map(d=>({...d,lista:'d'})),...c.acts.map(d=>({...d,lista:'a'}))]};
 function pDoc(d){
  const v=vig(d);
- return `<div class="doc${d.lista==='a'?' act':''} ${v}" data-pd>${badge(v)}<h4>${orig(d,'t')}</h4>${liga(d)}${dtags(d)}
+ return `<div class="doc${d.lista==='a'?' act':''} ${v}" data-pd data-g="${d.estado_nivel}">${badge(v)}<h4>${orig(d,'t')}</h4>${liga(d)}${dtags(d)}
  <div class="meta"><span class="t">${esc(tr(d,d.lista==='a'?'per':'tp'))}</span><span>${esc(tr(d,d.lista==='a'?'es':'per'))}</span></div>
  ${d.lista==='d'?`<p><b>${t('fic.estado')}</b> ${esc(tr(d,'es'))}</p><p><b>${t('fic.ambito')}</b> ${esc(tr(d,'am'))}</p>`:`<p>${d.lab?`<b>${t('fic.lab')}</b> ${esc(tr(d,'lab'))}`:`<span class="miss">${t('fic.labpor')}</span>`}</p>`}
  <p class="acc">${d.u?`<a href="${esc(d.u)}">${t(d.lista==='a'?'fic.abrirfonte':'fic.abrirdoc')}</a>`:`<span class="miss">${t('fic.semtexto')}</span>`} · <span class="src">${d.src?`<a href="${esc(d.src)}">${esc(fnm(d.f))}</a>`:esc(fnm(d.f))}</span></p></div>`;
@@ -2101,7 +2112,7 @@ function renderPais(k,sec,anim){
  if(anim)play(corpo.firstElementChild,'entra');
  document.title=cn(c)+' · '+t('titulo');
 }
-const ordemNivel=(p,q)=>ORDNIV.indexOf(p.estado_nivel)-ORDNIV.indexOf(q.estado_nivel)||String(q.per).localeCompare(String(p.per));
+const ordemNivel=ordEst;
 function pSecao(c,sec,D,SS,RI){
  const k=c.k;
  if(sec==='visao-geral'){
@@ -2118,9 +2129,9 @@ function pSecao(c,sec,D,SS,RI){
   <div class="pbox" data-pv="global"><h3>${t('rd.v.gl')}</h3>${gl.length?`<ul class="plsin">${gl.map(e=>`<li><a href="#g-${esc(e.id)}">${esc(tr(e,'titulo'))}</a><span class="m">${esc(tr(e.paises[k],'texto'))}</span></li>`).join('')}</ul>`:`<p>${t('gl.semdados')}</p>`}</div>`;
  }
  if(sec==='registo'){
-  const V=D.filter(d=>!pst.dim||(d.dimensoes||[]).includes(pst.dim));
+  const V=D.filter(d=>!pst.dim||(d.dimensoes||[]).includes(pst.dim)).sort(ordEst);
   return `<div class="sfilters"><div class="fgroup" role="group" aria-label="${t('d.dim')}"><span>${t('d.dim')}</span>${[['',t('todas')],...DIMS.map(d=>[d,t('dim.'+d)])].map(([v,tx])=>`<button data-pdim="${v}" aria-pressed="${pst.dim===v}">${tx}</button>`).join('')}</div></div>
-  <p class="hint" data-pcount>${t('d.count',{n:V.length,t:D.length})}</p><div class="docs">${V.map(pDoc).join('')||`<p class="hint">${t('d.nenhum')}</p>`}</div>`;
+  <p class="hint" data-pcount>${t('d.count',{n:V.length,t:D.length})}</p><div class="docs">${comSep(V,pDoc)||`<p class="hint">${t('d.nenhum')}</p>`}</div>`;
  }
  if(sec==='indicadores'){
   return `<p class="hint">${t('rd.ind.leg')}</p><div class="ind">${IND.map(i=>{const m=mk(c.d?c.d[i[0]]:null);return `<div data-pi="${i[0]}"><i class="${m[0]}"></i><span>${esc(i[1])}</span><em>${m[1]}</em></div>`}).join('')}</div>
