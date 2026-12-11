@@ -156,7 +156,7 @@ const MESL = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho
 const [a, m, d] = rv.split('-');
 const cite = `Fernandes, F. S. (${a}). Registo das políticas públicas de laboratório clínico nos PALOP. Versão de ${+d} de ${MESL[m - 1]} de ${a}. https://filipadesousafernandes-sketch.github.io/registo-lab-palop/.`;
 igual('Como citar (rodapé e metodologia)', await page.evaluate(() => [document.getElementById('f-cite').textContent, document.getElementById('m-cite').textContent]), [cite, cite]);
-igual('Declaração de interesses', await page.evaluate(() => document.querySelector('[data-i18n="h083"]').textContent.includes('O registo não avalia projetos nem organizações, incluindo aqueles em que a autora participa.')), true);
+igual('Declaração de interesses', await page.evaluate(() => document.querySelector('[data-i18n="h083"]').textContent.includes('O registo não avalia projetos nem organizações, incluindo aqueles em que a autora participa ou que os financiam.')), true);
 // Ordem das listas de documentos: estado (em vigor com texto, em vigor sem texto, previstos, concluídos, avaliações, sem informação)
 // e, dentro de cada estado, do mais recente para o mais antigo pelo início do período; separador antes de cada grupo
 const ORD = ['vigor_publico', 'vigor_sem_texto', 'previsto', 'concluido', 'avaliacao', 'sem_info'];
@@ -202,6 +202,38 @@ igual('Ordem · Registo (tema) · lista filtrável', await page.$$eval('#d-lista
     SN.sinais.map(s => [EF[s.forca], EF[s.forca]]));
   igual('Etiquetas de horizonte com a definição', await page.$$eval('#s-cards .card .cfoot [data-def="h"]', l => l.map(e => e.title)),
     SN.sinais.map(s => s.horizonte_fim ? EH[s.horizonte] + ' / ' + EH[s.horizonte_fim] : EH[s.horizonte]));
+}
+// Declaração de interesses, «Ligação à autora» e «A autora participa neste projeto»
+{
+  const I18 = ler('i18n.json');
+  const D = I18.html.h083, U = I18.ui;
+  const AU = AT;
+  igual('Declaração de interesses: nomes próprios no original nas quatro línguas', ['pt', 'fr', 'en', 'es'].map(l => ['Novos Horizontes para Cuidados Especializados e Telemedicina na Guiné-Bissau II', 'Hospital Militar Principal', 'Otimização da capacidade diagnóstica de tumores hematológicos em Moçambique', 'Camões, I.P.', 'Secretaria-Geral Ibero-Americana', 'Associação Hemato Pa Bô'].every(n => D[l].includes(n))), [true, true, true, true]);
+  for (const l of ['pt', 'fr', 'en', 'es']) {
+    await page.goto(BASE + (l === 'pt' ? '' : '?lang=' + l) + '#inicio');
+    await page.waitForSelector('#i-decl');
+    igual(`Declaração no Início (${l})`, (await page.$eval('#i-decl', e => e.textContent)).trim(), D[l]);
+    await page.goto(BASE + (l === 'pt' ? '' : '?lang=' + l) + '#declaracao-interesses');
+    await page.waitForSelector('#met-interesses');
+    const m = await page.$eval('#met-interesses', e => ({h: e.querySelector('h2').textContent, p: [...e.querySelectorAll('p')].map(p => p.textContent)}));
+    igual(`Metodologia: secção da declaração e regra (${l})`, [m.h, m.p[0], m.p[1]], [U['au.titulo'][l], D[l], U['au.regra'][l]]);
+    igual(`Metodologia sem a declaração repetida da nota dos Atores (${l})`, await page.$$eval('#m-corpo [data-decl]', x => x.length), 0);
+  }
+  const LA = AU.atores.filter(a => a.ligacao_autora).map(a => a.id);
+  await page.goto(BASE + '#tema/atores');
+  await page.waitForSelector('#a-groups .agh');
+  while (await page.$('#a-groups .agh[aria-expanded="false"]')) await page.click('#a-groups .agh[aria-expanded="false"]');
+  igual('Infografia: «Ligação à autora» nos atores com ligacao_autora', await page.$$eval('#a-groups .aa', l => l.filter(b => b.querySelector('[data-ligaut]')).map(b => b.dataset.ai).sort()), LA.slice().sort());
+  for (const [k, L] of Object.entries(AU.ligacoes.reduce((o, l) => ((o[l.pais] = o[l.pais] || []).push(l), o), {}))) {
+    await page.goto(BASE + '#pais/' + k + '/atores');
+    await page.waitForSelector('#p-corpo .llist');
+    const v = await page.$$eval('#p-corpo .lrow', l => l.map(r => [!!r.querySelector('.lr-h [data-ligaut]'), !!r.querySelector('[data-part]')]));
+    const exp = L.map(l => [LA.includes(l.ator), !!l.participacao_autora]);
+    igual(`Atores de ${k}: etiquetas de ligação e de participação da autora`, v.map(x => x.join()).sort(), exp.map(x => x.join()).sort());
+  }
+  await page.goto(BASE + '#pais/guine-bissau/atores');
+  await page.waitForSelector('#p-corpo [data-part] a');
+  igual('«A autora participa neste projeto» leva à declaração', await page.$eval('#p-corpo [data-part] a', a => [a.textContent, a.getAttribute('href')]), [U['au.part'].pt, '#declaracao-interesses']);
 }
 // Contacto único: o endereço aparece uma vez por página ou secção, nunca item a item
 const MAIL = 'mailto:' + SITE.contacto;

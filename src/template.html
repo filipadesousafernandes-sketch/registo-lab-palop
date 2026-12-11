@@ -560,6 +560,12 @@ header.band h1{font-size:clamp(24px,3vw,36px);max-width:none}
 @media(max-width:560px){#v-inicio>section.band:not(.topo){padding-top:12px;padding-bottom:12px}#v-inicio #i-sobre{padding-top:24px}}
 .cnota{font-size:14.5px;color:var(--mute);background:var(--panel2);box-shadow:inset 3px 0 0 var(--mus);padding:10px 14px;margin:0 0 16px;max-width:90ch}
 .cnota a{color:var(--ink);font-weight:600}
+.aut{display:inline-block;font-size:12px;font-weight:500;letter-spacing:.02em;color:var(--mute);border:1px dashed var(--line);padding:0 6px;margin:2px 0 6px;text-align:left}
+.aut a,a.aut{color:var(--mute)}
+p.aut{border:0;padding:0;margin:2px 0 6px}
+p.aut a{border:1px dashed var(--line);padding:0 6px}
+.lr-h .aut,.pa .aut,.asum .aut{margin:0 6px;font-size:12px}
+.aa .aut{display:block;width:max-content;margin:3px 0 0}
 .snota{font-size:14.5px;color:var(--mute);line-height:1.55;margin:0 0 16px;max-width:95ch}
 .snota p{margin:0 0 6px}
 .snota a{color:var(--ink);font-weight:600}
@@ -741,7 +747,7 @@ small.trad{display:block;font-size:.72em;font-weight:400;color:var(--mute);margi
 <section class="band" id="i-novidades"><div class="wrap"><h2 class="h-small" id="i-nov-t"></h2><p class="inov-d" id="i-nov-d"></p><ul class="inov-l" id="i-nov-l"></ul></div></section>
 <section class="band inotas" id="i-notas"><div class="wrap">
 <p class="inota" data-i18n="h185">O registo usa apenas fontes públicas e não representa posições institucionais. Não avalia projetos nem organizações, incluindo aqueles em que a autora participa.</p>
-<p class="inota" data-i18n="h083">Declaração de interesses: a autora é cofundadora da Associação Hemato Pa Bô e participa no projeto Novos Horizontes (IMVF). O registo não avalia projetos nem organizações, incluindo aqueles em que a autora participa.</p>
+<p class="inota" id="i-decl" data-i18n="h083">Declaração de interesses: a autora é cofundadora da Associação Hemato Pa Bô; participa no projeto Novos Horizontes para Cuidados Especializados e Telemedicina na Guiné-Bissau II, implementado pelo IMVF em parceria com o Hospital Militar Principal e financiado pela Cooperação Portuguesa; e integra a equipa do projeto de cooperação triangular «Otimização da capacidade diagnóstica de tumores hematológicos em Moçambique» (Brasil, Portugal, Moçambique e Paraguai), financiado pelo Camões, I.P., e gerido pela Secretaria-Geral Ibero-Americana. O registo não avalia projetos nem organizações, incluindo aqueles em que a autora participa ou que os financiam.</p>
 </div></section>
 <div class="ifoot"><div class="wrap"><span data-i18n="h014">Registo independente, a partir de fontes públicas. Não representa posições institucionais.</span><span class="ifoot-d" id="i-rev"></span><span class="ifoot-c" id="i-cite"></span><span class="ifoot-ct" id="i-contacto" hidden></span><div class="langs langs-p" role="group" aria-label="Língua" data-i18n-al="a011"><button type="button" data-lang="pt" lang="pt" aria-label="Português" aria-pressed="true">PT</button><button type="button" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button><button type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button></div></div></div>
 </div><!-- /v-inicio -->
@@ -946,7 +952,7 @@ small.trad{display:block;font-size:.72em;font-weight:400;color:var(--mute);margi
 <div class="box"><h3 data-i18n="h077">Fontes</h3><p data-i18n="h078">Fichas técnicas e agradecimentos dos documentos, sites oficiais de projetos, IATI, dados do Fundo Global e plataforma "From Whom to Whom" da OMS. Uma ligação sem fonte pública não é incluída.</p></div>
 <div class="box"><h3 data-i18n="h079">Ligação ao Registo</h3><p data-i18n="h080">Quando o documento da ligação consta do Registo, a lista de ligações inclui uma ligação para a ficha do país.</p></div>
 <div class="box"><h3 data-i18n="h081">Revisão</h3><p data-i18n="h082">Última revisão: <span class="mono" id="a-rev2"></span>. A lista é atualizada à medida que forem identificadas novas fontes públicas.</p></div>
-<div class="box" style="grid-column:1/-1"><p data-i18n="h083">Declaração de interesses: a autora é cofundadora da Associação Hemato Pa Bô e participa no projeto Novos Horizontes (IMVF). O registo não avalia projetos nem organizações, incluindo aqueles em que a autora participa.</p></div>
+<div class="box" style="grid-column:1/-1" data-decl><p data-i18n="h083">Declaração de interesses: a autora é cofundadora da Associação Hemato Pa Bô; participa no projeto Novos Horizontes para Cuidados Especializados e Telemedicina na Guiné-Bissau II, implementado pelo IMVF em parceria com o Hospital Militar Principal e financiado pela Cooperação Portuguesa; e integra a equipa do projeto de cooperação triangular «Otimização da capacidade diagnóstica de tumores hematológicos em Moçambique» (Brasil, Portugal, Moçambique e Paraguai), financiado pelo Camões, I.P., e gerido pela Secretaria-Geral Ibero-Americana. O registo não avalia projetos nem organizações, incluindo aqueles em que a autora participa ou que os financiam.</p></div>
 </div>
 </div></section>
 </div><!-- /v-atores -->
@@ -1323,7 +1329,10 @@ const sortV=l=>l.map(x=>({...x,v:vig(x)})).sort(ordEst);
 const cnt=l=>{const n={vigor:0,prep:0,ref:0,past:0};l.forEach(x=>n[x.v]++);return n};
 const sumL=n=>[['vigor','sum.vigor'],['prep','sum.prep'],['ref','sum.ref'],['past','sum.past']].filter(z=>n[z[0]]).map(z=>`${n[z[0]]} ${t(z[1])}`).join(' · ');
 /* Documentos de outras áreas: etiqueta discreta com a área e o ponto de ligação ao laboratório clínico */
-const liga=d=>d.ligacao_area?`<p class="liga"><span class="liga-t">${t('liga',{a:esc(tr(d,'ligacao_area'))})}</span> ${esc(tr(d,'ligacao_lab')||'')}</p>`:'';
+/* Autora: «A autora participa neste projeto» (participacao_autora) e «Ligação à autora» nos atores (ligacao_autora), com ligação para a declaração de interesses */
+const partA=o=>o&&o.participacao_autora?`<p class="aut" data-part><a href="#declaracao-interesses">${t('au.part')}</a></p>`:'';
+const ligA=a=>a&&a.ligacao_autora?` <a class="aut" data-ligaut href="#declaracao-interesses">${t('au.lig')}</a>`:'';
+const liga=d=>partA(d)+(d.ligacao_area?`<p class="liga"><span class="liga-t">${t('liga',{a:esc(tr(d,'ligacao_area'))})}</span> ${esc(tr(d,'ligacao_lab')||'')}</p>`:'');
 const nvTag=n=>n?`<span class="nv" data-nv="${n}"><i class="nvi ${n}" aria-hidden="true"></i>${t('nv.'+n)}</span>`:'';
 const dtags=d=>`<div class="dtags">${nvTag(d.estado_nivel)}${d.adocao_por_confirmar?`<span class="nv adoc" data-adoc>${t('nv.adocao')}</span>`:''}${(d.dimensoes||[]).map(x=>`<span class="dtag" data-dim="${x}">${t('dim.'+x)}</span>`).join('')}</div>`;
 const badge=v=>`<span class="vb ${v}">${VL[v]}</span>`;
@@ -1480,7 +1489,7 @@ function sMeta(s){const L=sFontes(s),ni=L.filter(x=>x.independente).length,h=s.h
 /* Cartão completo de um sinal; semId nas cópias (visão regional e páginas de país), para não repetir âncoras */
 const sCard=(s,semId)=>`<article class="card"${semId?'':` id="s-${esc(s.id)}"`} data-sid="${esc(s.id)}">
  <div class="cmeta"><span class="tipo">${esc(tr(s,'tipo'))}</span><span>${ico('cal')} ${esc(fdate(s.data))}</span></div>
- <h3>${esc(tr(s,'titulo'))}</h3>
+ <h3>${esc(tr(s,'titulo'))}</h3>${partA(s)}
  <div class="chips" aria-label="${t('paises')}">${s.paises.map(k=>`<button data-goto="pais/${esc(k)}/registo" title="${t('abrir.ficha')}">${esc(nome(k))}</button>`).join('')}</div>
  <div>${s.paises.map(k=>ctxPais(k,s.paises.length>1)).join('')}</div>
  <div class="blk"><h4>${t('s.sinal')}</h4><p>${esc(tr(s,'sinal'))}</p></div>
@@ -1676,7 +1685,7 @@ function renderGraph(anim){
  ifg.classList.add('has');
  document.getElementById('a-groups').innerHTML=GRP.map(([g,lab])=>{const L=byG[g]||[],n=L.filter(a=>linkA.has(a.id)).length,op=ast.open.has(g);
   return `<div class="ag${n?' lk':''}"><button class="agh" data-tg="${g}" aria-expanded="${op}" aria-controls="ag-${g}"><span class="agn">${esc(lab)}</span><span class="agc"><b class="num">${L.length}</b>${t(L.length===1?'ator':'atores')}</span>${n?`<span class="tag">${pl(n,'n.ligados')}</span>`:'<span></span>'}<i class="chev" aria-hidden="true"></i></button>
-  <ul class="agl" id="ag-${g}"${op?'':' hidden'}>${L.map(a=>`<li><button class="aa${linkA.has(a.id)?' on':''}" data-ai="${a.id}" aria-pressed="${s.t==='a'&&s.k===a.id}"><b>${orig(a,'nome')}</b><span>${esc(tr(a,'tipo'))} · ${esc(tr(a,'origem'))}</span></button></li>`).join('')}</ul></div>`}).join('');
+  <ul class="agl" id="ag-${g}"${op?'':' hidden'}>${L.map(a=>`<li><button class="aa${linkA.has(a.id)?' on':''}" data-ai="${a.id}" aria-pressed="${s.t==='a'&&s.k===a.id}"><b>${orig(a,'nome')}</b><span>${esc(tr(a,'tipo'))} · ${esc(tr(a,'origem'))}</span>${a.ligacao_autora?`<span class="aut" data-ligaut>${t('au.ligc')}</span>`:''}</button></li>`).join('')}</ul></div>`}).join('');
  document.getElementById('a-paises').innerHTML=C.map(c=>{const n=new Set(LF.filter(l=>l.pais===c.k).map(l=>l.ator)).size;
   return `<button class="cty${linkP.has(c.k)?' lit':''}" data-cp="${c.k}" aria-pressed="${s.t==='p'&&s.k===c.k}" aria-label="${esc(cn(c))}: ${pl(n,'n.atoresligados')}"><span class="dot"><b class="num">${n}</b></span><span class="cn">${esc(cn(c))}<small>${t(n===1?'atorligado':'atoresligados')}</small></span></button>`}).join('');
  /* Grupo fechado: uma linha a partir do cabeçalho; grupo aberto: uma linha por ator */
@@ -1714,10 +1723,10 @@ function renderDetail(){
  const s=ast.sel,anl=l=>atorById[l.ator]||{nome:l.ator};
  const D=LF.filter(l=>s.t==='p'?l.pais===s.k:l.ator===s.k).sort((p,q)=>cmpL(anl(p).nome,anl(q).nome)||cmpL(nome(p.pais),nome(q.pais)));
  const sum=s.t==='p'?`<b>${esc(nome(s.k))}</b> · ${pl(D.length,'n.ligacoes')} · ${pl(new Set(D.map(l=>l.ator)).size,'n.atores')}`
-  :`<b>${orig(atorById[s.k],'nome')}</b> · ${pl(D.length,'n.ligacoes')} · ${pl(new Set(D.map(l=>l.pais)).size,'n.paises')}`;
+  :`<b>${orig(atorById[s.k],'nome')}</b>${ligA(atorById[s.k])} · ${pl(D.length,'n.ligacoes')} · ${pl(new Set(D.map(l=>l.pais)).size,'n.paises')}`;
  document.getElementById('a-detail').innerHTML=`<p class="asum">${sum}${ast.r?` <span style="color:var(--mute);font-size:.7em">(${t('papel').toLowerCase()}: ${ROLES.find(x=>x[0]===ast.r)[1].toLowerCase()})</span>`:''}</p>`+
-  (D.length?`<ul class="llist">${D.map((l,i)=>`<li class="lrow" style="--d:${Math.min(i,15)*40}ms"><div class="lr-h"><b>${orig(anl(l),'nome')}</b>${s.t==='a'?`<button class="pb" data-goto="${esc(l.pais)}" title="${t('abrir.ficha')}">${esc(nome(l.pais))}</button>`:''}<span class="lr-pap">${esc(tr(l,'papel'))}</span></div><span class="lr-per">${esc(tr(l,'periodo'))}</span>
-  <p class="lr-o">${esc(tr(l,'objeto'))}${REG[l.i]?`<a class="reg" href="#${esc(l.pais)}">${t('ver.registo')}</a>`:''}</p><p class="lr-f">${t('fonte')}: ${fontes(l)}</p></li>`).join('')}</ul>`:`<p class="anote">${t('a.nenhuma')}</p>`)+
+  (D.length?`<ul class="llist">${D.map((l,i)=>`<li class="lrow" style="--d:${Math.min(i,15)*40}ms"><div class="lr-h"><b>${orig(anl(l),'nome')}</b>${s.t==='a'?'':ligA(anl(l))}${s.t==='a'?`<button class="pb" data-goto="${esc(l.pais)}" title="${t('abrir.ficha')}">${esc(nome(l.pais))}</button>`:''}<span class="lr-pap">${esc(tr(l,'papel'))}</span></div><span class="lr-per">${esc(tr(l,'periodo'))}</span>
+  ${partA(l)}<p class="lr-o">${esc(tr(l,'objeto'))}${REG[l.i]?`<a class="reg" href="#${esc(l.pais)}">${t('ver.registo')}</a>`:''}</p><p class="lr-f">${t('fonte')}: ${fontes(l)}</p></li>`).join('')}</ul>`:`<p class="anote">${t('a.nenhuma')}</p>`)+
   `<p class="anote">${t('a.nota')}</p>`;
 }
 function renderAtores(){renderGraph(true);renderDetail()}
@@ -1867,7 +1876,7 @@ function rItem(x){
  const [a,m,d]=x.data.split('-').map(Number),s=x.sinal&&rSinal(x.sinal),cl=(RLEIT.find(r=>r[0]===x.leitura)||[,'rt-ter'])[1];
  return `<article class="ritem" data-ri="${x.i}"><div class="rdate"><b class="num">${d}</b><span>${MES[m-1]} ${a}</span></div>
  <div class="rbody"><div class="rmeta"><span class="rtag ${cl}">${esc(rLeit(x.leitura))}</span><span class="rpais">${esc(rNome(x.pais))}</span></div>
- <h3>${esc(tr(x,'titulo'))}</h3><p>${esc(tr(x,'resumo'))}</p>
+ <h3>${esc(tr(x,'titulo'))}</h3>${partA(x)}<p>${esc(tr(x,'resumo'))}</p>
  <div class="rlinks"><a class="rsrc" href="${esc(x.fonte.url)}">${esc(fnm(x.fonte.nome))} →</a>${x.tipo?`<span class="rtipo">${esc(t('rtipo.'+x.tipo))}</span>`:''}${s?`<a class="rref" href="#s-${esc(s.id)}">${t('reforca')}: ${esc(tr(s,'titulo'))}</a>`:''}</div></div></article>`;
 }
 function renderRadar(anim){
@@ -2120,7 +2129,7 @@ function renderPalop(){
   const por={};for(const l of AT.ligacoes)(por[l.ator]=por[l.ator]||[]).push(l);
   const multi=Object.entries(por).filter(([,L])=>new Set(L.map(l=>l.pais)).size>=2).sort((p,q)=>cmpL((atorById[p[0]]||{}).nome,(atorById[q[0]]||{}).nome));
   document.getElementById('pal-atores').innerHTML=multi.map(([id,L])=>{const a=atorById[id];
-   return `<div class="pa" data-pa="${esc(id)}"><b>${orig(a,'nome')}</b>${C.filter(c=>L.some(l=>l.pais===c.k)).map(c=>`<span><a href="#pais/${c.k}/atores">${esc(cn(c))}</a>: ${esc([...new Set(L.filter(l=>l.pais===c.k).map(l=>tr(l,'papel')))].join(', '))}</span>`).join(' · ')}</div>`}).join('');
+   return `<div class="pa" data-pa="${esc(id)}"><b>${orig(a,'nome')}</b>${ligA(a)}${C.filter(c=>L.some(l=>l.pais===c.k)).map(c=>`<span><a href="#pais/${c.k}/atores">${esc(cn(c))}</a>: ${esc([...new Set(L.filter(l=>l.pais===c.k).map(l=>tr(l,'papel')))].join(', '))}</span>`).join(' · ')}</div>`}).join('');
   /* Indicadores lado a lado: sem ordenação nem pontuação */
   document.getElementById('pal-ind').innerHTML=`<thead><tr><th>${t('rd.indicador')}</th>${C.map(c=>`<th scope="col">${esc(cn(c))}</th>`).join('')}</tr></thead><tbody>${IND.map(([k,lab])=>`<tr><th scope="row">${esc(lab)}</th>${C.map(c=>`<td>${yn(c.d?c.d[k]:null)}</td>`).join('')}</tr>`).join('')}</tbody>`;
   scan(document.getElementById('v-palop'),AGAIN);
@@ -2195,8 +2204,8 @@ function pSecao(c,sec,D,SS,RI){
  }
  if(sec==='atores'){
   const L=AT.ligacoes.filter(l=>l.pais===k).sort((p,q)=>cmpL((atorById[p.ator]||{}).nome,(atorById[q.ator]||{}).nome));
-  return `<p><a href="#tema/atores/${k}">${t('rd.a.infografia')}</a></p><ul class="llist">${L.map(l=>{const a=atorById[l.ator]||{nome:l.ator};return `<li class="lrow" data-pl><div class="lr-h"><b>${orig(a,'nome')}</b><span class="lr-pap">${esc(tr(l,'papel'))}</span></div><span class="lr-per">${esc(tr(l,'periodo'))}</span>
-  <p class="lr-o">${esc(tr(l,'objeto'))}</p><p class="lr-f">${t('fonte')}: ${fontes(l)}</p></li>`}).join('')}</ul><p class="anote">${t('a.nota')}</p>`;
+  return `<p><a href="#tema/atores/${k}">${t('rd.a.infografia')}</a></p><ul class="llist">${L.map(l=>{const a=atorById[l.ator]||{nome:l.ator};return `<li class="lrow" data-pl><div class="lr-h"><b>${orig(a,'nome')}</b>${ligA(a)}<span class="lr-pap">${esc(tr(l,'papel'))}</span></div><span class="lr-per">${esc(tr(l,'periodo'))}</span>
+  ${partA(l)}<p class="lr-o">${esc(tr(l,'objeto'))}</p><p class="lr-f">${t('fonte')}: ${fontes(l)}</p></li>`}).join('')}</ul><p class="anote">${t('a.nota')}</p>`;
  }
  if(sec==='sinais'){
   const cn0=cNota('ct.sin')+sNota(false);
@@ -2224,12 +2233,16 @@ document.getElementById('v-pais').addEventListener('click',e=>{
 function renderMetodologia(){
  const fontesM=[['registo','#metodologia-registo','section#metodologia'],['atores','','section[aria-labelledby="a-met-h"]'],['sistemas','','section[aria-labelledby="y-met-h"]'],['sinais','','section#sinais-metodologia'],['radar','','section[aria-labelledby="r-met-h"]']];
  const corpo=document.getElementById('m-corpo');corpo.innerHTML='';
- document.getElementById('m-nav').innerHTML=fontesM.map(([k])=>`<button type="button" data-mn="${k}">${t('rd.m.'+k)}</button>`).join('')+`<button type="button" data-mn="contacto">${t('ct.met.t')}</button>`;
+ document.getElementById('m-nav').innerHTML=fontesM.map(([k])=>`<button type="button" data-mn="${k}">${t('rd.m.'+k)}</button>`).join('')+`<button type="button" data-mn="interesses">${t('au.titulo')}</button><button type="button" data-mn="contacto">${t('ct.met.t')}</button>`;
  for(const [k,,sel] of fontesM){const s=document.querySelector('#v-registo '+sel+',#v-atores '+sel+',#v-sistemas '+sel+',#v-sinais '+sel);if(!s)continue;
   const cl=s.cloneNode(true);for(const x of [cl,...cl.querySelectorAll('[id]')])x.removeAttribute('id');
   for(const x of cl.querySelectorAll('[data-i18n],[data-i18n-al]')){x.removeAttribute('data-i18n');x.removeAttribute('data-i18n-al')}
   for(const x of cl.querySelectorAll('.rv'))x.classList.add('in','done');
+  for(const x of cl.querySelectorAll('[data-decl]'))x.remove();
   cl.dataset.mt=k;cl.id='met-'+k;corpo.appendChild(cl)} /* Correções e contributos: contacto único */
+ {const s=document.createElement('section');s.className='band annex';s.id='met-interesses';s.dataset.mt='interesses';
+  s.innerHTML=`<div class="wrap"><div class="annex-head"><h2>${t('au.titulo')}</h2></div><div class="box"><p>${esc(document.getElementById('i-decl').textContent)}</p><p>${t('au.regra')}</p><p>${t('au.orgs')}</p></div></div>`;
+  corpo.appendChild(s)}
  {const s=document.createElement('section');s.className='band annex';s.id='met-contacto';s.dataset.mt='contacto';
   s.innerHTML=`<div class="wrap"><div class="annex-head"><h2>${t('ct.met.t')}</h2></div><div class="box">${cNota('ct.met')}</div></div>`;
   corpo.appendChild(s)}
@@ -2284,6 +2297,7 @@ const fromHash=()=>{
   if(p[1]!==k||p[2]!==s)history.replaceState(null,'','#pais/'+k+'/'+s);
   const ja=curView==='pais'&&pst.k===k;view('pais');renderPais(k,s,ja&&!first);if(!ja)up()}
  else if(h==='metodologia'){view('metodologia');renderMetodologia();up()}
+ else if(h==='declaracao-interesses'){view('metodologia');renderMetodologia();document.getElementById('met-interesses').scrollIntoView()}
  else if(h==='sinais'){view('sinais');subS('sinais');up()}
  else if(h==='radar'){view('sinais');subS('radar');marcaMenu('tab-radar');up()}
  else if(h==='global-local'){view('sinais');subS('global');marcaMenu('tab-global');up()}
