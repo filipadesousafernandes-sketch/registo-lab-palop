@@ -115,7 +115,7 @@ await page.goto(BASE + '#lacunas');
 await page.waitForSelector('#l-lista .lpais');
 igual('Página «O que falta saber»: lacunas por país', await page.$$eval('#l-lista .lpais', l => l.map(s => [s.dataset.lp, s.querySelectorAll('li').length])), P.map(c => [c.k, LAC[c.k]]));
 igual('Página «O que falta saber»: total', await page.$eval('#l-count', e => e.textContent), `${Object.values(LAC).reduce((a, b) => a + b, 0)} lacunas nos seis países.`);
-igual('«Escreva-nos» só com contacto definido', await page.$$eval('#l-lista a.lm', l => l.length > 0), !!SITE.contacto);
+igual('Sem pedidos de contacto item a item nas lacunas', await page.$$eval('#l-lista a.lm, #l-lista [href^="mailto:"]', l => l.length), 0);
 igual('Ligação na Metodologia', await page.evaluate(() => [...document.querySelectorAll('#metodologia a')].some(a => a.getAttribute('href') === '#lacunas')), true);
 
 // Sinais: fontes, histórico, revisão, contestação e contexto dos países
@@ -127,7 +127,7 @@ for (const s of SN.sinais) {
   igual(`Sinal ${s.id}: fontes e independentes`, await page.$eval(`[data-sm="${s.id}"] [data-nf]`, e => [+e.dataset.nf, +e.dataset.ni]), [L.length, L.filter(x => x.independente).length]);
   igual(`Sinal ${s.id}: histórico`, await page.$eval(`[data-sm="${s.id}"] [data-hist]`, e => (e.textContent.match(/\d{2}\.\d{2}\.\d{4}/g) || []).length), s.historico.length);
   igual(`Sinal ${s.id}: contexto dos países`, await page.$$eval(`#s-${s.id} .pctx`, l => l.map(e => e.dataset.ctx)), s.paises.filter(k => SY.paises.some(p => p.k === k)));
-  igual(`Sinal ${s.id}: contestação só com contacto`, await page.$$eval(`[data-sm="${s.id}"] a.contest`, l => l.length), SITE.contacto ? 1 : 0);
+  igual(`Sinal ${s.id}: sem botão de contacto no cartão`, await page.$$eval(`#s-${s.id} a.contest, #s-${s.id} [href^="mailto:"]`, l => l.length), 0);
 }
 igual('Tabela de critérios de força na Metodologia', await page.$$eval('table.crit tr', l => l.length), 3);
 
@@ -138,6 +138,19 @@ const [a, m, d] = rv.split('-');
 const cite = `Fernandes, F. S. (${a}). Registo das políticas de laboratório clínico nos PALOP. Versão de ${+d} de ${MESL[m - 1]} de ${a}. https://filipadesousafernandes-sketch.github.io/registo-lab-palop/.`;
 igual('Como citar (rodapé e metodologia)', await page.evaluate(() => [document.getElementById('f-cite').textContent, document.getElementById('m-cite').textContent]), [cite, cite]);
 igual('Declaração de interesses', await page.evaluate(() => document.querySelector('[data-i18n="h083"]').textContent.includes('O registo não avalia projetos nem organizações, incluindo aqueles em que a autora participa.')), true);
+// Contacto único: o endereço aparece uma vez por página ou secção, nunca item a item
+const MAIL = 'mailto:' + SITE.contacto;
+igual('Contacto definido em data/site.json', SITE.contacto, 'desousa_github@protonmail.com');
+for (const l of ['pt', 'fr', 'en', 'es']) {
+  const q = l === 'pt' ? '' : '?lang=' + l;
+  for (const [h, sel, rot] of [['#lacunas', '#l-contacto .cnota', 'O que falta saber'], ['#tema/sinais', '#s-contacto .cnota', 'Sinais (tema)'], ['#pais/angola/falta-saber', '#p-corpo .cnota', 'País · o que falta saber'],
+    ['#pais/angola/sinais', '#p-corpo .cnota', 'País · sinais'], ['#metodologia', '#met-contacto .cnota', 'Metodologia · Correções e contributos'], ['#tema/registo', '#f-contacto', 'Rodapé'], ['#inicio', '#i-contacto', 'Rodapé da abertura']]) {
+    await page.goto(BASE + q + h);
+    await page.waitForTimeout(80);
+    igual(`[${l}] ${rot}: uma nota com o endereço`, await page.evaluate(s => [...document.querySelectorAll(s)].filter(e => e.offsetParent).map(e => [...e.querySelectorAll('a[href^="mailto:"]')].map(a => [a.getAttribute('href'), a.textContent])), sel), [[[MAIL, SITE.contacto]]]);
+    igual(`[${l}] ${rot}: sem botões de contacto por item`, await page.$$eval('#app a.contest, #app a.lm', x => x.filter(e => e.offsetParent).length), 0);
+  }
+}
 igual('Erros de JavaScript', erros, []);
 
 await browser.close();

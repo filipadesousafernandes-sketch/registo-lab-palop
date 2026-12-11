@@ -110,7 +110,7 @@ igual('Visão regional: sem anéis', await page.$$eval('#pal-map .ring, #i-map .
 
 // 4. Metodologia e menu
 await page.goto(BASE + '#metodologia');
-igual('Metodologia: notas dos cinco temas', await page.$$eval('#m-corpo > section', l => l.map(s => s.dataset.mt)), ['registo', 'atores', 'sistemas', 'sinais', 'radar']);
+igual('Metodologia: notas dos cinco temas', await page.$$eval('#m-corpo > section', l => l.map(s => s.dataset.mt)), ['registo', 'atores', 'sistemas', 'sinais', 'radar', 'contacto']);
 await page.goto(BASE);
 await page.click('#tab-paises');
 igual('Menu «Países»: PALOP e os seis', await page.$$eval('#dd-paises a', l => l.map(a => a.getAttribute('href'))), ['#palop', ...P.map(c => '#pais/' + c.k + '/visao-geral')]);

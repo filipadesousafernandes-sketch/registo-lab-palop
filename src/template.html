@@ -424,6 +424,10 @@ header.band .wrap{position:relative}
 .langs button:focus-visible{outline:2px solid var(--mus);outline-offset:1px}
 .lang-nota{margin:0;font-size:11.5px;color:var(--mute);max-width:26ch;text-align:right;line-height:1.35}
 .lang-nota[hidden]{display:none}
+/* Texto corrido justificado, com hifenização (a língua vem de <html lang>); títulos, botões, etiquetas, menus,
+   tabelas, números, fontes e legendas curtas ficam alinhados à esquerda */
+p,dd,.box li,.preg li,.inov-l li,.inds li,.isobre p{text-align:justify;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:6 3 3}
+:is(td,th,button,label,.fontes,.acc,.pctx,.sfmeta,.yfonte,.lr-f,.gsrc,.meta,.dmeta,.hint,.revisto,.stamp,.legend,.inum-nota,.cite,.cnota,.status,.car-f,.ef,.ewide-p,.icard p,.lang-nota,.just,.ifoot,.liga,.ditem .dmeta) ,:is(td,th,.fontes,.acc,.pctx,.sfmeta,.yfonte,.gsrc,.meta,.dmeta,.hint,.stamp,.inum-nota,.cite,.cnota,.status,.ifoot,.liga) p{text-align:left;hyphens:manual;-webkit-hyphens:manual}
 /* Redesenho: menu, faixas escuras de topo, carrossel, páginas de país e regional */
 .navbar{margin-top:clamp(10px,1.6vw,18px)}
 header.band h1{font-size:clamp(24px,3vw,36px);max-width:none}
@@ -548,6 +552,13 @@ header.band h1{font-size:clamp(24px,3vw,36px);max-width:none}
 @media(max-width:560px){.egrid{grid-template-columns:minmax(0,1fr)}.pdims{grid-template-columns:minmax(0,1fr)}.car-viz .sil{height:220px}.menu .mi{padding:10px 10px;font-size:14.5px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .car-viz .imapbox{width:100%;max-width:600px}
+#v-inicio>section.band:not(.topo){padding-top:16px;padding-bottom:16px}
+#v-inicio>section.band:not(.topo) h2{margin-top:0}
+#v-inicio #i-sobre{padding-top:32px}
+#v-inicio .ewide{margin-top:10px}
+@media(max-width:560px){#v-inicio>section.band:not(.topo){padding-top:12px;padding-bottom:12px}#v-inicio #i-sobre{padding-top:24px}}
+.cnota{font-size:14.5px;color:var(--mute);background:var(--panel2);box-shadow:inset 3px 0 0 var(--mus);padding:10px 14px;margin:0 0 16px;max-width:90ch}
+.cnota a{color:var(--ink);font-weight:600}
 /* Credibilidade: estado dos documentos, dimensões, matriz, números da abertura, lacunas */
 .nv{display:inline-flex;align-items:center;gap:6px;font:600 12px "Source Sans 3",sans-serif;letter-spacing:.02em;padding:2px 8px 2px 6px;background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 .nvi{width:10px;height:10px;border-radius:50%;flex:none;box-sizing:border-box}
@@ -743,6 +754,7 @@ small.trad{display:block;font-size:.72em;font-weight:400;color:var(--mute);margi
 <h2 data-i18n="h172">O que falta saber</h2>
 <p class="lede" data-i18n="h173">Lista gerada a partir dos dados do registo: documentos previstos ou sem informação pública, células vazias da matriz de dimensões e de «Do global ao local», e sinais com pontos ainda por saber. Uma lacuna é falta de informação pública, não ausência confirmada.</p>
 <p class="hint" id="l-count"></p>
+<div id="l-contacto"></div>
 </div></section>
 <section class="band" style="padding-top:clamp(12px,2vw,24px)"><div class="wrap"><div id="l-lista"></div></div></section>
 </div><!-- /v-lacunas -->
@@ -944,6 +956,7 @@ small.trad{display:block;font-size:.72em;font-weight:400;color:var(--mute);margi
 <section class="topo" id="s-topo" hidden><div class="wrap"><p class="tk" id="s-topo-k"></p><h2 class="tt" id="s-topo-t"></h2></div></section>
 <section class="band" style="padding-block:0"><div class="wrap"><nav class="subnav" aria-label="Secções de Sinais e tendências" data-i18n-al="a010"><a href="#sinais" data-sp="sinais" aria-current="true" data-i18n="h096">Sinais</a><a href="#radar" data-sp="radar" aria-current="false" data-i18n="h097">Radar</a><a href="#global-local" data-sp="global" aria-current="false" data-i18n="h147">Do global ao local</a></nav></div></section>
 <div id="sp-sinais">
+<section class="band" style="padding-block:16px 0"><div class="wrap" id="s-contacto"></div></section>
 <section class="band" style="padding-block:0"><div class="wrap">
 <p class="lede" data-i18n="h098">Este separador aplica uma abordagem de prospetiva estratégica (<i>horizon scanning</i>) aos mesmos seis países. Uma política, um orçamento, um acordo ou uma notícia são tratados como <b>sinais</b>: indícios de uma direção possível, que não comprovam compromisso nem implementação. O Registo descreve os documentos localizados e a sua vigência; aqui, cada cartão apresenta uma leitura possível, formulada como hipótese, acompanhada dos sinais em contrário e das lacunas de implementação.</p>
 <p class="revisto" id="s-rev"></p>
@@ -1038,6 +1051,7 @@ small.trad{display:block;font-size:.72em;font-weight:400;color:var(--mute);margi
 </div><!-- /sp-global -->
 </div><!-- /v-sinais -->
 <footer class="band"><div class="wrap">
+<p class="cnota-f" id="f-contacto"></p>
 <p id="f-nota" data-i18n="h138">Registo independente, elaborado a partir de fontes públicas. Não representa posições institucionais.</p>
 <p data-i18n="h139">Registo de políticas laboratoriais nos PALOP · Filipa de Sousa Fernandes · Última consulta: <span class="mono">07.12.2026</span></p>
 <p data-i18n="h140">Fonte do inquérito: <a href="https://www.afro.who.int/sites/default/files/2026-06/AFR-RC76-INF-DOC-3%20Progress%20report%20on%20the%20Regional%20strategy%20on%20diagnostic%20and%20laboratory%20services%20and%20systems%202023-2032.pdf">OMS/AFRO, AFR/RC76/INF.DOC/3 (2026)</a></p>
@@ -1126,6 +1140,10 @@ const SR=__RADAR__;
 const GL=__GLOBAL__;
 const SITE=__SITE__;
 /* Contacto para «Tem uma fonte…» e «Escreva-nos»: data/site.json → contacto; sem contacto, os botões não aparecem */
+/* Contacto único do registo (data/site.json → contacto): uma nota por página ou secção, nunca item a item */
+const CT=SITE.contacto||'';
+const ctLink=()=>CT?`<a href="mailto:${esc(CT)}" data-ct>${esc(CT)}</a>`:'';
+const cNota=k=>CT?`<p class="cnota" data-cnota="${k}">${t(k,{e:ctLink()})}</p>`:'';
 const mailto=(assunto)=>SITE.contacto?`mailto:${SITE.contacto}?subject=${encodeURIComponent(assunto)}`:'';
 /* Estado normalizado e dimensões dos documentos (data/paises.json → estado_nivel, dimensoes) */
 const NIV=['vigor_publico','vigor_sem_texto','previsto','concluido','avaliacao','sem_info'];
@@ -1362,8 +1380,7 @@ function lacunas(){
 function renderLacunas(){
  const L=lacunas(),n=Object.values(L).reduce((a,l)=>a+l.length,0);
  document.getElementById('l-count').textContent=t('lac.count',{n});
- document.getElementById('l-lista').innerHTML=C.map(c=>`<section class="lpais" data-lp="${c.k}"><h3>${esc(cn(c))}</h3><ul>${L[c.k].map(x=>{const m=mailto(t('lac.assunto',{x:cn(c)+' — '+x.txt.slice(0,120)}));
-  return `<li data-lt="${x.tipo}" data-lid="${esc(x.id)}"><span class="lt">${t('lac.'+x.tipo)}</span><a href="${esc(x.ref)}">${esc(x.txt)}</a>${m?`<a class="lm" href="${esc(m)}">${t('lac.escreva')}</a>`:''}</li>`}).join('')}</ul></section>`).join('');
+ document.getElementById('l-lista').innerHTML=C.map(c=>`<section class="lpais" data-lp="${c.k}"><h3>${esc(cn(c))}</h3><ul>${L[c.k].map(x=>`<li data-lt="${x.tipo}" data-lid="${esc(x.id)}"><span class="lt">${t('lac.'+x.tipo)}</span><a href="${esc(x.ref)}">${esc(x.txt)}</a></li>`).join('')}</ul></section>`).join('');
 }
 
 const yn=v=>{const m=mk(v);return `<span class="yn"><i class="${m[0]}"></i>${m[1]}</span>`};
@@ -1394,11 +1411,11 @@ document.getElementById('s-esc-hor').innerHTML=HO.map(h=>`<dt>${HL[h]}</dt><dd>$
 const indTipo=x=>x?t('itipo.'+x):'';
 /* Fontes únicas do sinal (fontes e indícios; as inferências não contam) */
 const sFontes=s=>{const U=new Map();for(const x of [...s.fontes,...(s.indicios||[])])if('primaria' in x)U.set(x.url||('@'+(x.nome||x.fonte)),x);return [...U.values()]};
-function sMeta(s){const L=sFontes(s),ni=L.filter(x=>x.independente).length,h=s.historico||[],m=mailto(t('s.assunto',{id:s.id}));
+function sMeta(s){const L=sFontes(s),ni=L.filter(x=>x.independente).length,h=s.historico||[];
  return `<div class="sfmeta" data-sm="${esc(s.id)}"><span data-nf="${L.length}" data-ni="${ni}">${t('s.nfontes',{n:L.length,i:ni})}</span>
  ${h.length?`<span data-hist>${t('s.historico')}: ${h.map(x=>`${FL[x.forca]||esc(x.forca)} (${fdate(x.data)}${tr(x,'motivo')?' — '+esc(tr(x,'motivo')):''})`).join(' → ')}</span>`:''}
  <span data-srev>${t('rev',{d:flong(s.revisto||SN.revisto)})}</span>
- ${m?`<a class="contest" href="${esc(m)}">${t('s.contestar')}</a>`:''}</div>`}
+ </div>`}
 /* Cartão completo de um sinal; semId nas cópias (visão regional e páginas de país), para não repetir âncoras */
 const sCard=(s,semId)=>`<article class="card"${semId?'':` id="s-${esc(s.id)}"`} data-sid="${esc(s.id)}">
  <div class="cmeta"><span class="tipo">${esc(tr(s,'tipo'))}</span><span>${ico('cal')} ${esc(fdate(s.data))}</span></div>
@@ -1459,6 +1476,8 @@ document.getElementById('a-rev2').textContent=flong(AT.revisto);
 /* Rodapé: nota de enquadramento com a revisão mais recente dos conjuntos de dados */
 {const rv=[REV,SN.revisto,AT.revisto,SY.revisto,GL.revisto].sort().pop();const ct=t('cite',{a:rv.slice(0,4),d:flong(rv),u:'https://filipadesousafernandes-sketch.github.io/registo-lab-palop/'});
  for(const id of ['f-cite','m-cite','i-cite']){const el=document.getElementById(id);if(el)el.textContent=ct}}
+for(const [id,k] of [['l-contacto','ct.lac'],['s-contacto','ct.sin']]){const el=document.getElementById(id);if(el)el.innerHTML=cNota(k)}
+{const fc=document.getElementById('f-contacto');if(fc)fc.innerHTML=CT?t('ct.rod',{e:ctLink()}):'';const ic=document.getElementById('i-contacto');if(ic){ic.innerHTML=CT?t('ct.rod',{e:ctLink()}):'';ic.hidden=!CT}}
 document.getElementById('f-nota').textContent=t('f.nota',{d:flong([REV,SN.revisto,AT.revisto,SY.revisto].sort().pop())});
 
 /* ---------- Descarga: .zip com os dados (JSON e CSV) e LEIA-ME com a metodologia ----------
@@ -2118,15 +2137,15 @@ function pSecao(c,sec,D,SS,RI){
   <p class="lr-o">${esc(tr(l,'objeto'))}</p><p class="lr-f">${t('fonte')}: ${fontes(l)}</p></li>`}).join('')}</ul><p class="anote">${t('a.nota')}</p>`;
  }
  if(sec==='sinais'){
+  const cn0=cNota('ct.sin');
   const so=SS.filter(s=>s.paises.length===1),re=SS.filter(s=>s.paises.length>1);
-  return `<div class="cards" data-ps-own>${so.map(s=>sCard(s,true)).join('')||`<p class="hint">${t('s.nenhum')}</p>`}</div>
+  return `${cn0}<div class="cards" data-ps-own>${so.map(s=>sCard(s,true)).join('')||`<p class="hint">${t('s.nenhum')}</p>`}</div>
   <h3 class="dh3">${t('rd.s.regionais',{p:esc(cn(c))})}</h3><div class="cards" data-ps-reg>${re.map(s=>sCard(s,true)).join('')}</div>`;
  }
  if(sec==='radar')return RI.length?RI.map(rItem).join(''):`<p class="hint">${t('r.semitens',{p:esc(cn(c))})}</p>`;
  if(sec==='falta-saber'){
   const L=lacunas()[k]||[];
-  return `<p class="hint">${t('rd.lac.nota')}</p><ul class="lpais-ul">${L.map(x=>{const m=mailto(t('lac.assunto',{x:cn(c)+' — '+x.txt.slice(0,120)}));
-   return `<li data-lt="${x.tipo}"><span class="lt">${t('lac.'+x.tipo)}</span><a href="${esc(x.ref)}">${esc(x.txt)}</a>${m?`<a class="lm" href="${esc(m)}">${t('lac.escreva')}</a>`:`<span class="lm">${t('rd.lac.pedido')}</span>`}</li>`}).join('')}</ul>`;
+  return `${cNota('ct.lac')}<p class="hint">${t('rd.lac.nota')}</p><ul class="lpais-ul">${L.map(x=>`<li data-lt="${x.tipo}"><span class="lt">${t('lac.'+x.tipo)}</span><a href="${esc(x.ref)}">${esc(x.txt)}</a></li>`).join('')}</ul>`;
  }
  return '';
 }
@@ -2143,12 +2162,15 @@ document.getElementById('v-pais').addEventListener('click',e=>{
 function renderMetodologia(){
  const fontesM=[['registo','#metodologia-registo','section#metodologia'],['atores','','section[aria-labelledby="a-met-h"]'],['sistemas','','section[aria-labelledby="y-met-h"]'],['sinais','','section#sinais-metodologia'],['radar','','section[aria-labelledby="r-met-h"]']];
  const corpo=document.getElementById('m-corpo');corpo.innerHTML='';
- document.getElementById('m-nav').innerHTML=fontesM.map(([k])=>`<button type="button" data-mn="${k}">${t('rd.m.'+k)}</button>`).join('');
+ document.getElementById('m-nav').innerHTML=fontesM.map(([k])=>`<button type="button" data-mn="${k}">${t('rd.m.'+k)}</button>`).join('')+`<button type="button" data-mn="contacto">${t('ct.met.t')}</button>`;
  for(const [k,,sel] of fontesM){const s=document.querySelector('#v-registo '+sel+',#v-atores '+sel+',#v-sistemas '+sel+',#v-sinais '+sel);if(!s)continue;
   const cl=s.cloneNode(true);for(const x of [cl,...cl.querySelectorAll('[id]')])x.removeAttribute('id');
   for(const x of cl.querySelectorAll('[data-i18n],[data-i18n-al]')){x.removeAttribute('data-i18n');x.removeAttribute('data-i18n-al')}
   for(const x of cl.querySelectorAll('.rv'))x.classList.add('in','done');
-  cl.dataset.mt=k;cl.id='met-'+k;corpo.appendChild(cl)}
+  cl.dataset.mt=k;cl.id='met-'+k;corpo.appendChild(cl)} /* Correções e contributos: contacto único */
+ {const s=document.createElement('section');s.className='band annex';s.id='met-contacto';s.dataset.mt='contacto';
+  s.innerHTML=`<div class="wrap"><div class="annex-head"><h2>${t('ct.met.t')}</h2></div><div class="box">${cNota('ct.met')}</div></div>`;
+  corpo.appendChild(s)}
 }
 document.getElementById('v-metodologia').addEventListener('click',e=>{const b=e.target.closest('[data-mn]');if(b){const s=document.getElementById('met-'+b.dataset.mn);if(s)s.scrollIntoView()}});
 
