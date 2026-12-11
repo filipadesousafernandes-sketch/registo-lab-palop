@@ -97,9 +97,10 @@ await page.waitForTimeout(80);
 igual('#sinais-metodologia abre a aba Sinais, com a metodologia no fim', await page.evaluate(() => [!document.getElementById('sp-sinais').hidden, !!document.querySelector('#sp-sinais #sinais-metodologia'), document.getElementById('sp-radar').hidden]), [true, true, true]);
 await page.goto(BASE + '#radar');
 await page.waitForTimeout(80);
+await page.click('#tab-temas');
 await page.click('#tab-sinais');
 await page.waitForTimeout(80);
-igual('O separador abre sempre em «Sinais», mesmo depois do Radar', await page.evaluate(() => [location.hash, !document.getElementById('sp-sinais').hidden, document.getElementById('sp-radar').hidden, document.querySelector('.subnav a[aria-current=true]').textContent]), ['#sinais', true, true, 'Sinais']);
+igual('O separador abre sempre em «Sinais», mesmo depois do Radar', await page.evaluate(() => [location.hash, !document.getElementById('sp-sinais').hidden, document.getElementById('sp-radar').hidden, document.querySelector('.subnav a[aria-current=true]').textContent]), ['#tema/sinais', true, true, 'Sinais']);
 igual('Radar explica a recolha', await page.$$eval('section[aria-labelledby="r-met-h"] h3', l => l.map(h => h.textContent)), ['Recolha', 'Verificação e aprovação', 'Leitura', 'Relação com os sinais', 'Sobre o Radar']);
 
 igual('Erros de JavaScript na página', erros, []);

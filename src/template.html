@@ -6,7 +6,7 @@
 <title>Políticas laboratoriais nos PALOP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
 /* Infografia editorial: painéis cinzento-claro, números grandes em letra fina, pictogramas planos
    cinzento-escuro, mapa de África em mosaico de quadrados. Um só destaque: amarelo-mostarda. */
@@ -424,6 +424,130 @@ header.band .wrap{position:relative}
 .langs button:focus-visible{outline:2px solid var(--mus);outline-offset:1px}
 .lang-nota{margin:0;font-size:11.5px;color:var(--mute);max-width:26ch;text-align:right;line-height:1.35}
 .lang-nota[hidden]{display:none}
+/* Redesenho: menu, faixas escuras de topo, carrossel, páginas de país e regional */
+.navbar{margin-top:clamp(10px,1.6vw,18px)}
+header.band h1{font-size:clamp(24px,3vw,36px);max-width:none}
+.menu{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);align-items:stretch}
+.menu .mi{font:600 15.5px "Source Sans 3",sans-serif;text-decoration:none;color:var(--mute);padding:10px 14px;min-height:44px;display:flex;align-items:center;gap:6px;border:0;background:transparent;cursor:pointer}
+.menu .mi:hover{color:var(--ink)}
+.menu .mi[aria-current=page],.menu .mi.on{color:var(--ink);background:var(--panel);box-shadow:inset 0 -3px 0 var(--mus)}
+.menu .mi:focus-visible,.dd-m a:focus-visible,.car-b:focus-visible,.car-go:focus-visible{outline:2px solid var(--mus);outline-offset:2px}
+.car-v{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor}
+.dd{position:relative}
+.dd-m{position:absolute;z-index:30;top:100%;left:0;min-width:240px;background:var(--bg);box-shadow:0 8px 24px rgba(0,0,0,.14),0 0 0 1px var(--line);padding:6px 0;display:grid}
+.dd-m[hidden]{display:none}
+.dd-m a{padding:9px 16px;text-decoration:none;color:var(--ink);font-size:15px}
+.dd-m a:hover,.dd-m a[aria-current=page]{background:var(--panel2)}
+.dd-m a.dd-sep{border-bottom:1px solid var(--line);font-weight:600}
+.topo{background:#161616;color:#ececec;padding:clamp(24px,3.6vw,48px) max(5vw,16px)}
+.topo .wrap{position:relative}
+.topo .tk{margin:0 0 8px;color:#f2c230;font:600 12.5px "Source Sans 3",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.tt{font-family:"Oswald","Arial Narrow",sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.01em;line-height:1.02}
+.topo .tt{font-size:clamp(34px,5.4vw,64px);margin:0 0 12px;color:#fff}
+.topo .tl{color:#cfcfcf;font-size:16px;line-height:1.5;max-width:62ch}
+.topo a{color:#fff;text-decoration-color:#f2c230}
+.topo .pctx,.topo .pctx a{color:#cfcfcf}
+.topo[hidden]{display:none}
+.car{display:grid;gap:14px}
+.car-bar{height:3px;background:#3a3a3a}
+.car-bar i{display:block;height:100%;width:0;background:#f2c230}
+.car-ctl{display:flex;align-items:center;gap:8px}
+.car-n{font:500 15px "Oswald","Arial Narrow",sans-serif;letter-spacing:.08em;color:#f2c230;margin-right:auto}
+.car-b{font:600 14px "Source Sans 3",sans-serif;background:transparent;color:#ececec;border:1px solid #4a4a4a;min-width:40px;min-height:36px;padding:4px 12px;cursor:pointer}
+.car-b:hover{border-color:#f2c230}
+.car-stage{position:relative}
+.car-slide{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,3.6vw,52px);align-items:center;min-height:clamp(300px,38vw,470px)}
+.car-slide[hidden]{display:none}
+.car-viz{display:flex;justify-content:center;align-items:center;min-width:0}
+.car-viz .sil{width:min(100%,380px);height:clamp(240px,30vw,380px)}
+.car-txt .car-f{font-size:clamp(17px,1.6vw,20px);line-height:1.45;color:#dcdcdc;margin:0 0 18px;max-width:46ch}
+.car-go{display:inline-flex;font:600 15.5px "Source Sans 3",sans-serif;color:#161616!important;background:#f2c230;padding:10px 16px;text-decoration:none}
+.car-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border-top:1px solid #333;padding-top:12px}
+.car-mini button{display:flex;align-items:center;gap:10px;background:#202020;border:0;color:#dcdcdc;padding:8px 10px;cursor:pointer;text-align:left;font:600 13px "Source Sans 3",sans-serif;min-height:48px}
+.car-mini button:hover,.car-mini button:focus-visible{background:#2b2b2b;outline:2px solid #f2c230}
+.car-mini svg{width:34px;height:34px;flex:none}
+.car-mini small{display:block;font-weight:400;color:#9a9a9a;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+.car-dots{display:none;justify-content:center;gap:8px}
+.car-dots button{width:12px;height:12px;border-radius:50%;border:1.5px solid #f2c230;background:transparent;padding:0;cursor:pointer}
+.car-dots button[aria-current=true]{background:#f2c230}
+.sil path{fill:#f2c230;stroke:#f2c230;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.itopo #i-map .ct{fill:#3a3a3a;stroke:#161616}
+.itopo #i-map .mk line,#pal-map .mk line,#e-map .mk line{stroke:#ececec}
+.itopo #i-map .mk circle,#pal-map .mk circle{fill:#ececec}
+.itopo #i-map .mk text,#pal-map .mk text{fill:#ececec}
+#pal-map,#e-map{display:block;width:100%;height:auto}
+#pal-map .ct{fill:#3a3a3a;stroke:#161616;stroke-width:.6}
+#pal-map .pl,#e-map .pl{fill:#f2c230;stroke:#f2c230;stroke-width:2.5;vector-effect:non-scaling-stroke}
+#pal-map .mk{cursor:pointer}
+#pal-map .mk text{font:600 17px "Source Sans 3",sans-serif}
+#e-map .ct{fill:var(--land);stroke:var(--bg);stroke-width:.6}
+#e-map .mk{display:none}
+.isobre .sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:14px}
+.isobre h3{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mus-ink);margin:0 0 8px}
+.isobre p{margin:0 0 10px;font-size:15.5px;line-height:1.55}
+.inotas .inota{color:var(--mute);font-size:14.5px;line-height:1.55;max-width:90ch;margin:0 0 10px}
+.ewide{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:20px;align-items:center;background:var(--panel);padding:16px 20px;text-decoration:none;color:var(--ink);margin:14px 0 6px}
+.ewide:hover,.ecard:hover{background:var(--panel2);box-shadow:inset 0 -3px 0 var(--mus)}
+.ewide-t{display:grid;gap:6px}
+.ewide .tt{font-size:clamp(24px,2.6vw,32px)}
+.ewide-p{color:var(--mute);font-size:15px}
+.ewide .ln,.ecard .ln{font-weight:600;font-size:14.5px;text-decoration:underline;text-decoration-color:var(--mus);text-decoration-thickness:2px;text-underline-offset:4px}
+.egrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ecard{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;background:var(--panel);padding:14px 16px;text-decoration:none;color:var(--ink)}
+.ecard .sil{width:72px;height:72px}
+.ecard .tt{font-size:22px;display:block;margin-bottom:4px}
+.ecard .ef{font-size:14px;color:var(--mute);line-height:1.4;display:block;margin-bottom:6px}
+.portas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.porta{display:grid;gap:6px;background:#161616;color:#dcdcdc;padding:20px 22px;text-decoration:none;font-size:15px;line-height:1.45}
+.porta .tt{color:#f2c230;font-size:26px}
+.porta:hover{box-shadow:inset 0 -3px 0 #f2c230}
+.inov-l{margin:0;padding-left:18px;display:grid;gap:4px;font-size:15.5px;line-height:1.45}
+#i-novidades .inov-d{color:var(--mus-ink)}
+.ifoot .langs{margin-left:auto}
+.ifoot .langs button{background:transparent;color:#d9d9d9;border-color:#4a4a4a}
+.ifoot .langs button[aria-pressed=true]{background:#f2c230;color:#161616}
+.ifoot-c{flex-basis:100%;color:#bdbdbd}
+.ptopo{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,3.6vw,48px);align-items:center}
+.pviz .sil{width:100%;height:clamp(180px,22vw,280px)}
+.pviz-map{max-width:380px}
+.pcount{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:14px}
+.pcount div{display:grid}
+.pcount b{font:300 clamp(30px,3.4vw,42px) "Source Sans 3",sans-serif;color:#fff;line-height:1}
+.pcount span{font-size:13px;color:#bdbdbd}
+.psecs{display:flex;flex-wrap:wrap;gap:2px;margin-top:clamp(20px,3vw,34px);border-bottom:1px solid #3a3a3a}
+.psecs a{font:600 14.5px "Source Sans 3",sans-serif;color:#bdbdbd;text-decoration:none;padding:10px 14px;min-height:44px;display:flex;align-items:center}
+.psecs a:hover{color:#fff}
+.psecs a[aria-current=page]{color:#fff;box-shadow:inset 0 -3px 0 #f2c230}
+.psecs a:focus-visible{outline:2px solid #f2c230;outline-offset:-2px}
+.plist{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px}
+.plist a{color:#fff;font-weight:600}
+.psec h2{margin:0 0 10px}
+.pbox{background:var(--panel);padding:16px 18px;margin-bottom:6px}
+.pbox h3{margin:0 0 8px;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mus-ink)}
+.pbox p{margin:0 0 6px}
+.pgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pdims{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 18px;font-size:14.5px}
+.pdims li{display:flex;align-items:center;gap:8px}
+.pdims .dot{display:inline-block;width:14px;height:14px;border-radius:50%;box-sizing:border-box;flex:none}
+.plsin{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.plsin li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.plsin .m{font-size:13px;color:var(--mute)}
+.pind td,.pind th{text-align:left}
+.pind .yn{white-space:nowrap}
+.plat{display:grid;gap:6px}
+.plat .pa{background:var(--panel);padding:12px 14px;font-size:14.5px;line-height:1.45}
+.plat .pa b{display:block;font-size:15.5px;margin-bottom:4px}
+.preg{display:grid;gap:8px;padding-left:18px;max-width:90ch}
+.mnav{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mnav button{font:600 14px "Source Sans 3",sans-serif;background:transparent;color:#ececec;border:1px solid #4a4a4a;padding:8px 12px;cursor:pointer;min-height:40px}
+.mnav button:hover,.mnav button:focus-visible{border-color:#f2c230;outline:none}
+@media(prefers-reduced-motion:no-preference){.car-slide.entra{animation:carIn .38s cubic-bezier(.2,.7,.2,1)}.psec.entra{animation:carIn .3s ease}}
+@keyframes carIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.car-slide{grid-template-columns:minmax(0,1fr)}.car-viz{order:-1}.isobre .sgrid{grid-template-columns:minmax(0,1fr)}.egrid{grid-template-columns:repeat(2,minmax(0,1fr))}.ptopo{grid-template-columns:minmax(0,1fr)}.pviz{max-width:260px}.pdims{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.car-mini{display:none}.car-dots{display:flex}.portas,.pgrid2{grid-template-columns:minmax(0,1fr)}.ewide{grid-template-columns:minmax(0,1fr)}.ewide-map{max-width:200px}}
+@media(max-width:560px){.egrid{grid-template-columns:minmax(0,1fr)}.pdims{grid-template-columns:minmax(0,1fr)}.car-viz .sil{height:220px}.menu .mi{padding:10px 10px;font-size:14.5px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.car-viz .imapbox{width:100%;max-width:600px}
 /* Credibilidade: estado dos documentos, dimensões, matriz, números da abertura, lacunas */
 .nv{display:inline-flex;align-items:center;gap:6px;font:600 12px "Source Sans 3",sans-serif;letter-spacing:.02em;padding:2px 8px 2px 6px;background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 .nvi{width:10px;height:10px;border-radius:50%;flex:none;box-sizing:border-box}
@@ -523,41 +647,96 @@ small.trad{display:block;font-size:.72em;font-weight:400;color:var(--mute);margi
 <h1 data-i18n="h002">Políticas e planos nacionais de laboratório nos PALOP</h1>
 </div></header>
 <div class="navbar" id="navbar"><div class="wrap">
-<nav class="views" aria-label="Separadores da página" data-i18n-al="a001">
-<a href="#inicio" id="tab-inicio" aria-current="page" data-i18n="h003">Início</a>
-<a href="#registo" id="tab-registo" data-i18n="h004">Registo</a>
-<a href="#atores" id="tab-atores" data-i18n="h005">Atores</a>
-<a href="#sistemas" id="tab-sistemas" data-i18n="h006">Sistemas de saúde</a>
-<a href="#sinais" id="tab-sinais" data-i18n="h007">Sinais e tendências</a>
+<nav class="menu" id="menu" aria-label="Menu principal" data-i18n-al="a012">
+<a href="#inicio" class="mi" id="tab-inicio" data-i18n="h003">Início</a>
+<div class="dd"><button type="button" class="mi dd-b" id="tab-paises" aria-expanded="false" aria-controls="dd-paises"><span data-i18n="h174">Países</span><i class="car-v" aria-hidden="true"></i></button><div class="dd-m" id="dd-paises" hidden></div></div>
+<div class="dd"><button type="button" class="mi dd-b" id="tab-temas" aria-expanded="false" aria-controls="dd-temas"><span data-i18n="h175">Por tema</span><i class="car-v" aria-hidden="true"></i></button><div class="dd-m" id="dd-temas" hidden>
+<a href="#tema/registo" id="tab-registo" data-i18n="h004">Registo</a>
+<a href="#tema/sistemas" id="tab-sistemas" data-i18n="h006">Sistemas de saúde</a>
+<a href="#tema/atores" id="tab-atores" data-i18n="h005">Atores</a>
+<a href="#tema/sinais" id="tab-sinais" data-i18n="h007">Sinais e tendências</a>
+</div></div>
+<a href="#global-local" class="mi" id="tab-global" data-i18n="h147">Do global ao local</a>
+<a href="#radar" class="mi" id="tab-radar" data-i18n="h097">Radar</a>
+<a href="#metodologia" class="mi" id="tab-metodologia" data-i18n="h176">Metodologia</a>
 </nav>
 </div></div>
 
 
 <div id="v-inicio" hidden>
-<section class="band" style="padding-top:clamp(20px,3vw,40px)"><div class="wrap">
-<div class="ihero">
-<div class="itxt">
-<p class="ikick icas" data-i18n="h008">Seis países · fontes públicas · atualização mensal</p>
-<h2 class="ititle icas" data-i18n="h009">Quem decide, financia e sustenta o diagnóstico laboratorial de rotina nos PALOP?</h2>
-<p class="ilede icas" data-i18n="h010">Políticas, planos, atores e sinais sobre o laboratório clínico em Angola, Cabo Verde, Guiné-Bissau, Guiné Equatorial, Moçambique e São Tomé e Príncipe.</p>
-<div class="ibtns icas"><a class="ib ib-d" href="#registo" data-i18n="h011">Explorar o registo</a><button class="ib ib-o" id="i-nov-btn" type="button" aria-expanded="false" aria-controls="i-nov"></button></div>
+<section class="topo itopo" id="i-topo"><div class="wrap">
+<div class="car" id="car" role="region" aria-roledescription="carrossel" aria-label="Destaques: PALOP e os seis países" data-i18n-al="a013">
+<div class="car-bar" aria-hidden="true"><i id="car-prog"></i></div>
+<div class="car-ctl"><span class="car-n" id="car-n"></span><button type="button" class="car-b" id="car-prev" aria-label="Cartão anterior" data-i18n-al="a014">‹</button><button type="button" class="car-b car-p" id="car-pause" aria-pressed="false"></button><button type="button" class="car-b" id="car-next" aria-label="Cartão seguinte" data-i18n-al="a015">›</button></div>
+<div class="car-stage" id="car-stage">
+<div class="car-slide" data-slide="palop" id="car-palop">
+<div class="car-viz"><div class="imapbox" id="i-mapbox"><svg id="i-map" viewBox="0 0 720 780" role="img" aria-label="Mapa de África com os seis PALOP assinalados" data-i18n-al="a002"></svg><div class="icard" id="i-card" hidden></div></div></div>
+<div class="car-txt"><p class="tk" data-i18n="h008">Seis países · fontes públicas · atualização mensal</p><h2 class="tt" data-i18n="h177">PALOP · visão global</h2><p class="car-f" data-i18n="h009">Quem decide, financia e sustenta o diagnóstico laboratorial de rotina nos PALOP?</p><a class="car-go" href="#palop" data-i18n="h178">Ver a visão regional →</a></div>
 </div>
-<div class="imap"><div class="imapbox" id="i-mapbox">
-<svg id="i-map" viewBox="0 0 720 780" role="img" aria-label="Mapa de África com os seis PALOP assinalados" data-i18n-al="a002"></svg>
-<div class="icard" id="i-card" hidden></div>
-</div></div>
+</div>
+<div class="car-mini" id="car-mini"></div>
+<div class="car-dots" id="car-dots"></div>
 </div>
 </div></section>
-<div class="inov" id="i-nov" hidden><div class="wrap"><p class="inov-d" id="i-nov-d"></p><ul id="i-nov-l"></ul></div></div>
-<section class="band inumb"><div class="wrap">
-<h2 class="h-small" data-i18n="h152">Em números</h2>
-<div class="inums" id="i-nums"></div>
-<p class="inum-nota"><span data-i18n="h153">O registo mede o que é publicamente visível, não o que existe.</span> <a href="#lacunas" data-i18n="h154">O que falta saber →</a></p>
+
+<section class="band isobre" id="i-sobre"><div class="wrap">
+<h2 data-i18n="h179">Sobre este registo</h2>
+<div class="sgrid">
+<div><h3 data-i18n="h180">Objetivo</h3><p data-i18n="h181">Reunir num só lugar, a partir de fontes públicas, os instrumentos de política e planeamento, os atores, os sistemas de saúde e os sinais de mudança relativos ao diagnóstico laboratorial clínico nos seis PALOP.</p></div>
+<div id="i-ambito"><h3 data-i18n="h012">Âmbito</h3><p data-i18n="h013">O registo parte do laboratório clínico e da sua capacitação: organização da rede, testes por nível de cuidados, qualidade, formação, equipamento, reagentes, financiamento e banco de sangue. Como o laboratório funciona dentro de um sistema, o registo inclui também documentos de vigilância, segurança sanitária, resistência aos antimicrobianos, programas de doença e outras áreas, assinalando em cada caso o ponto de ligação ao laboratório clínico.</p></div>
+<div><h3 data-i18n="h182">Como funciona</h3><p data-i18n="h183">Só fontes públicas, citadas em cada entrada. Revisão mensal: no dia 2 de cada mês é pesquisado o mês anterior e as propostas são revistas pela autora antes de entrarem. Os sinais seguem critérios de força explícitos.</p><p><a href="#metodologia" data-i18n="h184">Ver a Metodologia →</a></p></div>
+</div>
 </div></section>
-<section class="band"><div class="wrap"><div class="iblocks" id="i-blocks"></div>
-<div class="iamb" id="i-ambito"><h2 data-i18n="h012">Âmbito</h2><p data-i18n="h013">O registo parte do laboratório clínico e da sua capacitação: organização da rede, testes por nível de cuidados, qualidade, formação, equipamento, reagentes, financiamento e banco de sangue. Como o laboratório funciona dentro de um sistema, o registo inclui também documentos de vigilância, segurança sanitária, resistência aos antimicrobianos, programas de doença e outras áreas, assinalando em cada caso o ponto de ligação ao laboratório clínico.</p></div></div></section>
-<div class="ifoot"><div class="wrap"><span data-i18n="h014">Registo independente, a partir de fontes públicas. Não representa posições institucionais.</span><span class="ifoot-d" id="i-rev"></span></div></div>
+
+<section class="band" id="i-numeros"><div class="wrap"><h2 class="h-small" data-i18n="h152">Em números</h2><div class="inums" id="i-nums"></div></div></section>
+
+<section class="band" id="i-escolha"><div class="wrap">
+<h2 data-i18n="h186">Escolha um país ou a visão regional</h2>
+<a class="ewide" href="#palop" id="e-palop"><span class="ewide-map"><svg id="e-map" viewBox="0 0 720 780" aria-hidden="true"></svg></span><span class="ewide-t"><span class="tt" data-i18n="h177">PALOP · visão global</span><span class="ewide-p" data-i18n="h187">Sinais transversais, enquadramento regional, atores em vários países e indicadores lado a lado.</span><span class="ln" data-i18n="h178">Ver a visão regional →</span></span></a>
+<div class="egrid" id="e-paises"></div>
+</div></section>
+
+<section class="band" id="i-portas"><div class="wrap portas">
+<a class="porta" href="#global-local"><span class="tt" data-i18n="h147">Do global ao local</span><span data-i18n="h188">Decisões tomadas fora dos países e propostas de reforma, lidas país a país.</span></a>
+<a class="porta" href="#radar"><span class="tt" data-i18n="h097">Radar</span><span data-i18n="h189">Notícias e documentos do mês sobre laboratório e diagnóstico, resumidos por palavras próprias.</span></a>
+</div></section>
+
+<section class="band" id="i-novidades"><div class="wrap"><h2 class="h-small" id="i-nov-t"></h2><p class="inov-d" id="i-nov-d"></p><ul class="inov-l" id="i-nov-l"></ul></div></section>
+<section class="band inotas" id="i-notas"><div class="wrap">
+<p class="inota" data-i18n="h185">O registo usa apenas fontes públicas e não representa posições institucionais. Não avalia projetos nem organizações, incluindo aqueles em que a autora participa.</p>
+<p class="inota" data-i18n="h083">Declaração de interesses: a autora é cofundadora da Associação Hemato Pa Bô e participa no projeto Novos Horizontes (IMVF). O registo não avalia projetos nem organizações, incluindo aqueles em que a autora participa.</p>
+</div></section>
+<div class="ifoot"><div class="wrap"><span data-i18n="h014">Registo independente, a partir de fontes públicas. Não representa posições institucionais.</span><span class="ifoot-d" id="i-rev"></span><span class="ifoot-c" id="i-cite"></span><span class="ifoot-ct" id="i-contacto" hidden></span><div class="langs langs-p" role="group" aria-label="Língua" data-i18n-al="a011"><button type="button" data-lang="pt" lang="pt" aria-label="Português" aria-pressed="true">PT</button><button type="button" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button><button type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button></div></div></div>
 </div><!-- /v-inicio -->
+
+<div id="v-palop" hidden>
+<section class="topo"><div class="wrap ptopo">
+<div class="pviz pviz-map"><svg id="pal-map" viewBox="0 0 720 780" role="img" aria-label="Mapa de África com os seis PALOP assinalados" data-i18n-al="a002"></svg></div>
+<div><p class="tk" data-i18n="h190">Visão regional</p><h2 class="tt" data-i18n="h177">PALOP · visão global</h2><p class="tl" data-i18n="h010">Políticas, planos, atores e sinais sobre o laboratório clínico em Angola, Cabo Verde, Guiné-Bissau, Guiné Equatorial, Moçambique e São Tomé e Príncipe.</p><ul class="plist" id="pal-lista" aria-label="Países" data-i18n-al="a006"></ul></div>
+</div></section>
+<section class="band"><div class="wrap"><h2 data-i18n="h191">Sinais transversais</h2><p class="hint" data-i18n="h192">Sinais com mais de um país ou de âmbito regional, com o conteúdo completo.</p><div class="cards" id="pal-sinais"></div></div></section>
+<section class="band"><div class="wrap"><h2 data-i18n="h193">Enquadramento regional</h2><ul class="preg">
+<li data-i18n="h194"><a href="https://www.afro.who.int/sites/default/files/2023-08/AFR-RC73-7-Estrat%C3%A9gia%20regional%20sobre%20servi%C3%A7os%20e%20sistemas%20de%20diagn%C3%B3stico%20e%20de%20laborat%C3%B3rio%20%282023-2032%29%20para%20a%20Regi%C3%A3o%20Africana%20da%20OMS%29.pdf">AFR/RC73/7</a> — Estratégia regional sobre serviços e sistemas de diagnóstico e de laboratório 2023–2032, adotada pelo Comité Regional da OMS para a África (73.ª sessão, 2023).</li>
+<li data-i18n="h064"><a href="https://www.afro.who.int/sites/default/files/2026-06/AFR-RC76-INF-DOC-3%20Progress%20report%20on%20the%20Regional%20strategy%20on%20diagnostic%20and%20laboratory%20services%20and%20systems%202023-2032.pdf">AFR/RC76/INF.DOC/3</a> — relatório de progresso da Estratégia Regional de Diagnóstico e Laboratório 2023–2032, com os resultados do inquérito de 2025. Apresentado ao 76.º Comité Regional (3 jun. 2026). Os indicadores são autodeclarados pelos países.</li>
+<li data-i18n="h065"><a href="https://www.afro.who.int/sites/default/files/2026-07/AFR-RC76-7%20Regional%20strategy%20on%20regulation%20of%20medical%20products%20in%20the%20African%20Region.pdf">AFR/RC76/7</a> — Estratégia regional de regulação de produtos médicos 2026–2035, que abrange os dispositivos de diagnóstico e os laboratórios nacionais de controlo de qualidade. Documento de 6 jul. 2026, adotado a 26 ago. 2026 (Resolução AFR/RC76/R4).</li>
+</ul><p><a href="#global-local" data-i18n="h196">Ver as decisões e propostas em «Do global ao local» →</a></p></div></section>
+<section class="band"><div class="wrap"><h2 data-i18n="h197">Atores em vários países</h2><p class="hint" data-i18n="h198">Atores com papel documentado em dois ou mais países, com o papel em cada país.</p><p><a href="#tema/atores" data-i18n="h199">Ver a infografia completa →</a></p><div class="plat" id="pal-atores"></div></div></section>
+<section class="band"><div class="wrap"><h2 data-i18n="h200">Indicadores lado a lado</h2><p class="hint" data-i18n="h201">Inquérito OMS/AFRO de 2025 (AFR/RC76/INF.DOC/3). Sem ordenação nem pontuação.</p><div class="scroll"><table class="cmp pind" id="pal-ind"></table></div></div></section>
+</div><!-- /v-palop -->
+
+<div id="v-pais" hidden>
+<section class="topo"><div class="wrap ptopo">
+<div class="pviz" id="p-sil"></div>
+<div><p class="tk" data-i18n="h202">País</p><h2 class="tt" id="p-nome"></h2><div class="tl" id="p-ctx"></div><div class="pcount" id="p-count"></div></div>
+</div>
+<div class="wrap"><nav class="psecs" id="p-secs" aria-label="Secções do país" data-i18n-al="a016"></nav></div></section>
+<section class="band"><div class="wrap" id="p-corpo"></div></section>
+</div><!-- /v-pais -->
+
+<div id="v-metodologia" hidden>
+<section class="topo"><div class="wrap"><p class="tk" data-i18n="h203">Fontes, critérios e limites</p><h2 class="tt" data-i18n="h176">Metodologia</h2><nav class="mnav" id="m-nav" aria-label="Notas metodológicas" data-i18n-al="a017"></nav></div></section>
+<div id="m-corpo"></div>
+</div><!-- /v-metodologia -->
 
 <div id="v-lacunas" hidden>
 <section class="band" style="padding-block:0"><div class="wrap">
@@ -605,6 +784,8 @@ small.trad{display:block;font-size:.72em;font-weight:400;color:var(--mute);margi
 <div class="panel" id="panel" aria-live="polite"><div id="ficha"></div></div>
 </div></section>
 
+<section class="band" id="r-numeros" style="padding-top:8px"><div class="wrap"><h2 class="h-small" data-i18n="h152">Em números</h2><div class="inums" id="r-nums"></div>
+<p class="inum-nota"><span data-i18n="h153">O registo mede o que é publicamente visível, não o que existe.</span> <a href="#lacunas" data-i18n="h154">O que falta saber →</a></p></div></section>
 <section class="band" id="documentos" style="padding-top:8px"><div class="wrap">
 <h2 data-i18n="h155">Dimensões do sistema laboratorial</h2>
 <p class="hint" data-i18n="h156">Em cada célula, o melhor nível disponível nos documentos do Registo para essa dimensão e esse país. Selecione uma célula para ver os documentos.</p>
@@ -760,6 +941,7 @@ small.trad{display:block;font-size:.72em;font-weight:400;color:var(--mute);margi
 </div><!-- /v-sistemas -->
 
 <div id="v-sinais" hidden>
+<section class="topo" id="s-topo" hidden><div class="wrap"><p class="tk" id="s-topo-k"></p><h2 class="tt" id="s-topo-t"></h2></div></section>
 <section class="band" style="padding-block:0"><div class="wrap"><nav class="subnav" aria-label="Secções de Sinais e tendências" data-i18n-al="a010"><a href="#sinais" data-sp="sinais" aria-current="true" data-i18n="h096">Sinais</a><a href="#radar" data-sp="radar" aria-current="false" data-i18n="h097">Radar</a><a href="#global-local" data-sp="global" aria-current="false" data-i18n="h147">Do global ao local</a></nav></div></section>
 <div id="sp-sinais">
 <section class="band" style="padding-block:0"><div class="wrap">
@@ -909,7 +1091,7 @@ if(LANG!=='pt'){
 /* Seletor de língua */
 for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',b.dataset.lang===LANG);
 document.getElementById('lang-nota').hidden=LANG==='pt';
-document.querySelector('.langs').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b&&b.dataset.lang!==LANG)mudarLang(b.dataset.lang)});
+for(const L of document.querySelectorAll('.langs'))L.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b&&b.dataset.lang!==LANG)mudarLang(b.dataset.lang)});
 /* Datas e números conforme a língua */
 const MESL={pt:['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],
  fr:['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],
@@ -1217,21 +1399,11 @@ function sMeta(s){const L=sFontes(s),ni=L.filter(x=>x.independente).length,h=s.h
  ${h.length?`<span data-hist>${t('s.historico')}: ${h.map(x=>`${FL[x.forca]||esc(x.forca)} (${fdate(x.data)}${tr(x,'motivo')?' — '+esc(tr(x,'motivo')):''})`).join(' → ')}</span>`:''}
  <span data-srev>${t('rev',{d:flong(s.revisto||SN.revisto)})}</span>
  ${m?`<a class="contest" href="${esc(m)}">${t('s.contestar')}</a>`:''}</div>`}
-function renderSinais(){
- const L=SN.sinais;
- document.getElementById('s-matrix').innerHTML=`<div></div>`+HO.map(h=>`<div class="ax">${HS[h]}<small>${esc(escH[h]||'')}</small></div>`).join('')+
-  FO.map(f=>`<div class="ay">${fsq(f)}${FL[f]}</div>`+HO.map(h=>{const l=L.filter(s=>s.forca===f&&s.horizonte===h);
-   return `<button class="mcell" data-mf="${f}" data-mh="${h}" aria-pressed="${sf.f===f&&sf.h===h}" ${l.length?'':'disabled'} aria-label="${FL[f]}, ${HL[h].toLowerCase()}: ${t(l.length===1?'n.sinal':'n.sinais',{n:l.length})}"><b class="num">${l.length||''}</b><span class="sq">${l.map(()=>fsq(f)).join('')}</span></button>`}).join('')).join('');
- const grp=(lab,key,opts)=>`<div class="fgroup" role="group" aria-label="${lab}"><span>${lab}</span>${opts.map(([v,tx,pre])=>`<button data-sf="${key}" data-v="${v}" aria-pressed="${sf[key]===v}">${pre||''}${esc(tx)}</button>`).join('')}</div>`;
- document.getElementById('s-filters').innerHTML=grp(t('pais'),'p',[['',t('todos')],...C.map(c=>[c.k,cn(c)])])+
-  grp(t('forca'),'f',[['',t('todas')],...FO.map(f=>[f,FL[f],fsq(f)])])+
-  grp(t('horizonte'),'h',[['',t('todos')],...HO.map(h=>[h,HL[h]])]);
- const V=L.filter(s=>(!sf.p||s.paises.includes(sf.p))&&(!sf.f||s.forca===sf.f)&&(!sf.h||s.horizonte===sf.h));
- document.getElementById('s-count').textContent=t('s.count',{n:V.length,t:L.length})+(sf.p||sf.f||sf.h?t('filtro.ativo'):'');
- document.getElementById('s-cards').innerHTML=V.length?V.map(s=>`<article class="card" id="s-${esc(s.id)}">
+/* Cartão completo de um sinal; semId nas cópias (visão regional e páginas de país), para não repetir âncoras */
+const sCard=(s,semId)=>`<article class="card"${semId?'':` id="s-${esc(s.id)}"`} data-sid="${esc(s.id)}">
  <div class="cmeta"><span class="tipo">${esc(tr(s,'tipo'))}</span><span>${ico('cal')} ${esc(fdate(s.data))}</span></div>
  <h3>${esc(tr(s,'titulo'))}</h3>
- <div class="chips" aria-label="${t('paises')}">${s.paises.map(k=>`<button data-goto="${esc(k)}" title="${t('abrir.ficha')}">${esc(nome(k))}</button>`).join('')}</div>
+ <div class="chips" aria-label="${t('paises')}">${s.paises.map(k=>`<button data-goto="pais/${esc(k)}/registo" title="${t('abrir.ficha')}">${esc(nome(k))}</button>`).join('')}</div>
  <div>${s.paises.map(k=>ctxPais(k,s.paises.length>1)).join('')}</div>
  <div class="blk"><h4>${t('s.sinal')}</h4><p>${esc(tr(s,'sinal'))}</p></div>
  <div class="blk lei"><h4>${t('s.leitura')}</h4><p>${esc(tr(s,'leitura'))}</p></div>
@@ -1245,7 +1417,19 @@ function renderSinais(){
  <p class="fontes">${t('fontes')}: ${s.fontes.map(f=>f.url?`<a href="${esc(f.url)}">${esc(fnm(f.nome))}</a>`:esc(fnm(f.nome))).join(' · ')}</p>
  ${(n=>n?`<p style="margin:0"><button type="button" class="rlink" data-rs="${esc(s.id)}">${t(n===1?'n.itemradar':'n.itensradar',{n})}</button></p>`:'')(SR.itens.filter(x=>x.sinal===s.id).length)}
  ${(l=>l.length?`<p class="glig">${t('gl.ligado')}: ${l.map(e=>`<a href="#g-${esc(e.id)}">${esc(tr(e,'titulo'))}</a>`).join(' · ')}</p>`:'')(gOrd().filter(e=>e.sinais.includes(s.id)))}
- </article>`).join(''):`<p class="hint">${t('s.nenhum')}</p>`;
+ </article>`;
+function renderSinais(){
+ const L=SN.sinais;
+ document.getElementById('s-matrix').innerHTML=`<div></div>`+HO.map(h=>`<div class="ax">${HS[h]}<small>${esc(escH[h]||'')}</small></div>`).join('')+
+  FO.map(f=>`<div class="ay">${fsq(f)}${FL[f]}</div>`+HO.map(h=>{const l=L.filter(s=>s.forca===f&&s.horizonte===h);
+   return `<button class="mcell" data-mf="${f}" data-mh="${h}" aria-pressed="${sf.f===f&&sf.h===h}" ${l.length?'':'disabled'} aria-label="${FL[f]}, ${HL[h].toLowerCase()}: ${t(l.length===1?'n.sinal':'n.sinais',{n:l.length})}"><b class="num">${l.length||''}</b><span class="sq">${l.map(()=>fsq(f)).join('')}</span></button>`}).join('')).join('');
+ const grp=(lab,key,opts)=>`<div class="fgroup" role="group" aria-label="${lab}"><span>${lab}</span>${opts.map(([v,tx,pre])=>`<button data-sf="${key}" data-v="${v}" aria-pressed="${sf[key]===v}">${pre||''}${esc(tx)}</button>`).join('')}</div>`;
+ document.getElementById('s-filters').innerHTML=grp(t('pais'),'p',[['',t('todos')],...C.map(c=>[c.k,cn(c)])])+
+  grp(t('forca'),'f',[['',t('todas')],...FO.map(f=>[f,FL[f],fsq(f)])])+
+  grp(t('horizonte'),'h',[['',t('todos')],...HO.map(h=>[h,HL[h]])]);
+ const V=L.filter(s=>(!sf.p||s.paises.includes(sf.p))&&(!sf.f||s.forca===sf.f)&&(!sf.h||s.horizonte===sf.h));
+ document.getElementById('s-count').textContent=t('s.count',{n:V.length,t:L.length})+(sf.p||sf.f||sf.h?t('filtro.ativo'):'');
+ document.getElementById('s-cards').innerHTML=V.length?V.map(s=>sCard(s)).join(''):`<p class="hint">${t('s.nenhum')}</p>`;
  scan(document.getElementById('s-cards'),AGAIN);
 }
 document.getElementById('v-sinais').addEventListener('click',e=>{
@@ -1274,7 +1458,7 @@ document.getElementById('a-rev').textContent=t('rev',{d:flong(AT.revisto)});
 document.getElementById('a-rev2').textContent=flong(AT.revisto);
 /* Rodapé: nota de enquadramento com a revisão mais recente dos conjuntos de dados */
 {const rv=[REV,SN.revisto,AT.revisto,SY.revisto,GL.revisto].sort().pop();const ct=t('cite',{a:rv.slice(0,4),d:flong(rv),u:'https://filipadesousafernandes-sketch.github.io/registo-lab-palop/'});
- for(const id of ['f-cite','m-cite']){const el=document.getElementById(id);if(el)el.textContent=ct}}
+ for(const id of ['f-cite','m-cite','i-cite']){const el=document.getElementById(id);if(el)el.textContent=ct}}
 document.getElementById('f-nota').textContent=t('f.nota',{d:flong([REV,SN.revisto,AT.revisto,SY.revisto].sort().pop())});
 
 /* ---------- Descarga: .zip com os dados (JSON e CSV) e LEIA-ME com a metodologia ----------
@@ -1499,27 +1683,24 @@ document.getElementById('y-rev2').textContent=flong(SY.revisto);
 document.getElementById('y-nota').textContent=tr(SY,'nota');
 document.getElementById('y-fontes').innerHTML=Object.values(YF).map(f=>`<li>${ylink(f)} (${f.ano})</li>`).join('');
 document.getElementById('y-paises').insertAdjacentHTML('beforeend',C.map(c=>`<button type="button" data-yp="${c.k}" aria-pressed="false">${esc(cn(c))}</button>`).join(''));
-function yDetalhe(p){
- const n=p.niveis[yst.n];
+function yDetalhe(p,ni=yst.n){
+ const n=p.niveis[ni];
  return `<h3>${esc(tr(n,'nivel'))}</h3><p>${esc(tr(n,'descricao'))}</p>
  <ul class="yestr">${n.estruturas.map((e,i)=>`<li>${esc((LANG!=='pt'&&n['estruturas_'+LANG]&&n['estruturas_'+LANG][i])||e)}</li>`).join('')}</ul>
  <h4>${t('y.redelab')}</h4>
  <div class="ytags">${n.laboratorio.map(l=>`<span class="ytag${l.confirmado?'':' nc'}" data-c="${l.confirmado?1:0}">${esc(tr(l,'t'))}${l.confirmado?'':` · ${t('y.aconfirmar')}`}</span>`).join('')}</div>`;
 }
-function renderSistemas(anim){
- const p=SY.paises.find(x=>x.k===yst.k)||SY.paises[0];yst.k=p.k;
- if(yst.n>=p.niveis.length)yst.n=0;
- for(const b of document.querySelectorAll('[data-yp]'))b.setAttribute('aria-pressed',b.dataset.yp===p.k);
+
+function yBoxHTML(p,ni=yst.n){
  const f=p.financiamento,s=yseg(f),c=p.contexto,D=p.dalys_2023,mx=D[0].dalys,nv=p.niveis.length;
  const dfonte=(p.dalys_fonte||'').split(' (')[0]||YF.dalys.url;
  const pn=nome(p.k);
- const box=document.getElementById('y-box');
- box.innerHTML=`
+ return `
  <div class="yblk"><h2 class="h-small">${t('y.org')} · ${esc(pn)}</h2>
  <div class="yorg">
-  <div><div class="ypir" role="group" aria-label="${t('y.niveis')}">${p.niveis.map((n,i)=>`<button type="button" data-yn="${i}" aria-pressed="${i===yst.n}" style="width:${nv>1?Math.round(40+i*60/(nv-1)):100}%">${esc(tr(n,'nivel'))}</button>`).join('')}</div>
+  <div><div class="ypir" role="group" aria-label="${t('y.niveis')}">${p.niveis.map((n,i)=>`<button type="button" data-yn="${i}" aria-pressed="${i===ni}" style="width:${nv>1?Math.round(40+i*60/(nv-1)):100}%">${esc(tr(n,'nivel'))}</button>`).join('')}</div>
   <p class="yfonte">${t('fontes')}: ${p.fonte_org.map(ylink).join(' · ')}</p></div>
-  <div class="ydet" id="y-det">${yDetalhe(p)}</div>
+  <div class="ydet" id="y-det">${yDetalhe(p,ni)}</div>
  </div></div>
  <div class="yblk"><h2 class="h-small">${t('y.quempaga',{a:f.ano})}</h2>
  <div class="yfin">
@@ -1543,6 +1724,13 @@ function renderSistemas(anim){
   <div class="big"><b id="y-uhc">${fnum(c.uhc_2023,0)} <small>${t('y.em100')}</small></b><span>${t('y.uhc',{a:YF.uhc.ano})}</span></div>
  </div>
  <p class="yfonte">${t('fontes')}: ${ylink(YF.contexto)}; ${ylink(YF.uhc)}.</p></div>`;
+}
+function renderSistemas(anim){
+ const p=SY.paises.find(x=>x.k===yst.k)||SY.paises[0];yst.k=p.k;
+ if(yst.n>=p.niveis.length)yst.n=0;
+ for(const b of document.querySelectorAll('[data-yp]'))b.setAttribute('aria-pressed',b.dataset.yp===p.k);
+ const box=document.getElementById('y-box');
+ box.innerHTML=yBoxHTML(p);
  /* Troca de país: o conteúdo entra com fade curto, sem animar cada bloco outra vez */
  if(anim){play(box,'fade-in');scan(box,true)}
 }
@@ -1590,6 +1778,7 @@ function subS(p){
  const antes=subAtual;subAtual=p;
  for(const k of ['sinais','radar','global']){const el=document.getElementById('sp-'+k);el.hidden=k!==p}
  for(const a of document.querySelectorAll('.subnav a'))a.setAttribute('aria-current',a.dataset.sp===p);
+ {const tp=document.getElementById('s-topo');tp.hidden=p==='sinais';if(p!=='sinais'){document.getElementById('s-topo-k').textContent=t('rd.topo.'+p);document.getElementById('s-topo-t').textContent=p==='radar'?t('radar'):t('lac.global')}}
  if(p==='radar'&&!radarFeito)renderRadar(false);
  if(p==='global'&&!globalFeito)renderGlobal();
  if(antes&&antes!==p)play(document.getElementById('sp-'+p),'fade-in');
@@ -1640,46 +1829,106 @@ const iDocs=k=>{const c=C.find(x=>x.k===k);return c.docs.length+c.acts.length};
 const iAtores=k=>new Set(AT.ligacoes.filter(l=>l.pais===k).map(l=>l.ator)).size;
 const iRev=[REV,SN.revisto,AT.revisto,SY.revisto].sort().pop();
 const DEST=tr(SITE,'destaques'),NOV=SITE.novidades;
-{
+/* Mapa de contornos de África (abertura, visão regional e cartão PALOP): os seis PALOP a amarelo e o mesmo marcador para os seis (ponto, linha e nome) */
+function desenhaMapa(m,comAria){
  const pal=Object.fromEntries(C.map(c=>[c.id,c]));
  let h='';
  for(const g of GEO){const c=pal[g.id];h+=c?`<path class="pl" d="${g.d}" data-ik="${c.k}"/>`:`<path class="ct" d="${g.d}"/>`}
- h+=C.map(c=>`<g class="mk" data-ik="${c.k}" tabindex="0" role="link" aria-label="${esc(cn(c))}: ${t('i.aria',{d:iDocs(c.k),a:iAtores(c.k)})}"><line/><circle r="3.6"/><text>${esc(cn(c))}</text></g>`).join('');
- imap.innerHTML=h;
- imap.dataset.h=Math.min(780,Math.max(...GEO.map(g=>g.b[3]))+14);
+ h+=C.map(c=>`<g class="mk" data-ik="${c.k}"${comAria?` tabindex="0" role="link" aria-label="${esc(cn(c))}: ${t('i.aria',{d:iDocs(c.k),a:iAtores(c.k)})}"`:''}><line/><circle r="3.6"/><text>${esc(cn(c))}</text></g>`).join('');
+ m.innerHTML=h;
+ m.dataset.h=Math.min(780,Math.max(...GEO.map(g=>g.b[3]))+14);
+}
+/* Silhueta de um país a partir de data/africa-geo.json */
+function silhueta(k,cls){const c=C.find(x=>x.k===k),g=GEO.find(x=>x.id===c.id);if(!g)return '';
+ const w=g.b[2]-g.b[0],hh=g.b[3]-g.b[1],p=Math.max(w,hh)*.08+1;
+ return `<svg class="sil ${cls||''}" viewBox="${(g.b[0]-p).toFixed(1)} ${(g.b[1]-p).toFixed(1)} ${(w+2*p).toFixed(1)} ${(hh+2*p).toFixed(1)}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="${g.d}"/></svg>`}
+const fraseInicio=c=>tr(c,'frase_inicio')||tr(c,'st');
+{
+ desenhaMapa(imap,true);
  /* Os PALOP acendem um a um */
  C.forEach((c,i)=>imap.querySelector(`.pl[data-ik="${c.k}"]`).style.animationDelay=(150+i*150)+'ms');
- document.getElementById('i-nov-btn').textContent=t('i.mudou',{m:tr(NOV,'mes')});
+ /* Novidades */
+ document.getElementById('i-nov-t').textContent=t('i.mudou',{m:tr(NOV,'mes')});
  document.getElementById('i-nov-d').textContent=t('i.atualizacao',{d:flong(NOV.data)});
- document.getElementById('i-nov-l').innerHTML=tr(NOV,'itens').map(x=>`<li>${esc(x)}</li>`).join('');
- document.getElementById('i-nov-l').insertAdjacentHTML('afterend',`<div class="rad"><p class="inov-d">${t('radar')}</p><ul id="i-rad">${rItens().slice(0,3).map(x=>`<li><span class="mono">${fdate(x.data)}</span> · ${esc(tr(x,'titulo'))} · ${esc(rNome(x.pais))}</li>`).join('')}</ul><p style="margin:10px 0 0"><a href="#radar">${t('i.verradar')}</a></p></div>`);
+ document.getElementById('i-nov-l').innerHTML=tr(NOV,'itens').map(x=>`<li>${esc(x)}</li>`).join('')+rItens().slice(0,3).map(x=>`<li><span class="mono">${fdate(x.data)}</span> · ${t('radar')}: <a href="#radar">${esc(tr(x,'titulo'))}</a> · ${esc(rNome(x.pais))}</li>`).join('');
  document.getElementById('i-rev').textContent=t('rev.curta',{d:flong(iRev)});
- /* Blocos de entrada: números sempre calculados a partir dos dados */
- const B=[
-  ['registo',t('tab.registo'),C.reduce((s,c)=>s+c.docs.length+c.acts.length,0),t('i.b.registo.lg',{n:C.length}),t('i.b.registo.p'),t('i.b.registo.ln')],
-  ['atores',t('tab.atores'),new Set(AT.ligacoes.map(l=>l.ator)).size,t('i.b.atores.lg',{n:AT.ligacoes.length}),t('i.b.atores.p'),t('i.b.atores.ln')],
-  ['sistemas',t('tab.sistemas'),SY.paises.length,t('i.b.sistemas.lg'),t('i.b.sistemas.p'),t('i.b.sistemas.ln')],
-  ['sinais',t('tab.sinais'),SN.sinais.length,t('i.b.sinais.lg'),t('i.b.sinais.p'),t('i.b.sinais.ln')]];
- /* «Em números»: sempre calculados a partir de data/ */
+ /* «Em números» da abertura: só números descritivos, calculados a partir de data/ */
+ const nD=C.reduce((s,c)=>s+c.docs.length+c.acts.length,0);
+ const N=[['#palop',C.length,t('rd.n.paises'),'paises'],['#tema/registo',nD,t('rd.n.docs'),'docs'],['#tema/sinais',SN.sinais.length,t('rd.n.sinais'),'sinais'],['#radar',SR.itens.length,t('rd.n.radar'),'radar']];
+ document.getElementById('i-nums').innerHTML=N.map(x=>`<a class="inum" href="${x[0]}" data-in="${x[3]}"><b class="num">${x[1]}</b><span>${x[2]}</span></a>`).join('');
+ /* «Em números» do Registo (distribuição do que é publicamente visível): sempre calculados a partir de data/ */
  {const D=allDocs(),nP=C.length,
    n1=new Set(D.filter(d=>d.instrumento==='plano_lab'&&vigorPleno(d)).map(d=>d.k)).size,
    n2=new Set(D.filter(d=>d.instrumento==='lnde').map(d=>d.k)).size,
    n3=D.filter(semTexto).length,mp=GL.entradas.find(e=>e.id==='maputo-2008');
-  const N=[['#documentos/instrumento/plano_lab/nivel/vigor_publico',n1,t('de',{n:nP}),t('i.n1'),'n1'],['#documentos/instrumento/lnde',n2,t('de',{n:nP}),t('i.n2'),'n2'],['#documentos/texto/nao',n3,t('de',{n:D.length}),t('i.n3'),'n3']];
-  if(mp)N.push(['#g-'+mp.id,mp.data.slice(0,4),'',t('i.n4'),'n4']);
-  document.getElementById('i-nums').innerHTML=N.map(x=>`<a class="inum" href="${x[0]}" data-in="${x[4]}"><b class="num">${x[1]}${x[2]?` <small>${x[2]}</small>`:''}</b><span>${x[3]}</span></a>`).join('')}
- document.getElementById('i-blocks').innerHTML=B.map((b,i)=>`<a class="iblk" href="#${b[0]}" data-ib="${b[0]}" style="animation-delay:${1150+i*100}ms"><span class="nm">${b[1]}</span><b class="num">${b[2]}</b><span class="lg">${b[3]}</span><p>${b[4]}</p><span class="ln">${b[5]}</span></a>`).join('');
+  const R=[['#documentos/instrumento/plano_lab/nivel/vigor_publico',n1,t('de',{n:nP}),t('i.n1'),'n1'],['#documentos/instrumento/lnde',n2,t('de',{n:nP}),t('i.n2'),'n2'],['#documentos/texto/nao',n3,t('de',{n:D.length}),t('i.n3'),'n3']];
+  if(mp)R.push(['#g-'+mp.id,mp.data.slice(0,4),'',t('i.n4'),'n4']);
+  document.getElementById('r-nums').innerHTML=R.map(x=>`<a class="inum" href="${x[0]}" data-in="${x[4]}"><b class="num">${x[1]}${x[2]?` <small>${x[2]}</small>`:''}</b><span>${x[3]}</span></a>`).join('')}
+ /* Escolha um país ou a visão regional */
+ desenhaMapa(document.getElementById('e-map'),false);
+ document.getElementById('e-paises').innerHTML=C.map(c=>`<a class="ecard" href="#pais/${c.k}/visao-geral" data-ep="${c.k}">${silhueta(c.k)}<span><span class="tt">${esc(cn(c))}</span><span class="ef">${esc(fraseInicio(c))}</span><span class="ln">${t('rd.verpais')}</span></span></a>`).join('');
+ /* Menu «Países» */
+ document.getElementById('dd-paises').innerHTML=`<a href="#palop" class="dd-sep" data-dp="palop">${t('rd.palop')}</a>`+C.map(c=>`<a href="#pais/${c.k}/visao-geral" data-dp="${c.k}">${esc(cn(c))}</a>`).join('');
 }
+
+/* ---------- Carrossel da abertura: PALOP · visão global e os seis países ----------
+   Avança a cada 6 s com barra de progresso; Pausar/Continuar; pausa com o rato por cima ou com o foco do teclado;
+   com prefers-reduced-motion não avança sozinho. Os mini-cartões ficam numa faixa própria, por baixo. */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const car={i:0,user:RM,hover:false,foco:false,t:0};
+{
+ const stage=document.getElementById('car-stage');
+ stage.insertAdjacentHTML('beforeend',C.map(c=>`<div class="car-slide" data-slide="${c.k}" hidden>
+ <div class="car-viz">${silhueta(c.k)}</div>
+ <div class="car-txt"><p class="tk">${t('rd.pais')}</p><h2 class="tt">${esc(cn(c))}</h2><p class="car-f">${esc(fraseInicio(c))}</p><a class="car-go" href="#pais/${c.k}/visao-geral">${t('rd.verpais')}</a></div></div>`).join(''));
+}
+const carSlides=()=>[...document.querySelectorAll('#car-stage .car-slide')];
+const pad2=n=>String(n).padStart(2,'0');
+function carMostra(i,anim){
+ const S=carSlides(),n=S.length;car.i=(i+n)%n;
+ S.forEach((s,j)=>{s.hidden=j!==car.i;s.setAttribute('aria-hidden',j!==car.i)});
+ if(anim)play(S[car.i],'entra');
+ document.getElementById('car-n').textContent=`${pad2(car.i+1)} / ${pad2(n)}`;
+ const nomeS=s=>s.dataset.slide==='palop'?t('rd.palop'):cn(C.find(c=>c.k===s.dataset.slide));
+ document.getElementById('car-mini').innerHTML=[1,2,3].map(d=>{const j=(car.i+d)%n,s=S[j];
+  return `<button type="button" data-car="${j}">${s.dataset.slide==='palop'?'':silhueta(s.dataset.slide)}<span><small>${t('rd.seguinte')}</small>${esc(nomeS(s))}</span></button>`}).join('');
+ document.getElementById('car-dots').innerHTML=S.map((s,j)=>`<button type="button" data-car="${j}" aria-label="${esc(nomeS(s))}" aria-current="${j===car.i}"></button>`).join('');
+ if(car.i===0&&curView==='inicio')requestAnimationFrame(()=>iPlace());
+ carAgenda();
+}
+function carCorre(){return !car.user&&!car.hover&&!car.foco&&curView==='inicio'&&document.getElementById('car')&&document.getElementById('car').isConnected}
+function carAgenda(){
+ clearTimeout(window.__carT);const bar=document.getElementById('car-prog');if(!bar)return;
+ const pb=document.getElementById('car-pause');pb.textContent=car.user?t('rd.continuar'):t('rd.pausar');pb.setAttribute('aria-pressed',car.user);
+ bar.style.transition='none';bar.style.width='0';
+ if(!carCorre())return;
+ void bar.offsetWidth;bar.style.transition='width 6s linear';bar.style.width='100%';
+ window.__carT=setTimeout(()=>{if(carCorre())carMostra(car.i+1,true)},6000);
+}
+{
+ const el=document.getElementById('car');
+ el.addEventListener('click',e=>{
+  const b=e.target.closest('[data-car]');if(b){carMostra(+b.dataset.car,true);return}
+  if(e.target.closest('#car-prev')){carMostra(car.i-1,true);return}
+  if(e.target.closest('#car-next')){carMostra(car.i+1,true);return}
+  if(e.target.closest('#car-pause')){car.user=!car.user;carAgenda()}
+ });
+ el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){car.hover=true;carAgenda()}});
+ el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){car.hover=false;carAgenda()}});
+ el.addEventListener('focusin',()=>{car.foco=true;carAgenda()});
+ el.addEventListener('focusout',e=>{if(!el.contains(e.relatedTarget)){car.foco=false;carAgenda()}});
+}
+
 /* Nomes no oceano: parte do ponto fixo (longitude; latitude) e, se o nome tapar terra, outro nome
    ou sair do mapa, desloca-o até encontrar um lugar livre; a linha vai sempre do país ao nome. */
 let iPlaced=false;
-function iPlace(){
- if(!imap.getBoundingClientRect().width)return;
- const X0=matchMedia('(max-width:560px)').matches?-110:0,H0=+imap.dataset.h;
- imap.setAttribute('viewBox',`${X0} 0 ${720-X0} ${H0}`);imap.dataset.x0=X0;
- const pt=imap.createSVGPoint(),paths=[...imap.querySelectorAll('path')].map((p,i)=>({p,b:GEO[i].b}));
+function iPlace(m=imap){
+ if(!m.getBoundingClientRect().width)return;
+ const X0=matchMedia('(max-width:560px)').matches?-110:0,H0=+m.dataset.h;
+ m.setAttribute('viewBox',`${X0} 0 ${720-X0} ${H0}`);m.dataset.x0=X0;
+ const pt=m.createSVGPoint(),paths=[...m.querySelectorAll('path')].map((p,i)=>({p,b:GEO[i].b}));
  const terra=(x0,y0,x1,y1)=>{for(const L of paths){if(L.b[2]<x0||L.b[0]>x1||L.b[3]<y0||L.b[1]>y1)continue;
-  for(let i=0;i<=12;i++)for(let j=0;j<=4;j++){pt.x=x0+(x1-x0)*i/12;pt.y=y0+(y1-y0)*j/4;if(L.p.isPointInFill(pt))return true}}return false};
+  for(let i=0;i<=24;i++)for(let j=0;j<=6;j++){pt.x=x0-2+(x1-x0+4)*i/24;pt.y=y0-2+(y1-y0+4)*j/6;if(L.p.isPointInFill(pt))return true}}return false};
  const feitos=[],linhas=[];
  /* Segmento × retângulo (Liang–Barsky) */
  const corta=(ax,ay,bx,by,r)=>{let t0=0,t1=1;const dx=bx-ax,dy=by-ay;
@@ -1689,7 +1938,7 @@ function iPlace(){
  /* Ordem de colocação: primeiro os nomes com menos espaço livre à volta (ilhas e costa ocidental) */
  const ORDEM=['cabo-verde','guine-bissau','sao-tome','guine-equatorial','angola','mocambique'];
  for(const c of [...C].sort((p,q)=>ORDEM.indexOf(p.k)-ORDEM.indexOf(q.k))){
-  const r=SITE.mapa.rotulos[c.k],g=GEO.find(x=>x.id===c.id),mk=imap.querySelector(`.mk[data-ik="${c.k}"]`),tx=mk.querySelector('text');
+  const r=SITE.mapa.rotulos[c.k],g=GEO.find(x=>x.id===c.id),mk=m.querySelector(`.mk[data-ik="${c.k}"]`),tx=mk.querySelector('text');
   const [ax,ay]=iprj(r.lon,r.lat);
   tx.setAttribute('text-anchor',{c:'middle',l:'start',r:'end'}[r.al]||'middle');tx.setAttribute('dominant-baseline','central');
   /* Mede o nome uma vez no ponto fixo; os candidatos são deslocações dessa caixa, em grelha, do mais próximo para o mais afastado */
@@ -1717,14 +1966,14 @@ function iPlace(){
   ci.setAttribute('cx',cx);ci.setAttribute('cy',cy);
   ln.setAttribute('x1',cx);ln.setAttribute('y1',cy);ln.setAttribute('x2',ex.toFixed(1));ln.setAttribute('y2',ey.toFixed(1));
  }
- iPlaced=true;
+ if(m===imap)iPlaced=true;
 }
 /* Cartão do país: junto ao nome (por baixo do mapa no telemóvel) */
 let iSel=null,iTouchT=0,iSelToque=null,iHide=0;
 function iShow(k){
  clearTimeout(iHide);iSel=k;const c=C.find(x=>x.k===k);
  for(const e of imap.querySelectorAll('[data-ik]'))e.classList.toggle('sel',e.dataset.ik===k);
- icard.innerHTML=`<b>${esc(cn(c))}</b><span class="n" data-cn="docs">${t('i.docs',{n:iDocs(k)})}</span><span class="n" data-cn="atores">${t('i.atores',{n:iAtores(k)})}</span><p data-cn="dest">${esc(DEST[k]||'')}</p><a href="#${k}">${t('i.abrir')}</a>`;
+ icard.innerHTML=`<b>${esc(cn(c))}</b><span class="n" data-cn="docs">${t('i.docs',{n:iDocs(k)})}</span><span class="n" data-cn="atores">${t('i.atores',{n:iAtores(k)})}</span><p data-cn="dest">${esc(DEST[k]||'')}</p><a href="#pais/${k}/visao-geral">${t('rd.verpais')}</a>`;
  icard.dataset.k=k;icard.hidden=false;
  if(matchMedia('(max-width:560px)').matches){icard.style.left=icard.style.top='';return}
  const x0=+imap.dataset.x0||0,s=imap.getBoundingClientRect().width/(720-x0),b=imap.querySelector(`.mk[data-ik="${k}"]`).dataset.box.split(',').map(Number);
@@ -1742,31 +1991,170 @@ icard.addEventListener('pointerenter',()=>clearTimeout(iHide));
 imap.addEventListener('click',e=>{const tg=e.target.closest('[data-ik]');if(!tg)return;const k=tg.dataset.ik;
  /* No toque, o primeiro toque mostra o cartão; o segundo (ou «Abrir a ficha») abre a ficha */
  if(Date.now()-iTouchT<800&&iSelToque!==k){iShow(k);iSelToque=k;return}
- location.hash=k});
+ location.hash='pais/'+k+'/visao-geral'});
 imap.addEventListener('focusin',e=>{const tg=e.target.closest('.mk');if(tg)iShow(tg.dataset.ik)});
-imap.addEventListener('keydown',e=>{const tg=e.target.closest('.mk');if(tg&&(e.key==='Enter'||e.key===' ')){e.preventDefault();location.hash=tg.dataset.ik}});
-/* Faixa de novidades: abre e fecha no mesmo botão */
-{
- const btn=document.getElementById('i-nov-btn'),nov=document.getElementById('i-nov');
- btn.addEventListener('click',()=>{const on=btn.getAttribute('aria-expanded')!=='true';btn.setAttribute('aria-expanded',on);
-  clearTimeout(nov._t);
-  if(on){nov.classList.remove('out');nov.hidden=false;play(nov,'in')}
-  else if(M){nov.classList.add('out');nov._t=setTimeout(()=>{nov.hidden=true;nov.classList.remove('out','in')},260)}
-  else nov.hidden=true});
-}
+imap.addEventListener('keydown',e=>{const tg=e.target.closest('.mk');if(tg&&(e.key==='Enter'||e.key===' ')){e.preventDefault();location.hash='pais/'+tg.dataset.ik+'/visao-geral'}});
 /* Chamado por view() quando a abertura fica visível: coloca os nomes e encerra as animações de entrada */
 let iShown=false;
 if(AGAIN)document.getElementById('v-inicio').classList.add('idone');
 function iniciar(){
  if(!iPlaced)iPlace();
+ iPlace(document.getElementById('e-map'));
+ carMostra(car.i,false);
  if(!iShown){iShown=true;setTimeout(()=>document.getElementById('v-inicio').classList.add('idone'),AGAIN?0:2600)}
 }
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(curView==='inicio'&&imap.isConnected){iPlaced=false;iPlace()}});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(curView==='inicio'&&imap.isConnected){iPlaced=false;iPlace()}if(curView==='palop')iPlace(document.getElementById('pal-map'))});
 onG(window,'resize',()=>{if(iSel&&curView==='inicio')iShow(iSel)},{passive:true});
-onG(matchMedia('(max-width:560px)'),'change',()=>{iPlaced=false;if(curView==='inicio')iPlace();if(iSel)iShow(iSel)});
+onG(matchMedia('(max-width:560px)'),'change',()=>{iPlaced=false;if(curView==='inicio')iPlace();if(curView==='palop')iPlace(document.getElementById('pal-map'));if(iSel)iShow(iSel)});
+/* ---------- Menu: «Países» e «Por tema» abrem e fecham com clique, Escape ou clique fora ---------- */
+{
+ const fecha=()=>{for(const b of document.querySelectorAll('.dd-b')){b.setAttribute('aria-expanded','false');document.getElementById(b.getAttribute('aria-controls')).hidden=true}};
+ document.getElementById('menu').addEventListener('click',e=>{
+  const b=e.target.closest('.dd-b');
+  if(b){const on=b.getAttribute('aria-expanded')!=='true';fecha();b.setAttribute('aria-expanded',on);document.getElementById(b.getAttribute('aria-controls')).hidden=!on;if(on){const a=document.querySelector('#'+b.getAttribute('aria-controls')+' a');if(a&&e.detail===0)a.focus()}return}
+  if(e.target.closest('.dd-m a'))fecha();
+ });
+ onG(document,'click',e=>{if(!e.target.closest('.dd'))fecha()});
+ onG(document,'keydown',e=>{if(e.key==='Escape'){const o=document.querySelector('.dd-b[aria-expanded=true]');fecha();if(o)o.focus()}});
+}
+/* Marca o item do menu correspondente à página */
+function marcaMenu(id){
+ for(const a of document.querySelectorAll('#menu .mi, #menu .dd-m a'))a.removeAttribute('aria-current');
+ for(const b of document.querySelectorAll('#menu .dd-b'))b.classList.remove('on');
+ const a=id&&document.getElementById(id);if(!a)return;
+ a.setAttribute('aria-current','page');const dd=a.closest('.dd');if(dd)dd.querySelector('.dd-b').classList.add('on');
+}
+
+/* ---------- Visão regional (#palop) ---------- */
+const sinaisTransversais=()=>SN.sinais.filter(s=>s.paises.length>1||/regional/i.test(s.tipo||''));
+let palopFeito=false;
+function renderPalop(){
+ const m=document.getElementById('pal-map');
+ if(!palopFeito){
+  palopFeito=true;
+  desenhaMapa(m,true);
+  document.getElementById('pal-lista').innerHTML=C.map(c=>`<li><a href="#pais/${c.k}/visao-geral">${esc(cn(c))}</a></li>`).join('');
+  document.getElementById('pal-sinais').innerHTML=sinaisTransversais().map(s=>sCard(s,true)).join('');
+  /* Atores com papel documentado em dois ou mais países */
+  const por={};for(const l of AT.ligacoes)(por[l.ator]=por[l.ator]||[]).push(l);
+  const multi=Object.entries(por).filter(([,L])=>new Set(L.map(l=>l.pais)).size>=2).sort((p,q)=>cmpL((atorById[p[0]]||{}).nome,(atorById[q[0]]||{}).nome));
+  document.getElementById('pal-atores').innerHTML=multi.map(([id,L])=>{const a=atorById[id];
+   return `<div class="pa" data-pa="${esc(id)}"><b>${orig(a,'nome')}</b>${C.filter(c=>L.some(l=>l.pais===c.k)).map(c=>`<span><a href="#pais/${c.k}/atores">${esc(cn(c))}</a>: ${esc([...new Set(L.filter(l=>l.pais===c.k).map(l=>tr(l,'papel')))].join(', '))}</span>`).join(' · ')}</div>`}).join('');
+  /* Indicadores lado a lado: sem ordenação nem pontuação */
+  document.getElementById('pal-ind').innerHTML=`<thead><tr><th>${t('rd.indicador')}</th>${C.map(c=>`<th scope="col">${esc(cn(c))}</th>`).join('')}</tr></thead><tbody>${IND.map(([k,lab])=>`<tr><th scope="row">${esc(lab)}</th>${C.map(c=>`<td>${yn(c.d?c.d[k]:null)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  scan(document.getElementById('v-palop'),AGAIN);
+ }
+ requestAnimationFrame(()=>iPlace(m));
+}
+document.getElementById('v-palop').addEventListener('click',e=>{
+ const mk=e.target.closest('#pal-map [data-ik]');if(mk){location.hash='pais/'+mk.dataset.ik+'/visao-geral';return}
+ const g=e.target.closest('[data-goto]');if(g){location.hash=g.dataset.goto;return}
+ const r=e.target.closest('[data-rs]');if(r){rf.p='';rf.l='';rf.s=r.dataset.rs;renderRadar(false);location.hash='radar'}
+});
+document.getElementById('v-palop').addEventListener('keydown',e=>{const mk=e.target.closest('#pal-map .mk');if(mk&&(e.key==='Enter'||e.key===' ')){e.preventDefault();location.hash='pais/'+mk.dataset.ik+'/visao-geral'}});
+
+/* ---------- Página de país (#pais/<país>/<secção>): cada botão mostra só essa secção ---------- */
+const PSECS=['visao-geral','registo','indicadores','sistema','atores','sinais','radar','falta-saber'];
+const pst={k:'',sec:'',dim:'',yn:0};
+const ORDNIV=['vigor_publico','vigor_sem_texto','previsto','concluido','avaliacao','sem_info'];
+const docsPais=k=>{const c=C.find(x=>x.k===k);return [...c.docs.map(d=>({...d,lista:'d'})),...c.acts.map(d=>({...d,lista:'a'}))]};
+function pDoc(d){
+ const v=vig(d);
+ return `<div class="doc${d.lista==='a'?' act':''} ${v}" data-pd>${badge(v)}<h4>${orig(d,'t')}</h4>${liga(d)}${dtags(d)}
+ <div class="meta"><span class="t">${esc(tr(d,d.lista==='a'?'per':'tp'))}</span><span>${esc(tr(d,d.lista==='a'?'es':'per'))}</span></div>
+ ${d.lista==='d'?`<p><b>${t('fic.estado')}</b> ${esc(tr(d,'es'))}</p><p><b>${t('fic.ambito')}</b> ${esc(tr(d,'am'))}</p>`:`<p>${d.lab?`<b>${t('fic.lab')}</b> ${esc(tr(d,'lab'))}`:`<span class="miss">${t('fic.labpor')}</span>`}</p>`}
+ <p class="acc">${d.u?`<a href="${esc(d.u)}">${t(d.lista==='a'?'fic.abrirfonte':'fic.abrirdoc')}</a>`:`<span class="miss">${t('fic.semtexto')}</span>`} · <span class="src">${d.src?`<a href="${esc(d.src)}">${esc(fnm(d.f))}</a>`:esc(fnm(d.f))}</span></p></div>`;
+}
+function renderPais(k,sec,anim){
+ const c=C.find(x=>x.k===k);if(!c)return;
+ const mudou=pst.k!==k;if(mudou){pst.dim='';pst.yn=0}
+ pst.k=k;pst.sec=PSECS.includes(sec)?sec:'visao-geral';
+ const D=docsPais(k),SS=SN.sinais.filter(s=>s.paises.includes(k)),RI=rItens().filter(x=>x.pais===k);
+ if(mudou||!document.getElementById('p-nome').textContent){
+  document.getElementById('p-sil').innerHTML=silhueta(k);
+  document.getElementById('p-nome').textContent=cn(c);
+  document.getElementById('p-ctx').innerHTML=ctxPais(k)+`<p class="pctx">${t('rev',{d:flong(REV)})}</p>`;
+  document.getElementById('p-count').innerHTML=[[c.docs.length,t('rd.c.docs')],[c.acts.length,t('rd.c.acts')],[SS.length,t('rd.c.sinais')],[RI.length,t('rd.c.radar')]].map(([n,l])=>`<div><b class="num">${n}</b><span>${l}</span></div>`).join('');
+ }
+ document.getElementById('p-secs').innerHTML=PSECS.map(s=>`<a href="#pais/${k}/${s}" data-ps="${s}"${s===pst.sec?' aria-current="page"':''}>${t('rd.s.'+s)}</a>`).join('');
+ const corpo=document.getElementById('p-corpo');
+ corpo.innerHTML=`<div class="psec" data-psec="${pst.sec}"><h2>${t('rd.s.'+pst.sec)} · ${esc(cn(c))}</h2>${pSecao(c,pst.sec,D,SS,RI)}</div>`;
+ if(anim)play(corpo.firstElementChild,'entra');
+ document.title=cn(c)+' · '+t('titulo');
+}
+const ordemNivel=(p,q)=>ORDNIV.indexOf(p.estado_nivel)-ORDNIV.indexOf(q.estado_nivel)||String(q.per).localeCompare(String(p.per));
+function pSecao(c,sec,D,SS,RI){
+ const k=c.k;
+ if(sec==='visao-geral'){
+  const lab=D.filter(d=>d.instrumento==='plano_lab').sort(ordemNivel)[0];
+  const pns=D.filter(d=>d.tp==='Plano nacional de saúde').sort(ordemNivel)[0];
+  const gl=gOrd().filter(e=>e.paises[k]&&e.paises[k].texto);
+  return `<div class="pgrid2">
+  <div class="pbox" data-pv="lab"><h3>${t('rd.v.lab')}</h3>${lab?`<p><b>${orig(lab,'t')}</b></p>${dtags(lab)}<p>${esc(tr(lab,'es'))}</p>`:`<p>${t('rd.v.nada')}</p>`}</div>
+  <div class="pbox" data-pv="pns"><h3>${t('rd.v.pns')}</h3>${pns?`<p><b>${orig(pns,'t')}</b></p>${dtags(pns)}<p>${esc(tr(pns,'es'))}</p>`:`<p>${t('rd.v.nada')}</p>`}</div></div>
+  <div class="pbox" data-pv="dims"><h3>${t('rd.v.dims')}</h3><ul class="pdims">${DIMS.map(dm=>{const v=celula(k,dm);return `<li data-pdm="${dm}" data-cel="${v}"><i class="dot ${MXI[v]}" aria-hidden="true"></i><a href="#documentos/pais/${k}/dim/${dm}">${t('dim.'+dm)}</a><span class="sr">: ${t('leg.'+v)}</span></li>`}).join('')}</ul>
+  <div class="dleg">${['cheio','vazio','nada'].map(v=>`<span><i class="dot ${MXI[v]}" aria-hidden="true"></i>${t('leg.'+v)}</span>`).join('')}</div></div>
+  <div class="pbox" data-pv="sinais"><h3>${t('rd.v.sinais')}</h3>${SS.length?`<ul class="plsin">${SS.map(s=>`<li><a href="#pais/${k}/sinais">${esc(tr(s,'titulo'))}</a><span class="m">${fsq(s.forca)}${FL[s.forca]} · ${HL[s.horizonte]}</span></li>`).join('')}</ul>`:`<p>${t('s.nenhum')}</p>`}</div>
+  <div class="pbox" data-pv="radar"><h3>${t('rd.v.radar')}</h3>${RI.length?rItem(RI[0]):`<p>${t('r.semitens',{p:esc(cn(c))})}</p>`}</div>
+  <div class="pbox" data-pv="global"><h3>${t('rd.v.gl')}</h3>${gl.length?`<ul class="plsin">${gl.map(e=>`<li><a href="#g-${esc(e.id)}">${esc(tr(e,'titulo'))}</a><span class="m">${esc(tr(e.paises[k],'texto'))}</span></li>`).join('')}</ul>`:`<p>${t('gl.semdados')}</p>`}</div>`;
+ }
+ if(sec==='registo'){
+  const V=D.filter(d=>!pst.dim||(d.dimensoes||[]).includes(pst.dim));
+  return `<div class="sfilters"><div class="fgroup" role="group" aria-label="${t('d.dim')}"><span>${t('d.dim')}</span>${[['',t('todas')],...DIMS.map(d=>[d,t('dim.'+d)])].map(([v,tx])=>`<button data-pdim="${v}" aria-pressed="${pst.dim===v}">${tx}</button>`).join('')}</div></div>
+  <p class="hint" data-pcount>${t('d.count',{n:V.length,t:D.length})}</p><div class="docs">${V.map(pDoc).join('')||`<p class="hint">${t('d.nenhum')}</p>`}</div>`;
+ }
+ if(sec==='indicadores'){
+  return `<p class="hint">${t('rd.ind.leg')}</p><div class="ind">${IND.map(i=>{const m=mk(c.d?c.d[i[0]]:null);return `<div data-pi="${i[0]}"><i class="${m[0]}"></i><span>${esc(i[1])}</span><em>${m[1]}</em></div>`}).join('')}</div>
+  <p class="yfonte">${t('fonte')}: <a href="https://www.afro.who.int/sites/default/files/2026-06/AFR-RC76-INF-DOC-3%20Progress%20report%20on%20the%20Regional%20strategy%20on%20diagnostic%20and%20laboratory%20services%20and%20systems%202023-2032.pdf">OMS/AFRO, AFR/RC76/INF.DOC/3 (2026)</a></p>`;
+ }
+ if(sec==='sistema'){
+  const p=SY.paises.find(x=>x.k===k);if(!p)return '';
+  if(pst.yn>=p.niveis.length)pst.yn=0;
+  return yBoxHTML(p,pst.yn).replace(/ id="y-[^"]*"/g,'').replace(/data-yn=/g,'data-pyn=').replace('class="ydet"','class="ydet" data-pdet');
+ }
+ if(sec==='atores'){
+  const L=AT.ligacoes.filter(l=>l.pais===k).sort((p,q)=>cmpL((atorById[p.ator]||{}).nome,(atorById[q.ator]||{}).nome));
+  return `<p><a href="#tema/atores/${k}">${t('rd.a.infografia')}</a></p><ul class="llist">${L.map(l=>{const a=atorById[l.ator]||{nome:l.ator};return `<li class="lrow" data-pl><div class="lr-h"><b>${orig(a,'nome')}</b><span class="lr-pap">${esc(tr(l,'papel'))}</span></div><span class="lr-per">${esc(tr(l,'periodo'))}</span>
+  <p class="lr-o">${esc(tr(l,'objeto'))}</p><p class="lr-f">${t('fonte')}: ${fontes(l)}</p></li>`}).join('')}</ul><p class="anote">${t('a.nota')}</p>`;
+ }
+ if(sec==='sinais'){
+  const so=SS.filter(s=>s.paises.length===1),re=SS.filter(s=>s.paises.length>1);
+  return `<div class="cards" data-ps-own>${so.map(s=>sCard(s,true)).join('')||`<p class="hint">${t('s.nenhum')}</p>`}</div>
+  <h3 class="dh3">${t('rd.s.regionais',{p:esc(cn(c))})}</h3><div class="cards" data-ps-reg>${re.map(s=>sCard(s,true)).join('')}</div>`;
+ }
+ if(sec==='radar')return RI.length?RI.map(rItem).join(''):`<p class="hint">${t('r.semitens',{p:esc(cn(c))})}</p>`;
+ if(sec==='falta-saber'){
+  const L=lacunas()[k]||[];
+  return `<p class="hint">${t('rd.lac.nota')}</p><ul class="lpais-ul">${L.map(x=>{const m=mailto(t('lac.assunto',{x:cn(c)+' — '+x.txt.slice(0,120)}));
+   return `<li data-lt="${x.tipo}"><span class="lt">${t('lac.'+x.tipo)}</span><a href="${esc(x.ref)}">${esc(x.txt)}</a>${m?`<a class="lm" href="${esc(m)}">${t('lac.escreva')}</a>`:`<span class="lm">${t('rd.lac.pedido')}</span>`}</li>`}).join('')}</ul>`;
+ }
+ return '';
+}
+document.getElementById('v-pais').addEventListener('click',e=>{
+ const d=e.target.closest('[data-pdim]');if(d){pst.dim=d.dataset.pdim;renderPais(pst.k,'registo',true);return}
+ const n=e.target.closest('[data-pyn]');if(n){pst.yn=+n.dataset.pyn;const p=SY.paises.find(x=>x.k===pst.k);
+  for(const x of document.querySelectorAll('#p-corpo [data-pyn]'))x.setAttribute('aria-pressed',x===n);
+  const det=document.querySelector('#p-corpo [data-pdet]');det.innerHTML=yDetalhe(p,pst.yn);play(det,'fade-in');return}
+ const g=e.target.closest('[data-goto]');if(g){location.hash=g.dataset.goto;return}
+ const r=e.target.closest('[data-rs]');if(r){rf.p='';rf.l='';rf.s=r.dataset.rs;renderRadar(false);location.hash='radar'}
+});
+
+/* ---------- Metodologia (#metodologia): as notas metodológicas de cada tema, juntas ---------- */
+function renderMetodologia(){
+ const fontesM=[['registo','#metodologia-registo','section#metodologia'],['atores','','section[aria-labelledby="a-met-h"]'],['sistemas','','section[aria-labelledby="y-met-h"]'],['sinais','','section#sinais-metodologia'],['radar','','section[aria-labelledby="r-met-h"]']];
+ const corpo=document.getElementById('m-corpo');corpo.innerHTML='';
+ document.getElementById('m-nav').innerHTML=fontesM.map(([k])=>`<button type="button" data-mn="${k}">${t('rd.m.'+k)}</button>`).join('');
+ for(const [k,,sel] of fontesM){const s=document.querySelector('#v-registo '+sel+',#v-atores '+sel+',#v-sistemas '+sel+',#v-sinais '+sel);if(!s)continue;
+  const cl=s.cloneNode(true);for(const x of [cl,...cl.querySelectorAll('[id]')])x.removeAttribute('id');
+  for(const x of cl.querySelectorAll('[data-i18n],[data-i18n-al]')){x.removeAttribute('data-i18n');x.removeAttribute('data-i18n-al')}
+  for(const x of cl.querySelectorAll('.rv'))x.classList.add('in','done');
+  cl.dataset.mt=k;cl.id='met-'+k;corpo.appendChild(cl)}
+}
+document.getElementById('v-metodologia').addEventListener('click',e=>{const b=e.target.closest('[data-mn]');if(b){const s=document.getElementById('met-'+b.dataset.mn);if(s)s.scrollIntoView()}});
+
 
 /* ---------- Separadores e endereços (#inicio, #registo, #atores, #sistemas, #sistemas-<país>, #sinais, #radar, #<país>, #s-<sinal>, #a-<ator>) ---------- */
-const VIEWS={lacunas:t('lac.titulo')+' · ',inicio:'',registo:t('tab.registo')+' · ',atores:t('tab.atores')+' · ',sistemas:t('tab.sistemas')+' · ',sinais:t('tab.sinais')+' · '};
+const VIEWS={lacunas:t('lac.titulo')+' · ',palop:t('rd.palop')+' · ',pais:'',metodologia:t('rd.metodologia')+' · ',inicio:'',registo:t('tab.registo')+' · ',atores:t('tab.atores')+' · ',sistemas:t('tab.sistemas')+' · ',sinais:t('tab.sinais')+' · '};
 let curView=null;
 function view(v){
  const old=curView&&curView!==v?document.getElementById('v-'+curView):null,nv=document.getElementById('v-'+v);
@@ -1786,6 +2174,8 @@ function view(v){
  curView=v;
  document.body.dataset.view=v;
  if(v==='inicio')iniciar();
+ carAgenda();
+ marcaMenu({inicio:'tab-inicio',registo:'tab-registo',atores:'tab-atores',sistemas:'tab-sistemas',sinais:'tab-sinais',metodologia:'tab-metodologia',palop:'tab-paises',pais:'tab-paises'}[v]);
  document.title=VIEWS[v]+t('titulo');
 }
 /* Cabeçalho fixo: a barra dos separadores ganha uma linha fina quando a página desce */
@@ -1797,14 +2187,25 @@ const padTop=()=>document.documentElement.style.scrollPaddingTop=(navbar.offsetH
 onG(window,'resize',padTop,{passive:true});padTop();
 let first=true;
 const fromHash=()=>{
- const h=decodeURIComponent(location.hash.slice(1));padTop();
+ let h=decodeURIComponent(location.hash.slice(1));padTop();
+ /* Endereços antigos dos separadores reencaminham para #tema/… (os links já enviados continuam a funcionar) */
+ const ANT={registo:'tema/registo',atores:'tema/atores',sistemas:'tema/sistemas',sinais:'tema/sinais'};
+ if(ANT[h]){history.replaceState(null,'','#'+ANT[h]);h=ANT[h]}
+ const TEMA={'tema/registo':'registo','tema/atores':'atores','tema/sistemas':'sistemas','tema/sinais':'sinais'};
+ let temaPais='';{const m=h.match(/^tema\/atores\/([a-z-]+)$/);if(m&&C.some(c=>c.k===m[1])){temaPais=m[1];h='atores'}}
+ if(TEMA[h])h=TEMA[h];
  const up=()=>{const tt=document.querySelector('header').offsetHeight;if(!first&&scrollY>tt)scrollTo(0,tt)};
- if(h==='sinais'){view('sinais');subS('sinais');up()}
- else if(h==='radar'){view('sinais');subS('radar');up()}
- else if(h==='global-local'){view('sinais');subS('global');up()}
+ if(h==='palop'){view('palop');renderPalop();up()}
+ else if(h==='pais'||h.startsWith('pais/')){const p=h.split('/'),k=C.some(c=>c.k===p[1])?p[1]:'guine-bissau',s=PSECS.includes(p[2])?p[2]:'visao-geral';
+  if(p[1]!==k||p[2]!==s)history.replaceState(null,'','#pais/'+k+'/'+s);
+  const ja=curView==='pais'&&pst.k===k;view('pais');renderPais(k,s,ja&&!first);if(!ja)up()}
+ else if(h==='metodologia'){view('metodologia');renderMetodologia();up()}
+ else if(h==='sinais'){view('sinais');subS('sinais');up()}
+ else if(h==='radar'){view('sinais');subS('radar');marcaMenu('tab-radar');up()}
+ else if(h==='global-local'){view('sinais');subS('global');marcaMenu('tab-global');up()}
  else if(h.startsWith('g-')&&GL.entradas.some(e=>'g-'+e.id===h)){view('sinais');subS('global');if(!AGAIN||!first)document.getElementById(h).scrollIntoView()}
  else if(h==='sinais-metodologia'){view('sinais');subS('sinais');if(!AGAIN||!first)document.getElementById('sinais-metodologia').scrollIntoView()}
- else if(h==='atores'){view('atores');up()}
+ else if(h==='atores'){if(temaPais){ast.r='';ast.sel={t:'p',k:temaPais};ast.lastP=temaPais;renderAtores()}view('atores');up()}
  else if(h==='sistemas'){view('sistemas');up()}
  else if(h.startsWith('sistemas-')&&SY.paises.some(p=>'sistemas-'+p.k===h)){const k=h.slice(9);if(k!==yst.k){yst.k=k;yst.n=0;renderSistemas(!first&&curView==='sistemas')}view('sistemas');up()}
  else if(h.startsWith('a-')&&atorById[h.slice(2)]){ast.r='';ast.sel={t:'a',k:h.slice(2)};view('atores');renderAtores();if(!AGAIN||!first)document.getElementById('a-lista').scrollIntoView()}

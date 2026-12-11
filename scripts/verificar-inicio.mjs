@@ -54,7 +54,7 @@ for (const [vista, vp] of [['ecrã largo', {width: 1400, height: 950}], ['telem�
   await page.waitForTimeout(300);
   const r = `[${vista}]`;
   igual(`${r} abre na página de abertura sem âncora`, await page.evaluate(() => [document.body.dataset.view, !document.getElementById('v-inicio').hidden, document.getElementById('tab-inicio').getAttribute('aria-current')]), ['inicio', true, 'page']);
-  igual(`${r} «Início» é o primeiro separador`, await page.$eval('.views a', a => a.textContent.trim()), 'Início');
+  igual(`${r} «Início» é o primeiro item do menu`, await page.$eval('#menu .mi', a => a.textContent.trim()), 'Início');
 
   const cor = await page.$$eval('#i-map .pl', l => l.map(p => [p.dataset.ik, getComputedStyle(p).fill, parseFloat(getComputedStyle(p).strokeWidth)]));
   igual(`${r} os seis PALOP estão a amarelo, com contorno`, cor.map(c => [c[0], c[1], c[2] >= 2]).sort(), P.map(c => [c.k, 'rgb(242, 194, 48)', true]).sort());
@@ -78,7 +78,7 @@ for (const [vista, vp] of [['ecrã largo', {width: 1400, height: 950}], ['telem�
       docs: e.querySelector('[data-cn="docs"]').textContent, atores: e.querySelector('[data-cn="atores"]').textContent,
       dest: e.querySelector('[data-cn="dest"]').textContent, link: e.querySelector('a').getAttribute('href'), hash: location.hash}));
     const docs = c.docs.length + c.acts.length, at = new Set(AT.ligacoes.filter(l => l.pais === c.k).map(l => l.ator)).size;
-    igual(`${r} cartão de ${c.n}`, card, {vis: true, k: c.k, nome: c.n, docs: `${docs} documentos no registo`, atores: `${at} atores com ligação`, dest: SITE.destaques[c.k], link: '#' + c.k, hash: ''});
+    igual(`${r} cartão de ${c.n}`, card, {vis: true, k: c.k, nome: c.n, docs: `${docs} documentos no registo`, atores: `${at} atores com ligação`, dest: SITE.destaques[c.k], link: '#pais/' + c.k + '/visao-geral', hash: ''});
   }
   if (vista === 'telemóvel') igual(`${r} cartão por baixo do mapa`, await page.$eval('#i-card', e => getComputedStyle(e).position), 'static');
   await page.close();
@@ -88,30 +88,25 @@ for (const [vista, vp] of [['ecrã largo', {width: 1400, height: 950}], ['telem�
 const page = await browser.newPage({viewport: {width: 1400, height: 950}, reducedMotion: 'reduce'});
 page.on('pageerror', e => erros.push(e.message));
 await page.goto(BASE);
-await page.waitForSelector('#i-blocks .iblk');
-const blocos = await page.$$eval('#i-blocks .iblk', l => l.map(b => [b.dataset.ib, b.querySelector('b').textContent, b.querySelector('.lg').textContent, b.getAttribute('href')]));
-igual('Quatro blocos com números iguais aos dados', blocos, [
-  ['registo', String(P.reduce((s, c) => s + c.docs.length + c.acts.length, 0)), `documentos · ${P.length} países`, '#registo'],
-  ['atores', String(new Set(AT.ligacoes.map(l => l.ator)).size), `atores · ${AT.ligacoes.length} ligações`, '#atores'],
-  ['sistemas', String(SY.paises.length), 'sistemas em contexto', '#sistemas'],
-  ['sinais', String(SN.sinais.length), 'sinais', '#sinais']]);
+await page.waitForSelector('#i-nums .inum');
+const RD = JSON.parse(readFileSync('data/radar.json', 'utf8'));
+const nums = await page.$$eval('#i-nums .inum', l => l.map(b => [b.dataset.in, b.querySelector('b').textContent, b.getAttribute('href')]));
+igual('«Em números»: só números descritivos, calculados a partir dos dados', nums, [
+  ['paises', String(P.length), '#palop'], ['docs', String(P.reduce((s, c) => s + c.docs.length + c.acts.length, 0)), '#tema/registo'],
+  ['sinais', String(SN.sinais.length), '#tema/sinais'], ['radar', String(RD.itens.length), '#radar']]);
 const rev = [REV, SN.revisto, AT.revisto, SY.revisto].sort().pop();
 igual('Rodapé escuro com a revisão mais recente', await page.$eval('#i-rev', e => e.textContent), `Última revisão: ${longa(rev)}`);
 igual('Rodapé geral escondido na abertura', await page.$eval('footer.band', e => getComputedStyle(e).display), 'none');
-igual('Botão de novidades com o mês', await page.$eval('#i-nov-btn', e => e.textContent), `O que mudou em ${SITE.novidades.mes}`);
-await page.click('#i-nov-btn');
-igual('Novidades abrem', await page.$eval('#i-nov', e => [!e.hidden, [...e.querySelectorAll('#i-nov-l li')].map(l => l.textContent), document.getElementById('i-nov-btn').getAttribute('aria-expanded')]), [true, SITE.novidades.itens, 'true']);
-{ const R = JSON.parse(readFileSync('data/radar.json', 'utf8')).itens.slice().sort((p, q) => q.data.localeCompare(p.data));
+igual('Novidades com o mês', await page.$eval('#i-nov-t', e => e.textContent), `O que mudou em ${SITE.novidades.mes}`);
+{ const R = RD.itens.slice().sort((p, q) => q.data.localeCompare(p.data));
   const dd = s => s.split('-').reverse().join('.'), pn = k => k === 'regional' ? 'Regional' : P.find(c => c.k === k).n;
-  igual('Novidades: 3 itens mais recentes do Radar', await page.$$eval('#i-rad li', l => l.map(x => x.textContent)), R.slice(0, 3).map(x => `${dd(x.data)} · ${x.titulo} · ${pn(x.pais)}`));
-  igual('Novidades: ligação ao Radar', await page.$eval('#i-nov .rad a', a => [a.textContent, a.getAttribute('href')]), ['Ver o Radar →', '#radar']); }
-await page.click('#i-nov-btn');
-await page.waitForTimeout(350);
-igual('Novidades fecham no segundo clique', await page.$eval('#i-nov', e => e.hidden), true);
+  igual('Novidades: linhas do mês e 3 itens mais recentes do Radar', await page.$$eval('#i-nov-l li', l => l.map(x => x.textContent)), [...SITE.novidades.itens, ...R.slice(0, 3).map(x => `${dd(x.data)} · Radar: ${x.titulo} · ${pn(x.pais)}`)]); }
+igual('Seis cartões de país e o cartão PALOP', await page.$$eval('#e-paises .ecard', l => l.map(a => [a.dataset.ep, a.getAttribute('href'), !!a.querySelector('svg.sil')])), P.map(c => [c.k, '#pais/' + c.k + '/visao-geral', true]));
+igual('Frases do início descritivas (sem «sem», «não», «ausência», «falta»)', P.filter(c => /(sem|não|ausência|falta)/i.test(c.frase_inicio || '')).map(c => c.k), []);
 
 const sinal = SN.sinais[0].id, ator = AT.atores[0].id, sist = SY.paises[0].k;
 const ligacoes = [
-  ['#inicio', 'inicio', null], ['#registo', 'registo', null], ['#atores', 'atores', null], ['#sistemas', 'sistemas', null], ['#sinais', 'sinais', null], ['#radar', 'sinais', null],
+  ['#inicio', 'inicio', null], ['#registo', 'registo', null], ['#atores', 'atores', null], ['#sistemas', 'sistemas', null], ['#sinais', 'sinais', null], ['#radar', 'sinais', null], ['#palop', 'palop', null], ['#metodologia', 'metodologia', null],
   ...P.map(c => ['#' + c.k, 'registo', () => document.querySelector('#ficha h3').textContent]),
   ['#s-' + sinal, 'sinais', () => !!document.getElementById(location.hash.slice(1))],
   ['#a-' + ator, 'atores', () => document.querySelector('.asum b').textContent],

@@ -46,8 +46,7 @@ async function confere(l, onde) {
 for (const l of ['pt', 'fr', 'en', 'es']) {
   const q = l === 'pt' ? '' : '?lang=' + l;
   await page.goto(BASE + q);
-  await page.waitForSelector('#i-blocks .iblk');
-  await page.click('#i-nov-btn');
+  await page.waitForSelector('#i-nums .inum');
   const desc = await page.$eval('#ext-desc', e => e.textContent.trim());
   if (desc !== DESC[l]) outros.push(`${l} · texto para leitores de ecrã: «${desc}» (esperado «${DESC[l]}»)`);
   await confere(l, 'Início');
@@ -75,6 +74,18 @@ for (const l of ['pt', 'fr', 'en', 'es']) {
   await page.waitForSelector('#r-lista .ritem');
   await page.$$eval('#r-lista details', d => d.forEach(x => x.open = true));
   await confere(l, 'Radar');
+  for (let i = 0; i < 7; i++) { await page.goto(BASE + q + '#inicio'); for (let j = 0; j < i; j++) await page.click('#car-next'); await confere(l, 'Início · carrossel ' + i); }
+  await page.goto(BASE + q + '#palop');
+  await page.waitForSelector('#pal-sinais .card');
+  await confere(l, 'Visão regional');
+  for (const c of P) for (const s of ['visao-geral', 'registo', 'indicadores', 'sistema', 'atores', 'sinais', 'radar', 'falta-saber']) {
+    await page.goto(BASE + q + '#pais/' + c.k + '/' + s);
+    await page.waitForSelector(`#p-corpo [data-psec="${s}"]`);
+    await confere(l, `País · ${c.k} · ${s}`);
+  }
+  await page.goto(BASE + q + '#metodologia');
+  await page.waitForSelector('#m-corpo section');
+  await confere(l, 'Metodologia');
   await page.goto(BASE + q + '#lacunas');
   await page.waitForSelector('#l-lista .lpais');
   await confere(l, 'O que falta saber');

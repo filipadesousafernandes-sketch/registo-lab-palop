@@ -48,16 +48,16 @@ const page = await browser.newPage({viewport: {width: 1400, height: 950}, reduce
 const erros = [];
 page.on('pageerror', e => erros.push(e.message));
 
-// Página inicial: números calculados
-await page.goto(BASE);
-await page.waitForSelector('#i-nums .inum');
-const nums = await page.$$eval('#i-nums .inum', l => l.map(a => [a.dataset.in, a.querySelector('b').firstChild.textContent.trim(), (a.querySelector('b small') || {}).textContent || '', a.getAttribute('href')]));
-igual('Números da página inicial', nums, [
+// Registo: números calculados (distribuição do que é publicamente visível)
+await page.goto(BASE + '#tema/registo');
+await page.waitForSelector('#r-nums .inum');
+const nums = await page.$$eval('#r-nums .inum', l => l.map(a => [a.dataset.in, a.querySelector('b').firstChild.textContent.trim(), (a.querySelector('b small') || {}).textContent || '', a.getAttribute('href')]));
+igual('Números do Registo', nums, [
   ['n1', String(n1), 'de ' + P.length, '#documentos/instrumento/plano_lab/nivel/vigor_publico'],
   ['n2', String(n2), 'de ' + P.length, '#documentos/instrumento/lnde'],
   ['n3', String(n3), 'de ' + D.length, '#documentos/texto/nao'],
   ['n4', '2008', '', '#g-maputo-2008']]);
-igual('Frase por baixo dos números e ligação às lacunas', await page.$eval('.inum-nota', e => [e.querySelector('span').textContent, e.querySelector('a').getAttribute('href')]), ['O registo mede o que é publicamente visível, não o que existe.', '#lacunas']);
+igual('Frase por baixo dos números e ligação às lacunas', await page.$eval('#r-numeros .inum-nota', e => [e.querySelector('span').textContent, e.querySelector('a').getAttribute('href')]), ['O registo mede o que é publicamente visível, não o que existe.', '#lacunas']);
 // Cada número leva ao filtro com o número certo de documentos
 const esperadoFiltro = {n1: D.filter(d => d.instrumento === 'plano_lab' && vigorPleno(d)), n2: D.filter(d => d.instrumento === 'lnde'), n3: D.filter(semTexto)};
 for (const [id, , , href] of nums.slice(0, 3)) {

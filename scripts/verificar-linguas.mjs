@@ -82,30 +82,30 @@ page.on('pageerror', e => erros.push(e.message));
 const H = (k, l) => I.html[k][l];
 const principais = () => page.evaluate(() => ({
   lang: document.documentElement.lang,
-  tabs: [...document.querySelectorAll('nav.views a')].map(a => a.textContent.trim()),
+  tabs: [...document.querySelectorAll('#menu .mi, #dd-temas a')].map(a => a.textContent.trim()),
   h1: document.querySelector('h1').textContent.trim(),
   kicker: document.querySelector('.kicker').textContent.trim(),
   nota: document.getElementById('lang-nota').hidden ? null : document.getElementById('lang-nota').textContent.trim(),
-  premido: [...document.querySelectorAll('[data-lang]')].filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.lang),
+  premido: [...document.querySelectorAll('.langbox [data-lang]')].filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.lang),
   lang_url: new URLSearchParams(location.search).get('lang'),
 }));
 const esperado = l => ({
-  lang: HTMLLANG[l], tabs: ['h003', 'h004', 'h005', 'h006', 'h007'].map(k => H(k, l)), h1: H('h002', l), kicker: H('h001', l),
+  lang: HTMLLANG[l], tabs: ['h003', 'h174', 'h175', 'h004', 'h006', 'h005', 'h007', 'h147', 'h097', 'h176'].map(k => H(k, l)), h1: H('h002', l), kicker: H('h001', l),
   nota: l === 'pt' ? null : H('h142', l), premido: [l], lang_url: l === 'pt' ? null : l,
 });
 
 // 3. Abre em português, sem ?lang
 await page.goto(BASE);
-await page.waitForSelector('#i-blocks .iblk');
+await page.waitForSelector('#i-nums .inum');
 igual('Abre em português', await principais(), esperado('pt'));
-igual('Seletor: quatro botões com aria-label e aria-pressed', await page.$$eval('[data-lang]', l => l.map(b => [b.textContent, b.getAttribute('aria-label'), b.hasAttribute('aria-pressed')])),
+igual('Seletor: quatro botões com aria-label e aria-pressed', await page.$$eval('.langbox [data-lang]', l => l.map(b => [b.textContent, b.getAttribute('aria-label'), b.hasAttribute('aria-pressed')])),
   [['PT', 'Português', true], ['FR', 'Français', true], ['EN', 'English', true], ['ES', 'Español', true]]);
 igual('Seletor: grupo com aria-label', await page.$eval('.langs', e => [e.getAttribute('role'), e.getAttribute('aria-label')]), ['group', 'Língua']);
 
 // 4. Cada botão muda os textos principais e o endereço, sem recarregar
 await page.evaluate(() => { window.__semRecarregar = true; });
 for (const l of [...LS, 'pt']) {
-  await page.click(`[data-lang="${l}"]`);
+  await page.click(`.langbox [data-lang="${l}"]`);
   await page.waitForFunction(x => document.documentElement.lang === x, HTMLLANG[l]);
   igual(`Botão ${l.toUpperCase()}: textos principais, endereço e aria-pressed`, await principais(), esperado(l));
   igual(`Botão ${l.toUpperCase()}: a página não recarrega`, await page.evaluate(() => window.__semRecarregar === true), true);
@@ -113,19 +113,19 @@ for (const l of [...LS, 'pt']) {
 // Muda de língua dentro de um separador e mantém-se no separador
 await page.goto(BASE + '#atores');
 await page.waitForSelector('#a-groups .agh');
-await page.click('[data-lang="en"]');
+await page.click('.langbox [data-lang="en"]');
 await page.waitForFunction(() => document.documentElement.lang === 'en');
-igual('Mudar de língua mantém o separador e a âncora', await page.evaluate(() => [document.body.dataset.view, location.hash, new URLSearchParams(location.search).get('lang')]), ['atores', '#atores', 'en']);
+igual('Mudar de língua mantém o separador e a âncora', await page.evaluate(() => [document.body.dataset.view, location.hash, new URLSearchParams(location.search).get('lang')]), ['atores', '#tema/atores', 'en']);
 
 // 5. ?lang=fr abre em francês (também com âncora)
 await page.goto(BASE + '?lang=fr');
-await page.waitForSelector('#i-blocks .iblk');
+await page.waitForSelector('#i-nums .inum');
 igual('?lang=fr abre em francês', await principais(), esperado('fr'));
 await page.goto(BASE + '?lang=es#registo');
 await page.waitForSelector('#ficha .doc');
 igual('?lang=es#registo abre o Registo em espanhol', await page.evaluate(() => [document.documentElement.lang, document.body.dataset.view, document.getElementById('tab-registo').getAttribute('aria-current')]), ['es', 'registo', 'page']);
 await page.goto(BASE + '?lang=xx');
-await page.waitForSelector('#i-blocks .iblk');
+await page.waitForSelector('#i-nums .inum');
 igual('?lang desconhecido abre em português', (await principais()).lang, 'pt-PT');
 
 // 6. Datas por extenso em cada língua
@@ -159,7 +159,7 @@ async function textosVisiveis() {
     while (w.nextNode()) {
       const t = w.currentNode, el = t.parentElement, s = t.textContent.replace(/\s+/g, ' ').trim();
       if (!s || !el || el.closest('script,style,small.trad,[hidden]')) continue;
-      if (el.closest('a[href^="http"], .src, .isrc, .fontes, .lr-f, .yfonte, .rsrc, .doc h4, .ditem h4, .aa b, .lr-h b, .asum b')) continue;
+      if (el.closest('a[href^="http"], .src, .isrc, .fontes, .lr-f, .yfonte, .rsrc, .doc h4, .ditem h4, .pbox p > b, .aa b, .lr-h b, .asum b')) continue;
       out.push(s);
     }
     for (const e of document.querySelectorAll('#app [aria-label], #app [title]'))
@@ -183,9 +183,9 @@ function procura(l, onde, textos) {
 for (const l of LS) {
   const q = '?lang=' + l;
   await page.goto(BASE + q);
-  await page.waitForSelector('#i-blocks .iblk');
-  await page.click('#i-nov-btn');
+  await page.waitForSelector('#i-nums .inum');
   procura(l, 'Início', await textosVisiveis());
+  for (let i = 0; i < 7; i++) { await page.click('#car-next'); procura(l, 'Início · carrossel', await textosVisiveis()); }
   for (const c of P) {
     await page.goto(BASE + q + '#' + c.k);
     await page.waitForSelector('#ficha .doc');
@@ -225,6 +225,17 @@ for (const l of LS) {
   await page.goto(BASE + q + '#global-local');
   await page.waitForSelector('#g-cards .gcard');
   procura(l, 'Do global ao local', await textosVisiveis());
+  await page.goto(BASE + q + '#palop');
+  await page.waitForSelector('#pal-sinais .card');
+  procura(l, 'Visão regional', await textosVisiveis());
+  for (const c of P) for (const s of ['visao-geral', 'registo', 'indicadores', 'sistema', 'atores', 'sinais', 'radar', 'falta-saber']) {
+    await page.goto(BASE + q + '#pais/' + c.k + '/' + s);
+    await page.waitForSelector(`#p-corpo [data-psec="${s}"]`);
+    procura(l, `País · ${c.k} · ${s}`, await textosVisiveis());
+  }
+  await page.goto(BASE + q + '#metodologia');
+  await page.waitForSelector('#m-corpo section');
+  procura(l, 'Metodologia', await textosVisiveis());
 }
 igual('Textos da interface por traduzir', [...porTraduzir.keys()], []);
 igual('Erros de JavaScript', erros, []);
