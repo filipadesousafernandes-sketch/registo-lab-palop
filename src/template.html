@@ -566,6 +566,43 @@ p.aut{border:0;padding:0;margin:2px 0 6px}
 p.aut a{border:1px dashed var(--line);padding:0 6px}
 .lr-h .aut,.pa .aut,.asum .aut{margin:0 6px;font-size:12px}
 .aa .aut{display:block;width:max-content;margin:3px 0 0}
+/* Oportunidades: verde-azulado próprio */
+:root{--op:#0F6E56;--coral-bg:#B4441F;--coral-ink:#ffffff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--op:#5DCAA5;--coral-bg:#F0997B;--coral-ink:#161616}}
+:root[data-theme=dark]{--op:#5DCAA5;--coral-bg:#F0997B;--coral-ink:#161616}
+.menu .mi.mi-op{background:#0F6E56;color:#fff;margin:6px 4px;min-height:32px;padding:4px 12px}
+.menu .mi.mi-op:hover,.menu .mi.mi-op[aria-current=page]{background:#0F6E56;color:#fff;box-shadow:inset 0 -3px 0 #5DCAA5}
+.topo.topo-op{background:#04342C}
+.topo-op .tk{color:#5DCAA5}
+.topo-op a{text-decoration-color:#5DCAA5}
+.op-rev{color:#cfe9e0;font-size:14px;margin:6px 0 0}
+.op-entrada{display:grid;gap:6px;background:#04342C;color:#d8eee6;padding:20px 22px;text-decoration:none;font-size:15.5px;line-height:1.45}
+.op-entrada .tk{color:#5DCAA5;font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
+.op-entrada .tt{color:#fff;font-size:clamp(26px,3vw,34px)}
+.op-entrada:hover,.op-entrada:focus-visible{box-shadow:inset 0 -3px 0 #5DCAA5}
+#i-oport{padding-bottom:0}
+.op-filtros{display:grid;gap:8px;margin:0 0 20px}
+.op-lista{display:grid;gap:14px}
+.op-card{border-left:4px solid var(--op);background:var(--panel2);padding:16px 20px}
+.op-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.op-pz{font-size:12.5px;font-weight:600;letter-spacing:.03em;padding:3px 9px;border:1.5px solid var(--op);color:var(--op)}
+.op-pz.urg{background:var(--coral-bg);border-color:var(--coral-bg);color:var(--coral-ink)}
+.op-tipo{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.op-card h3{margin:4px 0 2px;font-size:19px}
+.op-fin{margin:0 0 8px;color:var(--mute);font-weight:600;text-align:left}
+.op-res{text-align:justify;hyphens:auto;margin:0 0 10px}
+.op-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 18px;margin:0 0 10px}
+.op-dl dt{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.op-dl dd{margin:0;text-align:left}
+.op-dl [data-opd]{grid-column:1/-1}
+.op-dl [data-opd] dd{display:flex;flex-wrap:wrap;gap:4px}
+.op-l a{color:var(--op);font-weight:600}
+.op-ver{color:var(--mute);font-size:13px}
+.op-vazio{background:var(--panel2);border-left:4px solid var(--op);padding:16px 20px;margin:0}
+.op-arq{margin:24px 0 0}
+.op-arq summary{cursor:pointer;font-weight:600}
+.op-arq li{margin:6px 0;text-align:left}
+.op-nota{margin:24px 0 0;color:var(--mute);font-size:14.5px}
 .snota{font-size:14.5px;color:var(--mute);line-height:1.55;margin:0 0 16px;max-width:95ch}
 .snota p{margin:0 0 6px}
 .snota a{color:var(--ink);font-weight:600}
@@ -701,6 +738,7 @@ small.trad{display:block;font-size:.72em;font-weight:400;color:var(--mute);margi
 </div></div>
 <a href="#global-local" class="mi" id="tab-global" data-i18n="h147">Do global ao local</a>
 <a href="#radar" class="mi" id="tab-radar" data-i18n="h097">Radar</a>
+<a href="#oportunidades" class="mi mi-op" id="tab-oportunidades" data-i18n="h204">Oportunidades</a>
 <a href="#metodologia" class="mi" id="tab-metodologia" data-i18n="h176">Metodologia</a>
 </nav>
 </div></div>
@@ -739,6 +777,8 @@ small.trad{display:block;font-size:.72em;font-weight:400;color:var(--mute);margi
 <div class="egrid" id="e-paises"></div>
 </div></section>
 
+<section class="band" id="i-oport"><div class="wrap"><a class="op-entrada" href="#oportunidades" id="i-op"><span class="tk" data-i18n="h205">Concursos e candidaturas abertas</span><span class="tt" data-i18n="h204">Oportunidades</span><span class="op-el" id="i-op-l"></span></a></div></section>
+
 <section class="band" id="i-portas"><div class="wrap portas">
 <a class="porta" href="#global-local"><span class="tt" data-i18n="h147">Do global ao local</span><span data-i18n="h188">Decisões tomadas fora dos países e propostas de reforma, lidas país a país.</span></a>
 <a class="porta" href="#radar"><span class="tt" data-i18n="h097">Radar</span><span data-i18n="h189">Notícias e documentos do mês sobre laboratório e diagnóstico, resumidos por palavras próprias.</span></a>
@@ -775,6 +815,13 @@ small.trad{display:block;font-size:.72em;font-weight:400;color:var(--mute);margi
 <div class="wrap"><nav class="psecs" id="p-secs" aria-label="Secções do país" data-i18n-al="a016"></nav></div></section>
 <section class="band"><div class="wrap" id="p-corpo"></div></section>
 </div><!-- /v-pais -->
+
+<div id="v-oportunidades" hidden>
+<section class="topo topo-op"><div class="wrap"><p class="tk" data-i18n="h205">Concursos e candidaturas abertas</p><h2 class="tt" data-i18n="h204">Oportunidades</h2><p class="tl" data-i18n="h206">Concursos abertos a candidaturas com componente de laboratório clínico em pelo menos um dos PALOP. Revisto de 15 em 15 dias; os concursos saem da lista no dia seguinte ao prazo.</p><p class="op-rev" id="op-rev"></p></div></section>
+<section class="band"><div class="wrap"><div class="op-filtros" id="op-filtros"></div><div class="op-lista" id="op-lista"></div>
+<details class="op-arq" id="op-arq" hidden><summary id="op-arq-t"></summary><ul id="op-arq-l"></ul></details>
+<p class="op-nota" id="op-nota"></p></div></section>
+</div><!-- /v-oportunidades -->
 
 <div id="v-metodologia" hidden>
 <section class="topo"><div class="wrap"><p class="tk" data-i18n="h203">Fontes, critérios e limites</p><h2 class="tt" data-i18n="h176">Metodologia</h2><nav class="mnav" id="m-nav" aria-label="Notas metodológicas" data-i18n-al="a017"></nav></div></section>
@@ -2233,13 +2280,16 @@ document.getElementById('v-pais').addEventListener('click',e=>{
 function renderMetodologia(){
  const fontesM=[['registo','#metodologia-registo','section#metodologia'],['atores','','section[aria-labelledby="a-met-h"]'],['sistemas','','section[aria-labelledby="y-met-h"]'],['sinais','','section#sinais-metodologia'],['radar','','section[aria-labelledby="r-met-h"]']];
  const corpo=document.getElementById('m-corpo');corpo.innerHTML='';
- document.getElementById('m-nav').innerHTML=fontesM.map(([k])=>`<button type="button" data-mn="${k}">${t('rd.m.'+k)}</button>`).join('')+`<button type="button" data-mn="interesses">${t('au.titulo')}</button><button type="button" data-mn="contacto">${t('ct.met.t')}</button>`;
+ document.getElementById('m-nav').innerHTML=fontesM.map(([k])=>`<button type="button" data-mn="${k}">${t('rd.m.'+k)}</button>`).join('')+`<button type="button" data-mn="oportunidades">${t('op.met.t')}</button><button type="button" data-mn="interesses">${t('au.titulo')}</button><button type="button" data-mn="contacto">${t('ct.met.t')}</button>`;
  for(const [k,,sel] of fontesM){const s=document.querySelector('#v-registo '+sel+',#v-atores '+sel+',#v-sistemas '+sel+',#v-sinais '+sel);if(!s)continue;
   const cl=s.cloneNode(true);for(const x of [cl,...cl.querySelectorAll('[id]')])x.removeAttribute('id');
   for(const x of cl.querySelectorAll('[data-i18n],[data-i18n-al]')){x.removeAttribute('data-i18n');x.removeAttribute('data-i18n-al')}
   for(const x of cl.querySelectorAll('.rv'))x.classList.add('in','done');
   for(const x of cl.querySelectorAll('[data-decl]'))x.remove();
   cl.dataset.mt=k;cl.id='met-'+k;corpo.appendChild(cl)} /* Correções e contributos: contacto único */
+ {const s=document.createElement('section');s.className='band annex';s.id='met-oportunidades';s.dataset.mt='oportunidades';
+  s.innerHTML=`<div class="wrap"><div class="annex-head"><h2>${t('op.met.t')}</h2></div><div class="box"><p>${t('op.met.i')}</p><ul>${[1,2,3,4,5].map(i=>`<li>${t('op.met.c'+i)}</li>`).join('')}</ul><p>${t('op.met.ex')}</p><p>${t('op.met.rev')}</p></div></div>`;
+  corpo.appendChild(s)}
  {const s=document.createElement('section');s.className='band annex';s.id='met-interesses';s.dataset.mt='interesses';
   s.innerHTML=`<div class="wrap"><div class="annex-head"><h2>${t('au.titulo')}</h2></div><div class="box"><p>${esc(document.getElementById('i-decl').textContent)}</p><p>${t('au.regra')}</p><p>${t('au.orgs')}</p></div></div>`;
   corpo.appendChild(s)}
@@ -2250,8 +2300,50 @@ function renderMetodologia(){
 document.getElementById('v-metodologia').addEventListener('click',e=>{const b=e.target.closest('[data-mn]');if(b){const s=document.getElementById('met-'+b.dataset.mn);if(s)s.scrollIntoView()}});
 
 
+/* ---------- Oportunidades (data/oportunidades.json): concursos abertos a candidaturas ----------
+   Um concurso com prazo ultrapassado sai da lista no dia seguinte ao prazo e passa para o arquivo: no build (scripts/construir.mjs) e aqui, pela data do dia.
+   As oportunidades não aparecem nas páginas dos países nem na visão regional. */
+const OP=__OPORT__;
+const hojeISO=()=>{if(window.__HOJE)return window.__HOJE;const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const utcD=s=>{const [a,m,d]=s.split('-').map(Number);return Date.UTC(a,m-1,d)};
+const diasAte=p=>Math.round((utcD(p)-utcD(hojeISO()))/864e5);
+const OPT=['subvencao','investigacao','formacao','equipamento','premio'],OPC=['ong','publicas','investigadores','individual'];
+/* Abertas ordenadas pelo prazo mais próximo (contínuas no fim); expiradas juntam-se ao arquivo */
+function opEstado(){const h=hojeISO(),exp=OP.abertas.filter(o=>o.prazo!=='continuo'&&o.prazo<h);
+ const ab=OP.abertas.filter(o=>!exp.includes(o)).sort((p,q)=>(p.prazo==='continuo')-(q.prazo==='continuo')||(p.prazo<q.prazo?-1:p.prazo>q.prazo?1:0));
+ /* Arquivo: do prazo mais recente para o mais antigo */
+ return {ab,arq:[...exp,...OP.arquivo].sort((p,q)=>(p.prazo==='continuo')-(q.prazo==='continuo')||(p.prazo<q.prazo?1:p.prazo>q.prazo?-1:0))}}
+/* Próxima revisão: dia 15 ou dia 1 seguinte */
+const proxRev=()=>{const [a,m,d]=hojeISO().split('-').map(Number);return d<15?`${a}-${String(m).padStart(2,'0')}-15`:m===12?`${a+1}-01-01`:`${a}-${String(m+1).padStart(2,'0')}-01`};
+function opPrazo(o){if(o.prazo==='continuo')return `<span class="op-pz" data-pz="continuo">${t('op.continuo')}</span>`;
+ const n=diasAte(o.prazo),d=flong(o.prazo);
+ return `<span class="op-pz${n<=14?' urg':''}" data-pz="${n}">${n===0?t('op.hoje',{d}):t(n===1?'op.falta1':'op.faltam',{n,d})}</span>`}
+function opCard(o){
+ const row=(k,v,a)=>v?`<div${a?` ${a}`:''}><dt>${t(k)}</dt><dd>${v}</dd></div>`:'';
+ const la=ligA(o).trim();
+ return `<article class="op-card" data-op="${esc(o.id)}"><div class="op-meta">${opPrazo(o)}<span class="op-tipo">${t('op.t.'+o.tipo)}</span></div>
+ <h3>${esc(tr(o,'titulo'))}</h3><p class="op-fin">${esc(tr(o,'financiador'))}</p>${la?`<p class="op-aut">${la}</p>`:''}
+ <p class="op-res">${esc(tr(o,'resumo'))}</p>
+ <dl class="op-dl">${row('op.cand',(o.candidatos||[]).map(c=>t('op.c.'+c)).join(', '))}${row('op.paises',o.elegibilidade==='geral'?t('op.geral'):(o.paises||[]).map(k=>esc(nome(k))).join(', '),'data-opp')}${row('op.montante',esc(tr(o,'montante')||''))}${row('op.duracao',esc(tr(o,'duracao')||''))}${row('op.lingua',esc(tr(o,'lingua')||''))}${row('op.dims',(o.dimensoes||[]).map(x=>`<span class="dtag">${t('dim.'+x)}</span>`).join(''),'data-opd')}</dl>
+ <p class="op-l"><a href="${esc(o.url)}">${t('op.aviso')}</a>${o.verificado?` <span class="op-ver">${t('op.verif',{d:fdate(o.verificado)})}</span>`:''}</p></article>`}
+const of={p:'',t:'',c:''};
+function renderOport(){const {ab,arq}=opEstado();
+ const grp=(lab,key,opts)=>`<div class="fgroup" role="group" aria-label="${esc(lab)}"><span>${esc(lab)}</span>${opts.map(([v,tx])=>`<button type="button" data-of="${key}" data-v="${v}" aria-pressed="${of[key]===v}">${tx}</button>`).join('')}</div>`;
+ document.getElementById('op-filtros').innerHTML=grp(t('pais'),'p',[['',t('todos')],...C.map(c=>[c.k,esc(cn(c))])])+grp(t('op.tipo'),'t',[['',t('todos')],...OPT.map(x=>[x,t('op.t.'+x)])])+grp(t('op.candf'),'c',[['',t('todos')],...OPC.map(x=>[x,t('op.c.'+x)])]);
+ const V=ab.filter(o=>(!of.p||o.elegibilidade==='geral'||(o.paises||[]).includes(of.p))&&(!of.t||o.tipo===of.t)&&(!of.c||(o.candidatos||[]).includes(of.c)));
+ document.getElementById('op-rev').textContent=t('op.rev',{d:flong(OP.revisto)});
+ document.getElementById('op-lista').innerHTML=!ab.length?`<p class="op-vazio" data-opvazio>${t('op.vazio',{d:flong(proxRev())})}</p>`:V.length?V.map(opCard).join(''):`<p class="hint" data-opnenhum>${t('op.nenhum')}</p>`;
+ const A=document.getElementById('op-arq');A.hidden=!arq.length;document.getElementById('op-arq-t').textContent=t('op.arq',{n:arq.length});
+ document.getElementById('op-arq-l').innerHTML=arq.map(o=>`<li data-oparq="${esc(o.id)}"><b>${esc(tr(o,'titulo'))}</b> · ${esc(tr(o,'financiador'))} · ${o.prazo==='continuo'?t('op.continuo'):t('op.prazo',{d:fdate(o.prazo)})}${o.url?` · <a href="${esc(o.url)}">${t('op.aviso')}</a>`:''}</li>`).join('');
+ document.getElementById('op-nota').innerHTML=`${t('op.nota')} <a href="#criterios-oportunidades">${t('op.crit')}</a> · <a href="#declaracao-interesses">${t('au.titulo')} →</a>`;
+}
+document.getElementById('v-oportunidades').addEventListener('click',e=>{const b=e.target.closest('[data-of]');if(b){of[b.dataset.of]=b.dataset.v;renderOport()}});
+/* Cartão de entrada no Início: número de concursos abertos e próximo prazo (calculados) */
+{const {ab}=opEstado(),n=ab.length,pz=ab.find(o=>o.prazo!=='continuo');
+ document.getElementById('i-op-l').textContent=!n?t('op.home0'):pz?t(n===1?'op.home1':'op.home',{n,d:flong(pz.prazo)}):t(n===1?'op.home1C':'op.homeC',{n});}
+
 /* ---------- Separadores e endereços (#inicio, #registo, #atores, #sistemas, #sistemas-<país>, #sinais, #radar, #<país>, #s-<sinal>, #a-<ator>) ---------- */
-const VIEWS={lacunas:t('lac.titulo')+' · ',palop:t('rd.palop')+' · ',pais:'',metodologia:t('rd.metodologia')+' · ',inicio:'',registo:t('tab.registo')+' · ',atores:t('tab.atores')+' · ',sistemas:t('tab.sistemas')+' · ',sinais:t('tab.sinais')+' · '};
+const VIEWS={oportunidades:t('op.titulo')+' · ',lacunas:t('lac.titulo')+' · ',palop:t('rd.palop')+' · ',pais:'',metodologia:t('rd.metodologia')+' · ',inicio:'',registo:t('tab.registo')+' · ',atores:t('tab.atores')+' · ',sistemas:t('tab.sistemas')+' · ',sinais:t('tab.sinais')+' · '};
 let curView=null;
 function view(v){
  const old=curView&&curView!==v?document.getElementById('v-'+curView):null,nv=document.getElementById('v-'+v);
@@ -2272,7 +2364,7 @@ function view(v){
  document.body.dataset.view=v;
  if(v==='inicio')iniciar();
  carAgenda();
- marcaMenu({inicio:'tab-inicio',registo:'tab-registo',atores:'tab-atores',sistemas:'tab-sistemas',sinais:'tab-sinais',metodologia:'tab-metodologia',palop:'tab-paises',pais:'tab-paises'}[v]);
+ marcaMenu({inicio:'tab-inicio',registo:'tab-registo',atores:'tab-atores',sistemas:'tab-sistemas',sinais:'tab-sinais',metodologia:'tab-metodologia',oportunidades:'tab-oportunidades',palop:'tab-paises',pais:'tab-paises'}[v]);
  document.title=VIEWS[v]+t('titulo');
 }
 /* Cabeçalho fixo: a barra dos separadores ganha uma linha fina quando a página desce */
@@ -2297,6 +2389,8 @@ const fromHash=()=>{
   if(p[1]!==k||p[2]!==s)history.replaceState(null,'','#pais/'+k+'/'+s);
   const ja=curView==='pais'&&pst.k===k;view('pais');renderPais(k,s,ja&&!first);if(!ja)up()}
  else if(h==='metodologia'){view('metodologia');renderMetodologia();up()}
+ else if(h==='oportunidades'){view('oportunidades');renderOport();up()}
+ else if(h==='criterios-oportunidades'){view('metodologia');renderMetodologia();document.getElementById('met-oportunidades').scrollIntoView()}
  else if(h==='declaracao-interesses'){view('metodologia');renderMetodologia();document.getElementById('met-interesses').scrollIntoView()}
  else if(h==='sinais'){view('sinais');subS('sinais');up()}
  else if(h==='radar'){view('sinais');subS('radar');marcaMenu('tab-radar');up()}

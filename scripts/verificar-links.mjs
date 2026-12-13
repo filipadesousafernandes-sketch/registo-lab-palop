@@ -92,6 +92,9 @@ for (const l of ['pt', 'fr', 'en', 'es']) {
   await page.goto(BASE + q + '#global-local');
   await page.waitForSelector('#g-cards .gcard');
   await confere(l, 'Do global ao local');
+  await page.goto(BASE + q + '#oportunidades');
+  await page.waitForSelector('#op-lista > *');
+  await confere(l, 'Oportunidades');
   // Mudar de língua no próprio site também mantém as marcas
   if (l === 'es') {
     await page.click('[data-lang="fr"]');

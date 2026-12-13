@@ -30,7 +30,7 @@ const erros = [];
 page.on('pageerror', e => erros.push(e.message));
 await page.goto(BASE + '#sistemas');
 await page.waitForSelector('#y-box [data-yn]');
-igual('Menu: ordem dos itens', await page.$$eval('#menu .mi', l => l.map(a => a.textContent.trim())), ['Início', 'Países', 'Por tema', 'Do global ao local', 'Radar', 'Metodologia']);
+igual('Menu: ordem dos itens', await page.$$eval('#menu .mi', l => l.map(a => a.textContent.trim())), ['Início', 'Países', 'Por tema', 'Do global ao local', 'Radar', 'Oportunidades', 'Metodologia']);
 igual('Menu «Por tema»: ordem', await page.$$eval('#dd-temas a', l => l.map(a => a.textContent.trim())), ['Registo', 'Sistemas de saúde', 'Atores', 'Sinais e tendências']);
 igual('País selecionado por defeito', await page.$eval('[data-yp][aria-pressed=true]', b => b.dataset.yp), 'guine-bissau');
 

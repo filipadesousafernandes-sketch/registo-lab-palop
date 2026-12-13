@@ -90,7 +90,7 @@ const principais = () => page.evaluate(() => ({
   lang_url: new URLSearchParams(location.search).get('lang'),
 }));
 const esperado = l => ({
-  lang: HTMLLANG[l], tabs: ['h003', 'h174', 'h175', 'h004', 'h006', 'h005', 'h007', 'h147', 'h097', 'h176'].map(k => H(k, l)), h1: H('h002', l), kicker: H('h001', l),
+  lang: HTMLLANG[l], tabs: ['h003', 'h174', 'h175', 'h004', 'h006', 'h005', 'h007', 'h147', 'h097', 'h204', 'h176'].map(k => H(k, l)), h1: H('h002', l), kicker: H('h001', l),
   nota: l === 'pt' ? null : H('h142', l), premido: [l], lang_url: l === 'pt' ? null : l,
 });
 
@@ -225,6 +225,9 @@ for (const l of LS) {
   await page.goto(BASE + q + '#global-local');
   await page.waitForSelector('#g-cards .gcard');
   procura(l, 'Do global ao local', await textosVisiveis());
+  await page.goto(BASE + q + '#oportunidades');
+  await page.waitForSelector('#op-lista > *');
+  procura(l, 'Oportunidades', await textosVisiveis());
   await page.goto(BASE + q + '#palop');
   await page.waitForSelector('#pal-sinais .card');
   procura(l, 'Visão regional', await textosVisiveis());
