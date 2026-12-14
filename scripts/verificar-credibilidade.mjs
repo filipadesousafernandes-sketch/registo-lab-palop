@@ -208,7 +208,8 @@ igual('Ordem · Registo (tema) · lista filtrável', await page.$$eval('#d-lista
   const I18 = ler('i18n.json');
   const D = I18.html.h083, U = I18.ui;
   const AU = AT;
-  igual('Declaração de interesses: nomes próprios no original nas quatro línguas', ['pt', 'fr', 'en', 'es'].map(l => ['Novos Horizontes para Cuidados Especializados e Telemedicina na Guiné-Bissau II', 'Hospital Militar Principal', 'Otimização da capacidade diagnóstica de tumores hematológicos em Moçambique', 'Camões, I.P.', 'Secretaria-Geral Ibero-Americana', 'Associação Hemato Pa Bô'].every(n => D[l].includes(n))), [true, true, true, true]);
+  igual('Declaração de interesses: nomes próprios no original nas quatro línguas', ['pt', 'fr', 'en', 'es'].map(l => ['Novos Horizontes para Cuidados Especializados e Telemedicina na Guiné-Bissau II', 'Hospital Militar Principal', 'Associação Hemato Pa Bô'].every(n => D[l].includes(n))), [true, true, true, true]);
+  igual('Declaração de interesses: sem o projeto triangular de Moçambique', ['pt', 'fr', 'en', 'es'].map(l => /triangula|tumores|Ibero/i.test(D[l])), [false, false, false, false]);
   for (const l of ['pt', 'fr', 'en', 'es']) {
     await page.goto(BASE + (l === 'pt' ? '' : '?lang=' + l) + '#inicio');
     await page.waitForSelector('#i-decl');
