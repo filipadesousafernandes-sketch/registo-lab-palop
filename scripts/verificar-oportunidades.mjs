@@ -21,7 +21,7 @@ function igual(rotulo, visto, esperado) {
 }
 const base = {financiador: 'Financiador de teste', candidatos: ['ong'], paises: [], elegibilidade: 'geral', montante: '10 000 EUR', duracao: '12 meses', lingua: 'Inglês', resumo: 'Resumo de teste.', dimensoes: ['qual'], url: 'https://example.org/aviso', verificado: '2026-12-13'};
 const FIX = {revisto: '2026-12-13', abertas: [
-  {...base, id: 'b', titulo: 'Concurso B', tipo: 'investigacao', prazo: '2027-02-01', candidatos: ['investigadores'], elegibilidade: 'nominal', paises: ['mocambique']},
+  {...base, id: 'b', titulo: 'Concurso B', tipo: 'investigacao', prazo: '2027-02-01', candidatos: ['investigadores'], elegibilidade: 'nominal', paises: ['mocambique'], candidatura_europeia: true},
   {...base, id: 'c', titulo: 'Concurso C', tipo: 'formacao', prazo: 'continuo', candidatos: ['individual']},
   {...base, id: 'a', titulo: 'Concurso A', tipo: 'subvencao', prazo: '2026-12-20', elegibilidade: 'nominal', paises: ['guine-bissau', 'cabo-verde'], ligacao_autora: true},
   {...base, id: 'd', titulo: 'Concurso D', tipo: 'premio', prazo: '2026-12-10'},
@@ -35,7 +35,9 @@ igual('dist/index.html tem os dados das oportunidades', re.test(html), true);
 const tmp = mkdtempSync(join(tmpdir(), 'oport-'));
 const FIXF = join(tmp, 'index.html');
 writeFileSync(FIXF, html.replace(re, () => 'const OP=' + JSON.stringify(FIX) + ';\n'));
-const URLD = pathToFileURL(DIST).href, URLF = pathToFileURL(FIXF).href;
+const VAZ = join(tmp, 'vazio.html');
+writeFileSync(VAZ, html.replace(re, () => 'const OP=' + JSON.stringify({revisto: '2026-12-13', abertas: [], arquivo: []}) + ';\n'));
+const URLD = pathToFileURL(DIST).href, URLF = pathToFileURL(FIXF).href, URLV = pathToFileURL(VAZ).href;
 
 let browser;
 try { browser = await chromium.launch(); }
@@ -60,6 +62,7 @@ igual('Etiquetas do prazo (dias, coral a 14 dias ou menos, contínua)', await pa
   [['0', true, 'Termina hoje · 13 de dezembro de 2026'], ['7', true, 'Faltam 7 dias · 20 de dezembro de 2026'], ['50', false, 'Faltam 50 dias · 1 de fevereiro de 2027'], ['continuo', false, 'Candidatura contínua']]);
 igual('Países elegíveis ou «Elegibilidade geral»', await page.$$eval('#op-lista [data-opp] dd', l => l.map(e => e.textContent)), ['Elegibilidade geral', 'Guiné-Bissau, Cabo Verde','Moçambique', 'Elegibilidade geral']);
 igual('«Ligação à autora» só no concurso com ligacao_autora', await page.$$eval('#op-lista .op-card', l => l.filter(c => c.querySelector('[data-ligaut]')).map(c => c.dataset.op)), ['a']);
+igual('«Candidatura de entidades europeias, com intervenção nos PALOP» só com candidatura_europeia', await page.$$eval('#op-lista .op-card', l => l.filter(c => c.querySelector('[data-opeu]')).map(c => [c.dataset.op, c.querySelector('[data-opeu]').textContent])), [['b', 'Candidatura de entidades europeias, com intervenção nos PALOP']]);
 igual('Aviso oficial num separador novo', await page.$eval('[data-op="a"] .op-l a', a => [a.textContent.trim(), a.target, a.rel]), ['Ver o aviso oficial', '_blank', 'noopener noreferrer']);
 igual('Nota final com critérios e declaração de interesses', await page.$$eval('#op-nota a', l => l.map(a => a.getAttribute('href'))), ['#criterios-oportunidades', '#declaracao-interesses']);
 // Filtros
@@ -89,23 +92,37 @@ page = await abre(URLD + '#inicio', '2026-12-13');
 await page.waitForSelector('#i-op');
 igual('Início: posição do cartão (depois de «Escolha um país», antes das portas)', await page.evaluate(() => [...document.querySelectorAll('#v-inicio > section')].map(s => s.id).filter(id => ['i-escolha', 'i-oport', 'i-portas'].includes(id))), ['i-escolha', 'i-oport', 'i-portas']);
 igual('Início: cartão a toda a largura, verde-escuro', await page.evaluate(() => { const a = document.getElementById('i-op'), w = a.closest('.wrap'); return [Math.abs(a.offsetWidth - w.clientWidth + parseFloat(getComputedStyle(w).paddingLeft) + parseFloat(getComputedStyle(w).paddingRight)) < 2, getComputedStyle(a).backgroundColor]; }), [true, 'rgb(4, 52, 44)']);
+await page.goto(URLV + '#inicio');
+ await page.waitForSelector('#i-op');
 igual('Início: cartão sem concursos', await page.$eval('#i-op-l', e => e.textContent), 'Concursos e candidaturas abertas');
 igual('Menu: «Oportunidades» como etiqueta verde-azulada', await page.$eval('#tab-oportunidades', e => [e.getAttribute('href'), getComputedStyle(e).backgroundColor, getComputedStyle(e).color]), ['#oportunidades', 'rgb(15, 110, 86)', 'rgb(255, 255, 255)']);
 await page.context().close();
 
 // Lista vazia e próxima revisão (dia 15 ou dia 1 seguinte)
 for (const [hoje, prox] of [['2026-12-13', '15 de dezembro de 2026'], ['2026-12-15', '1 de janeiro de 2027'], ['2027-01-02', '15 de janeiro de 2027']]) {
-  page = await abre(URLD + '#oportunidades', hoje);
+  page = await abre(URLV + '#oportunidades', hoje);
   await page.waitForSelector('#op-lista [data-opvazio]');
   igual(`Lista vazia (hoje ${hoje})`, await page.$eval('[data-opvazio]', e => e.textContent), `De momento não há concursos abertos que cumpram os critérios. A próxima revisão é a ${prox}.`);
   await page.context().close();
 }
-page = await abre(URLD + '?lang=fr#oportunidades', '2026-12-13');
+page = await abre(URLV + '?lang=fr#oportunidades', '2026-12-13');
 await page.waitForSelector('[data-opvazio]');
 igual('Lista vazia em francês', await page.$eval('[data-opvazio]', e => e.textContent), I18['op.vazio'].fr.replace('{d}', '15 décembre 2026'));
 igual('Topo verde-escuro e título traduzido', await page.$eval('#v-oportunidades .topo', e => [getComputedStyle(e).backgroundColor, e.querySelector('.tt').textContent]), ['rgb(4, 52, 44)', 'Opportunités']);
 await page.context().close();
 
+// Dados reais (data/oportunidades.json): os concursos abertos aparecem na página, pelo prazo
+{
+  const OPD = JSON.parse(readFileSync('data/oportunidades.json', 'utf8'));
+  const hoje = new Date().toISOString().slice(0, 10);
+  const esp = OPD.abertas.filter(o => o.prazo === 'continuo' || o.prazo >= hoje).sort((p, q) => (p.prazo === 'continuo') - (q.prazo === 'continuo') || (p.prazo < q.prazo ? -1 : p.prazo > q.prazo ? 1 : 0)).map(o => o.id);
+  page = await abre(URLD + '#oportunidades', hoje);
+  await page.waitForSelector('#op-lista > *');
+  igual('Dados reais: concursos abertos de data/ na página, pelo prazo', await ordem(page), esp);
+  for (const l of ['fr', 'en', 'es']) igual(`Dados reais: resumos traduzidos (${l})`, OPD.abertas.filter(o => !o['resumo_' + l]).map(o => o.id), []);
+  igual('Dados reais: aviso oficial com endereço em cada concurso', OPD.abertas.filter(o => !/^https:\/\//.test(o.url || '')).map(o => o.id), []);
+  await page.context().close();
+}
 // Metodologia e ausência nas páginas dos países e na visão regional
 page = await abre(URLF + '#criterios-oportunidades', '2026-12-13');
 await page.waitForSelector('#met-oportunidades');

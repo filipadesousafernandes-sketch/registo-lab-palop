@@ -590,6 +590,7 @@ p.aut a{border:1px dashed var(--line);padding:0 6px}
 .op-tipo{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .op-card h3{margin:4px 0 2px;font-size:19px}
 .op-fin{margin:0 0 8px;color:var(--mute);font-weight:600;text-align:left}
+.op-eu{display:inline-block;margin:0 0 8px;font-size:13px;font-weight:600;color:var(--op);border:1.5px solid var(--op);padding:2px 8px;text-align:left}
 .op-res{text-align:justify;hyphens:auto;margin:0 0 10px}
 .op-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 18px;margin:0 0 10px}
 .op-dl dt{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
@@ -2322,7 +2323,7 @@ function opCard(o){
  const row=(k,v,a)=>v?`<div${a?` ${a}`:''}><dt>${t(k)}</dt><dd>${v}</dd></div>`:'';
  const la=ligA(o).trim();
  return `<article class="op-card" data-op="${esc(o.id)}"><div class="op-meta">${opPrazo(o)}<span class="op-tipo">${t('op.t.'+o.tipo)}</span></div>
- <h3>${esc(tr(o,'titulo'))}</h3><p class="op-fin">${esc(tr(o,'financiador'))}</p>${la?`<p class="op-aut">${la}</p>`:''}
+ <h3>${esc(tr(o,'titulo'))}</h3><p class="op-fin">${esc(tr(o,'financiador'))}</p>${o.candidatura_europeia?`<p class="op-eu" data-opeu>${t('op.eu')}</p>`:''}${la?`<p class="op-aut">${la}</p>`:''}
  <p class="op-res">${esc(tr(o,'resumo'))}</p>
  <dl class="op-dl">${row('op.cand',(o.candidatos||[]).map(c=>t('op.c.'+c)).join(', '))}${row('op.paises',o.elegibilidade==='geral'?t('op.geral'):(o.paises||[]).map(k=>esc(nome(k))).join(', '),'data-opp')}${row('op.montante',esc(tr(o,'montante')||''))}${row('op.duracao',esc(tr(o,'duracao')||''))}${row('op.lingua',esc(tr(o,'lingua')||''))}${row('op.dims',(o.dimensoes||[]).map(x=>`<span class="dtag">${t('dim.'+x)}</span>`).join(''),'data-opd')}</dl>
  <p class="op-l"><a href="${esc(o.url)}">${t('op.aviso')}</a>${o.verificado?` <span class="op-ver">${t('op.verif',{d:fdate(o.verificado)})}</span>`:''}</p></article>`}
