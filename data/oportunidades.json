@@ -1,5 +1,5 @@
 {
-  "revisto": "2026-12-13",
+  "revisto": "2026-12-15",
   "abertas": [
     {
       "id": "isth-rtw-2026-12",
@@ -28,7 +28,7 @@
       "resumo_es": "Estancia de hasta cuatro meses en una institución de referencia en trombosis y hemostasia, en atención clínica, métodos de laboratorio o investigación. Se dirige a clínicos y científicos al inicio de su carrera de instituciones académicas de los países «Reach-the-World», entre ellos los seis PALOP; es necesario ser miembro de la ISTH y volver a la institución de origen durante al menos un año.",
       "dimensoes": ["rh"],
       "url": "https://www.isth.org/page/RTWFellowships",
-      "verificado": "2026-12-13"
+      "verificado": "2026-12-15"
     },
     {
       "id": "ash-vtp-2027",
@@ -57,7 +57,7 @@
       "resumo_es": "Formación práctica de corta duración en el servicio clínico o el laboratorio de un miembro de la ASH, en una técnica concreta (por ejemplo, citometría de flujo) que la institución de origen tenga equipo e insumos para aplicar después. Se dirige a profesionales de hematología con vínculo permanente con un hospital, clínica o laboratorio de un país de ingreso bajo o mediano, según la definición de la ASH; residentes y estudiantes no son elegibles.",
       "dimensoes": ["rh"],
       "url": "https://www.hematology.org/awards/career-enhancement-and-training/visitor-training-program",
-      "verificado": "2026-12-13"
+      "verificado": "2026-12-15"
     },
     {
       "id": "he-hlth-2027-02-ind-02",
@@ -86,11 +86,11 @@
       "resumo_es": "Acción de innovación para optimizar y validar dispositivos de diagnóstico en el punto de atención, portátiles y versátiles, como alternativa a las pruebas de laboratorio, incluso en entornos con pocos recursos; exige estudios comparativos y clínicos. Candidatura de consorcios, en dos fases (la primera hasta el 17 de febrero de 2027, la segunda hasta el 16 de septiembre de 2027).",
       "dimensoes": ["equip"],
       "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-HLTH-2027-02-IND-02-two-stage",
-      "verificado": "2026-12-13"
+      "verificado": "2026-12-15"
     },
     {
       "id": "unitaid-tb-hcv-2027",
-      "titulo": "Unitaid — Integrated TB and hepatitis C care in high-transmission settings",
+      "titulo": "Unitaid — Delivering Greater Health Equity and Impact through People-Centered, Integrated TB and Hepatitis C Care in High-Transmission and Vulnerable Settings",
       "financiador": "Unitaid",
       "tipo": "subvencao",
       "candidatos": ["ong", "publicas"],
@@ -113,9 +113,9 @@
       "resumo_fr": "Modèles de soins reliant dépistage, confirmation diagnostique, traitement et suivi de la tuberculose et de l’hépatite C dans les prisons, les communautés minières, chez les migrants et dans d’autres contextes de forte transmission. L’avis mentionne des tests moléculaires plus proches du point de soins et des tests de charge virale au point de soins. Propositions dirigées par des organisations basées dans des pays à revenu faible ou intermédiaire ; la liste de pays indiquée dans l’avis n’est pas limitative.",
       "resumo_en": "Care models linking screening, diagnostic confirmation, treatment and follow-up for tuberculosis and hepatitis C in prisons, mining communities, migrant populations and other high-transmission settings. The call mentions molecular testing closer to the point of care and point-of-care viral load testing. Proposals led by organisations based in low- or middle-income countries; the country list in the call is indicative.",
       "resumo_es": "Modelos de atención que vinculen cribado, confirmación diagnóstica, tratamiento y seguimiento de la tuberculosis y la hepatitis C en prisiones, comunidades mineras, migrantes y otros contextos de alta transmisión. La convocatoria menciona pruebas moleculares más cerca del punto de atención y pruebas de carga viral en el punto de atención. Propuestas dirigidas por organizaciones con sede en países de ingreso bajo o mediano; la lista de países indicada en la convocatoria no es cerrada.",
-      "dimensoes": [],
+      "dimensoes": ["transp", "equip"],
       "url": "https://unitaid.org/call-for-proposal/?sf_id=119Vj000003n2JuIAI",
-      "verificado": "2026-12-13"
+      "verificado": "2026-12-15"
     }
   ],
   "arquivo": []
