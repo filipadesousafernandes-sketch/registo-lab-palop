@@ -238,7 +238,7 @@ igual('Ordem · Registo (tema) · lista filtrável', await page.$$eval('#d-lista
 }
 // Contacto único: o endereço aparece uma vez por página ou secção, nunca item a item
 const MAIL = 'mailto:' + SITE.contacto;
-igual('Contacto definido em data/site.json', SITE.contacto, 'desousa_github@protonmail.com');
+igual('Contacto definido em data/site.json', SITE.contacto, 'lab_sabi@protonmail.com');
 for (const l of ['pt', 'fr', 'en', 'es']) {
   const q = l === 'pt' ? '' : '?lang=' + l;
   for (const [h, sel, rot] of [['#lacunas', '#l-contacto .cnota', 'O que falta saber'], ['#tema/sinais', '#s-contacto .cnota', 'Sinais (tema)'], ['#pais/angola/falta-saber', '#p-corpo .cnota', 'País · o que falta saber'],
