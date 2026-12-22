@@ -76,7 +76,7 @@ igual('Sem filtro, a lista de documentos fica fechada', await page.$$eval('#d-li
 const cels = await page.$$eval('#d-matriz button', l => l.map(b => [b.dataset.dm, b.dataset.dp, b.dataset.cel]));
 igual('Matriz coerente com os documentos', cels, DIMS.flatMap(dm => P.map(c => [dm, c.k, celula(c.k, dm)])));
 igual('Nota das dimensões por analisar', await page.$eval('#d-nota', e => e.textContent), `Dimensões atribuídas a partir do resumo de cada documento; ${D.filter(d => !d.dimensoes.length).length} documentos ainda por analisar.`);
-igual('Avaliações fora da matriz e adoção por confirmar visível', [D.filter(d => d.estado_nivel === 'avaliacao').length > 0, D.filter(d => d.adocao_por_confirmar).length], [true, 3]);
+igual('Avaliações fora da matriz e adoção por confirmar visível', [D.filter(d => d.estado_nivel === 'avaliacao').length > 0, D.filter(d => d.adocao_por_confirmar).length], [true, 4]);
 igual('Legenda da matriz', await page.$$eval('#d-leg span', l => l.length), 3);
 for (const [dm, k] of [['rede', 'angola'], ['fin', 'mocambique'], ['reg', 'sao-tome']]) {
   await page.click(`#d-matriz [data-dm="${dm}"][data-dp="${k}"]`);

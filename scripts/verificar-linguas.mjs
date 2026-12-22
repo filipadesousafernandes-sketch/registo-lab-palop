@@ -129,7 +129,7 @@ await page.waitForSelector('#i-nums .inum');
 igual('?lang desconhecido abre em português', (await principais()).lang, 'pt-PT');
 
 // 6. Datas por extenso em cada língua
-const LONGA = {pt: '7 de dezembro de 2026', fr: '7 décembre 2026', en: '7 December 2026', es: '7 de diciembre de 2026'};
+const LONGA = {pt: '22 de dezembro de 2026', fr: '22 décembre 2026', en: '22 December 2026', es: '22 de diciembre de 2026'};
 for (const l of ['pt', ...LS]) {
   await page.goto(BASE + (l === 'pt' ? '' : '?lang=' + l) + '#registo');
   await page.waitForSelector('#ficha .doc');

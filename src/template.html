@@ -952,7 +952,7 @@ small.trad{display:block;font-size:.72em;font-weight:400;color:var(--mute);margi
 </div>
 <div class="box">
 <h3 data-i18n="h066">Atualização</h3>
-<p data-i18n="h067">Última consulta e verificação das ligações: <span class="mono">07.12.2026</span>.</p>
+<p data-i18n="h067">Última consulta e verificação das ligações: <span class="mono">22.12.2026</span>.</p>
 <p data-i18n="h068">O registo será atualizado à medida que forem disponibilizados novos documentos pelas autoridades nacionais e parceiros.</p>
 </div>
 <div class="box"><h3 data-i18n="h158">Estado do documento</h3><dl id="m-niveis"></dl><p data-i18n="h159">O nível parte do campo «Estado» de cada documento, que continua a aparecer como pormenor. Um texto é público só quando o texto integral foi localizado.</p></div>
@@ -1134,7 +1134,7 @@ small.trad{display:block;font-size:.72em;font-weight:400;color:var(--mute);margi
 <footer class="band"><div class="wrap">
 <p class="cnota-f" id="f-contacto"></p>
 <p id="f-nota" data-i18n="h138">Registo independente, elaborado a partir de fontes públicas. Não representa posições institucionais.</p>
-<p data-i18n="h139">Registo de políticas laboratoriais nos PALOP · Filipa de Sousa Fernandes · Última consulta: <span class="mono">07.12.2026</span></p>
+<p data-i18n="h139">Registo de políticas laboratoriais nos PALOP · Filipa de Sousa Fernandes · Última consulta: <span class="mono">22.12.2026</span></p>
 <p data-i18n="h140">Fonte do inquérito: <a href="https://www.afro.who.int/sites/default/files/2026-06/AFR-RC76-INF-DOC-3%20Progress%20report%20on%20the%20Regional%20strategy%20on%20diagnostic%20and%20laboratory%20services%20and%20systems%202023-2032.pdf">OMS/AFRO, AFR/RC76/INF.DOC/3 (2026)</a></p>
 <p><b data-i18n="h166">Como citar</b> <span class="cite" id="f-cite"></span></p>
 <p><button class="dl" id="dl-dados" type="button" data-i18n="h141">Descarregar dados e metodologia</button></p>
@@ -1215,7 +1215,7 @@ const CATS={doc:[['c1',t('cat.c1'),'var(--mus)'],['c2',t('cat.c2'),'var(--mus2)'
 dec:[['d1',t('cat.d1'),'var(--mus)'],['d2',t('cat.d2'),'var(--grey)'],['d3',t('cat.d3'),'url(#hg)']]};
 const C=__DADOS__;
 /* Data da última revisão do Registo (data/paises.json); atualizar em cada revisão */
-const REV='2026-12-07';
+const REV='2026-12-22';
 const SY=__SISTEMAS__;
 const SR=__RADAR__;
 const GL=__GLOBAL__;
@@ -1410,7 +1410,7 @@ function show(k){
  <div class="meta"><span class="t">${esc(tr(a,'per'))}</span><span>${esc(tr(a,'es'))}</span></div>
  <p>${a.lab?`<b>${t('fic.lab')}</b> ${esc(tr(a,'lab'))}`:`<span class="miss">${t('fic.labpor')}</span>`}</p>
  <p class="acc">${a.u?`<a href="${esc(a.u)}">${t('fic.abrirfonte')}</a>`:`<span class="miss">${t('fic.semtexto')}</span>`} · <span class="src">${fonteDoc(a)}</span></p></div>`)}</div>${empty(A)}${hid(na)}
- <p class="stamp">${ico('cal')} ${t('fic.consultado')} <span class="mono">${fdate('2026-12-07')}</span></p>`;
+ <p class="stamp">${ico('cal')} ${t('fic.consultado')} <span class="mono">${fdate('2026-12-22')}</span></p>`;
  applyFilter(false);
  /* Troca de país: o painel entra com deslize lateral curto, sem animar cada bloco outra vez */
  if(prev&&prev!==cur){play(document.getElementById('panel'),'slide');scan(document.getElementById('ficha'),true)}
