@@ -1,5 +1,5 @@
 {
-  "revisto": "2026-12-11",
+  "revisto": "2026-12-23",
   "escala_forca": {
     "fraco": "1 fonte, só fontes não independentes, ou nenhuma fonte primária",
     "emergente": "2 ou mais fontes, pelo menos 1 primária",
@@ -864,6 +864,75 @@
       ],
       "indicios": [
         {"data": "2026-08-26", "texto": "Adoção da estratégia regional de regulação de produtos médicos 2026–2035 (Resolução AFR/RC76/R4).", "texto_fr": "Adoption de la stratégie régionale de réglementation des produits médicaux 2026–2035 (Résolution AFR/RC76/R4).", "texto_en": "Adoption of the regional strategy on the regulation of medical products 2026–2035 (Resolution AFR/RC76/R4).", "texto_es": "Adopción de la estrategia regional de regulación de productos médicos 2026–2035 (Resolución AFR/RC76/R4).", "fonte": "OMS/AFRO, AFR/RC76/7", "url": "https://www.afro.who.int/sites/default/files/2026-07/AFR-RC76-7%20Regional%20strategy%20on%20regulation%20of%20medical%20products%20in%20the%20African%20Region.pdf", "tipo": "documento oficial", "primaria": true, "independente": false}
+      ]
+    },
+    {
+      "id": "palop-rh-lab-dados",
+      "titulo": "Os dados públicos sobre a força de trabalho laboratorial nos PALOP têm cobertura instável",
+      "titulo_fr": "Les données publiques sur les personnels de laboratoire dans les PALOP ont une couverture instable",
+      "titulo_en": "Public data on the laboratory workforce in the PALOP countries have unstable coverage",
+      "titulo_es": "Los datos públicos sobre el personal de laboratorio en los PALOP tienen una cobertura inestable",
+      "paises": [
+        "angola",
+        "cabo-verde",
+        "guine-bissau",
+        "guine-equatorial",
+        "mocambique",
+        "sao-tome"
+      ],
+      "data": "2026-01-23",
+      "tipo": "Recursos humanos",
+      "tipo_fr": "Ressources humaines",
+      "tipo_en": "Human resources",
+      "tipo_es": "Recursos humanos",
+      "dimensoes": [
+        "rh"
+      ],
+      "sinal": "Segundo os dados reportados à OMS (NHWA, atualização de dezembro de 2025), Angola passa de 18 técnicos de laboratório em 2022 para 4 810 em 2024, e a Guiné-Bissau de 1 em 2021 para 197 em 2022. Em Cabo Verde, os cientistas de laboratório passam de 65 em 2018 para 4 em 2023. Em São Tomé e Príncipe, o último valor de técnicos é de 2004.",
+      "sinal_fr": "Selon les données communiquées à l’OMS (NHWA, mise à jour de décembre 2025), l’Angola passe de 18 techniciens de laboratoire en 2022 à 4 810 en 2024, et la Guinée-Bissau de 1 en 2021 à 197 en 2022. Au Cap-Vert, les scientifiques de laboratoire passent de 65 en 2018 à 4 en 2023. À Sao Tomé-et-Principe, la dernière valeur pour les techniciens date de 2004.",
+      "sinal_en": "According to data reported to WHO (NHWA, December 2025 update), Angola goes from 18 laboratory technicians in 2022 to 4,810 in 2024, and Guinea-Bissau from 1 in 2021 to 197 in 2022. In Cabo Verde, laboratory scientists go from 65 in 2018 to 4 in 2023. In Sao Tome and Principe, the latest value for technicians is from 2004.",
+      "sinal_es": "Según los datos notificados a la OMS (NHWA, actualización de diciembre de 2025), Angola pasa de 18 técnicos de laboratorio en 2022 a 4 810 en 2024, y Guinea-Bisáu de 1 en 2021 a 197 en 2022. En Cabo Verde, los científicos de laboratorio pasan de 65 en 2018 a 4 en 2023. En Santo Tomé y Príncipe, el último valor de técnicos es de 2004.",
+      "leitura": "Variações desta dimensão são compatíveis com mudanças na cobertura ou na classificação do que é reportado, mais do que com mudanças reais no número de profissionais. Para o laboratório clínico, o planeamento de recursos humanos (formação, colocação, carreiras) assentaria em dados pouco estáveis.",
+      "leitura_fr": "Des variations de cette ampleur sont compatibles avec des changements dans la couverture ou la classification de ce qui est communiqué, plus qu’avec des changements réels du nombre de professionnels. Pour le laboratoire clinique, la planification des ressources humaines (formation, affectation, carrières) reposerait sur des données peu stables.",
+      "leitura_en": "Variations of this size are compatible with changes in the coverage or classification of what is reported, more than with real changes in the number of professionals. For the clinical laboratory, human resources planning (training, deployment, careers) would rest on data with limited stability.",
+      "leitura_es": "Variaciones de esta magnitud son compatibles con cambios en la cobertura o en la clasificación de lo que se notifica, más que con cambios reales en el número de profesionales. Para el laboratorio clínico, la planificación de recursos humanos (formación, destino, carreras) se apoyaría en datos poco estables.",
+      "contra": "Parte dos aumentos pode refletir expansão real do número de técnicos, por exemplo pela integração no orçamento do Estado.",
+      "contra_fr": "Une partie des augmentations peut refléter une hausse réelle du nombre de techniciens, par exemple par leur intégration au budget de l’État.",
+      "contra_en": "Part of the increases may reflect a real expansion in the number of technicians, for example through their inclusion in the State budget.",
+      "contra_es": "Parte de los aumentos puede reflejar una expansión real del número de técnicos, por ejemplo por su integración en el presupuesto del Estado.",
+      "incerteza": "Não é público que setores e estruturas cada valor anual abrange.",
+      "incerteza_fr": "On ne trouve pas d’information publique sur les secteurs et les structures couverts par chaque valeur annuelle.",
+      "incerteza_en": "It is not public which sectors and facilities each annual value covers.",
+      "incerteza_es": "No es público qué sectores y estructuras abarca cada valor anual.",
+      "mudaria_leitura": "A publicação, pela OMS ou pelos países, da cobertura de cada ano reportado.",
+      "mudaria_leitura_fr": "La publication, par l’OMS ou par les pays, de la couverture de chaque année communiquée.",
+      "mudaria_leitura_en": "Publication, by WHO or by the countries, of the coverage of each reported year.",
+      "mudaria_leitura_es": "La publicación, por la OMS o por los países, de la cobertura de cada año notificado.",
+      "forca": "fraco",
+      "horizonte": "curto",
+      "historico": [
+        {
+          "data": "2026-12-23",
+          "forca": "fraco"
+        }
+      ],
+      "fontes": [
+        {
+          "nome": "OMS, Global Health Observatory (NHWA)",
+          "url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/medical-and-pathology-laboratory-technicians-(number)",
+          "ligacoes": [
+            {
+              "nome": "HWF_0020",
+              "url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/medical-and-pathology-laboratory-technicians-(number)"
+            },
+            {
+              "nome": "HWF_0019",
+              "url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/medical-and-pathology-laboratory-scientists-(number)"
+            }
+          ],
+          "primaria": true,
+          "independente": true
+        }
       ]
     }
   ]

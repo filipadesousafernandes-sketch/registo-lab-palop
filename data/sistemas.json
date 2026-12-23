@@ -1408,5 +1408,127 @@
     "url": "https://resources.theglobalfund.org/media/hvkncr4j/cr_gc8-transition-timelines_list_en.pdf"
    }
   ]
+ },
+ "forca_trabalho_lab": {
+  "fonte": "OMS, Global Health Observatory (National Health Workforce Accounts, NHWA)",
+  "edicao": "NHWA data portal, December 2025 update",
+  "atualizado": "2026-01-23",
+  "recolhido": "2026-12-23",
+  "indicadores": {
+   "tecnicos": {
+    "codigo": "HWF_0020",
+    "nome_oms": "Medical and Pathology Laboratory Technicians (number)",
+    "url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/medical-and-pathology-laboratory-technicians-(number)",
+    "api": "https://ghoapi.azureedge.net/api/HWF_0020"
+   },
+   "cientistas": {
+    "codigo": "HWF_0019",
+    "nome_oms": "Medical and Pathology Laboratory scientists (number)",
+    "url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/medical-and-pathology-laboratory-scientists-(number)",
+    "api": "https://ghoapi.azureedge.net/api/HWF_0019"
+   },
+   "anatomia_patologica": {
+    "codigo": "NCD_CCS_path_lab",
+    "nome_oms": "General availability of pathology services (laboratories) in the public sector",
+    "url": "https://ghoapi.azureedge.net/api/NCD_CCS_path_lab",
+    "api": "https://ghoapi.azureedge.net/api/NCD_CCS_path_lab",
+    "fonte": "OMS, Global Health Observatory (NCD Country Capacity Survey, 2021)"
+   }
+  },
+  "paises": {
+   "angola": {
+    "tecnicos": [
+     {"ano": 2004, "valor": 1376},
+     {"ano": 2022, "valor": 18},
+     {"ano": 2024, "valor": 4810}
+    ],
+    "cientistas": [
+     {"ano": 2018, "valor": 98},
+     {"ano": 2022, "valor": 13},
+     {"ano": 2024, "valor": 2310}
+    ],
+    "anatomia_patologica": {"ano": 2021, "resposta": "sim"}
+   },
+   "cabo-verde": {
+    "tecnicos": [
+     {"ano": 2022, "valor": 39},
+     {"ano": 2023, "valor": 32}
+    ],
+    "cientistas": [
+     {"ano": 2018, "valor": 65},
+     {"ano": 2023, "valor": 4}
+    ],
+    "anatomia_patologica": {"ano": 2021, "resposta": "sim"}
+   },
+   "guine-bissau": {
+    "tecnicos": [
+     {"ano": 2004, "valor": 203},
+     {"ano": 2008, "valor": 194},
+     {"ano": 2009, "valor": 207},
+     {"ano": 2016, "valor": 16},
+     {"ano": 2020, "valor": 1},
+     {"ano": 2021, "valor": 1},
+     {"ano": 2022, "valor": 197},
+     {"ano": 2023, "valor": 171},
+     {"ano": 2024, "valor": 157}
+    ],
+    "cientistas": [
+     {"ano": 2004, "valor": 12},
+     {"ano": 2016, "valor": 158},
+     {"ano": 2018, "valor": 53},
+     {"ano": 2020, "valor": 285},
+     {"ano": 2021, "valor": 200},
+     {"ano": 2022, "valor": 1},
+     {"ano": 2023, "valor": 1},
+     {"ano": 2024, "valor": 70}
+    ],
+    "anatomia_patologica": {"ano": 2021, "resposta": "sem_resposta"}
+   },
+   "guine-equatorial": {
+    "tecnicos": [
+     {"ano": 2004, "valor": 80},
+     {"ano": 2022, "valor": 228}
+    ],
+    "cientistas": [
+     {"ano": 2004, "valor": 3},
+     {"ano": 2018, "valor": 2},
+     {"ano": 2022, "valor": 134}
+    ],
+    "anatomia_patologica": {"ano": 2021, "resposta": "nao"}
+   },
+   "mocambique": {
+    "tecnicos": [
+     {"ano": 2004, "valor": 727},
+     {"ano": 2006, "valor": 665},
+     {"ano": 2009, "valor": 1142},
+     {"ano": 2010, "valor": 1206},
+     {"ano": 2011, "valor": 1332},
+     {"ano": 2012, "valor": 1425},
+     {"ano": 2013, "valor": 1465},
+     {"ano": 2017, "valor": 1958},
+     {"ano": 2022, "valor": 2040},
+     {"ano": 2023, "valor": 2151},
+     {"ano": 2024, "valor": 2564}
+    ],
+    "cientistas": [
+     {"ano": 2004, "valor": 45},
+     {"ano": 2006, "valor": 144},
+     {"ano": 2019, "valor": 2055},
+     {"ano": 2020, "valor": 2041},
+     {"ano": 2021, "valor": 1912},
+     {"ano": 2022, "valor": 2193}
+    ],
+    "anatomia_patologica": {"ano": 2021, "resposta": "sim"}
+   },
+   "sao-tome": {
+    "tecnicos": [
+     {"ano": 2004, "valor": 44}
+    ],
+    "cientistas": [
+     {"ano": 2022, "valor": 146}
+    ],
+    "anatomia_patologica": {"ano": 2021, "resposta": "nao"}
+   }
+  }
  }
 }

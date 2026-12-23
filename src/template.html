@@ -620,6 +620,16 @@ p.aut a{border:1px dashed var(--line);padding:0 6px}
 .nvi.avaliacao{background:transparent;border:1.5px solid var(--ink);border-radius:2px}
 .nv.adoc{box-shadow:inset 0 0 0 1px var(--mus);color:var(--mus-ink)}
 .nvi.sem_info,.dot-nada{background:transparent;border:1.5px dashed var(--grey)}
+.ftl{margin-top:6px}.ftl .ftg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 36px}
+@media(max-width:760px){.ftl .ftg{grid-template-columns:minmax(0,1fr)}}
+.ftl h4{margin:0;font-size:15px;font-weight:600}
+.ftl .v{margin:2px 0 8px}.ftl .v b{font-weight:300;font-size:40px;line-height:1.1;margin-right:8px}.ftl .v span{color:var(--mute);font-size:14.5px}
+.ftl svg{display:block;width:100%;height:auto;max-width:460px}
+.ftl svg rect{fill:var(--pict)}.ftl svg line{stroke:var(--grey);stroke-width:1}.ftl svg text{fill:var(--mute);font:11px "Source Sans 3",sans-serif}
+.ftl .fts,.ftl .fta,.ftl .ftn{font-size:14px;text-align:left;hyphens:none}.ftl .fts{margin:8px 0 0;color:var(--mute)}.ftl .fts span{white-space:nowrap}
+.ftl .fta{border-left:4px solid var(--mus);padding-left:10px;margin:10px 0 0}
+.ftl .ftp{margin:20px 0 6px}
+.dtag[href]{text-decoration-color:var(--mus)}
 .dtags{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}
 .dtag{font:12px "Source Sans 3",sans-serif;padding:2px 7px;background:var(--panel2);color:var(--mute)}
 .dmx{border-collapse:collapse;font-size:14px;min-width:560px}
@@ -1022,6 +1032,7 @@ small.trad{display:block;font-size:.72em;font-weight:400;color:var(--mute);margi
 <div class="annex-grid">
 <div class="box"><h3 data-i18n="h088">Nota</h3><p id="y-nota"></p></div>
 <div class="box"><h3 data-i18n="h089">Fontes dos indicadores</h3><ul id="y-fontes"></ul></div>
+<div class="box" style="grid-column:1/-1" id="y-ft"></div>
 <div class="box" style="grid-column:1/-1"><h3 data-i18n="h090">Regras</h3><ul>
 <li data-i18n="h091">A mortalidade antes dos 5 anos usa as estimativas da UN IGME, para comparabilidade entre países; outras fontes podem indicar valores diferentes.</li>
 <li data-i18n="h092">IHME, Global Burden of Disease 2023 — uso não comercial, com citação.</li>
@@ -1538,6 +1549,7 @@ function sMeta(s){const L=sFontes(s),ni=L.filter(x=>x.independente).length,h=s.h
 const sCard=(s,semId)=>`<article class="card"${semId?'':` id="s-${esc(s.id)}"`} data-sid="${esc(s.id)}">
  <div class="cmeta"><span class="tipo">${esc(tr(s,'tipo'))}</span><span>${ico('cal')} ${esc(fdate(s.data))}</span></div>
  <h3>${esc(tr(s,'titulo'))}</h3>${partA(s)}
+ ${(s.dimensoes||[]).length?`<div class="dtags" data-sdim aria-label="${t('s.dims')}">${s.dimensoes.map(x=>`<a class="dtag" data-dim="${x}" href="#documentos/dim/${x}">${t('dim.'+x)}</a>`).join('')}</div>`:''}
  <div class="chips" aria-label="${t('paises')}">${s.paises.map(k=>`<button data-goto="pais/${esc(k)}/registo" title="${t('abrir.ficha')}">${esc(nome(k))}</button>`).join('')}</div>
  <div>${s.paises.map(k=>ctxPais(k,s.paises.length>1)).join('')}</div>
  <div class="blk"><h4>${t('s.sinal')}</h4><p>${esc(tr(s,'sinal'))}</p></div>
@@ -1549,7 +1561,7 @@ const sCard=(s,semId)=>`<article class="card"${semId?'':` id="s-${esc(s.id)}"`} 
  ${s.justificacao?`<p class="just"><em>${t('s.just')}</em> ${esc(tr(s,'justificacao'))}</p>`:''}
  <div class="cfoot"><span>${fsq(s.forca)}<em>${t('forca')}:</em> ${tagF(s.forca)}</span><span><em>${t('horizonte')}:</em> ${s.horizonte_fim?`<span class="sdef" data-def="h" title="${esc(defH(s.horizonte)+' / '+defH(s.horizonte_fim))}" aria-describedby="sdef-h-${s.horizonte} sdef-h-${s.horizonte_fim}">${t('h.intervalo',{a:HS[s.horizonte],b:HL[s.horizonte_fim].toLowerCase()})}</span>`:tagH(s.horizonte)}</span></div>
  ${sMeta(s)}
- <p class="fontes">${t('fontes')}: ${s.fontes.map(f=>f.url?`<a href="${esc(f.url)}">${esc(fnm(f.nome))}</a>`:esc(fnm(f.nome))).join(' · ')}</p>
+ <p class="fontes">${t('fontes')}: ${s.fontes.map(f=>f.ligacoes?`${esc(fnm(f.nome))}: ${f.ligacoes.map(l=>`<a href="${esc(l.url)}">${esc(l.nome)}</a>`).join(', ')}`:f.url?`<a href="${esc(f.url)}">${esc(fnm(f.nome))}</a>`:esc(fnm(f.nome))).join(' · ')}</p>
  ${(n=>n?`<p style="margin:0"><button type="button" class="rlink" data-rs="${esc(s.id)}">${t(n===1?'n.itemradar':'n.itensradar',{n})}</button></p>`:'')(SR.itens.filter(x=>x.sinal===s.id).length)}
  ${(l=>l.length?`<p class="glig">${t('gl.ligado')}: ${l.map(e=>`<a href="#g-${esc(e.id)}">${esc(tr(e,'titulo'))}</a>`).join(' · ')}</p>`:'')(gOrd().filter(e=>e.sinais.includes(s.id)))}
  </article>`;
@@ -1626,7 +1638,7 @@ document.getElementById('f-nota').textContent=t('f.nota',{d:flong([REV,SN.revist
  }
  /* CSV com ponto e vírgula e BOM (abre corretamente no Excel em português) */
  const csv=(cab,linhas)=>'﻿'+[cab,...linhas].map(r=>r.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(';')).join('\r\n')+'\r\n';
- const fontes=f=>(Array.isArray(f)?f:f?[f]:[]).map(x=>x.url?x.nome+' <'+x.url+'>':x.nome).join(' | ');
+ const fontes=f=>(Array.isArray(f)?f:f?[f]:[]).map(x=>x.ligacoes?x.nome+' '+x.ligacoes.map(l=>l.nome+' <'+l.url+'>').join(' '):x.url?x.nome+' <'+x.url+'>':x.nome).join(' | ');
  const IKP=I18N.ui;const INDPT=['unidade','politica','lnde','orcamento','transporte','sgq','csp','mon','rep'].map(k=>IKP['ind.'+k].pt);
  const IK=IND.map(i=>i[0]),ind=v=>v==null?'sem resposta':v?'sim':'não consta da lista publicada';
  const VLP={vigor:'Em vigor em 2026',prep:'Em preparação ou por confirmar',ref:'Sem vigência definida',past:'Período concluído'};
@@ -1685,7 +1697,7 @@ document.getElementById('f-nota').textContent=t('f.nota',{d:flong([REV,SN.revist
     '• atores.csv — uma ligação ator–país por linha.',
     '• global-local.json — entradas «Do global ao local» (decisões e propostas globais, com uma célula por país).',
     '• radar.json e radar.csv — itens do Radar (notícias e documentos do mês resumidos por palavras próprias), um por linha no CSV.',
-    '• sistemas.json e sistemas.csv — organização dos cuidados, financiamento, carga de doença e contexto, um país por linha no CSV. Os números do CSV usam ponto decimal.',
+    '• sistemas.json e sistemas.csv — organização dos cuidados, financiamento, carga de doença e contexto, um país por linha no CSV. Os números do CSV usam ponto decimal. O JSON inclui também a força de trabalho laboratorial (OMS, NHWA; bloco forca_trabalho_lab).',
     'Os CSV usam ponto e vírgula como separador e codificação UTF-8. Os CSV e este ficheiro estão em português (versão de referência); os JSON incluem as traduções em francês, inglês e espanhol (campos terminados em _fr, _en e _es).',
     '',
     'Revisões: Registo '+flongPT(REV)+' · Atores '+flongPT(AT.revisto)+' · Sistemas de saúde '+flongPT(SY.revisto)+' · Sinais '+flongPT(SN.revisto)+'.',
@@ -1693,6 +1705,7 @@ document.getElementById('f-nota').textContent=t('f.nota',{d:flong([REV,SN.revist
     nota('#metodologia'),
     nota('section[aria-labelledby="a-met-h"]'),
     nota('section[aria-labelledby="y-met-h"]'),
+    ((F,p)=>['— '+p('ft.titulo'),p('ft.m.p').replace('{d}',flongPT(F.recolhido)),...Object.values(F.indicadores).map(i=>'• '+i.codigo+' — '+i.nome_oms+'. '+(i.fonte||F.fonte+', '+F.edicao)+' <'+i.url+'>'),'• '+p('ft.m.alerta'),'• '+p('ft.m.regras'),''].join('\n'))(SY.forca_trabalho_lab,k=>I18N.ui[k].pt),
     nota('section[aria-labelledby="s-met-h"]'),
     nota('section[aria-labelledby="r-met-h"]')
    ].join('\r\n').replace(/\r?\n/g,'\r\n')]
@@ -1819,6 +1832,7 @@ document.getElementById('y-rev').textContent=t('rev',{d:flong(SY.revisto)});
 document.getElementById('y-rev2').textContent=flong(SY.revisto);
 document.getElementById('y-nota').textContent=tr(SY,'nota');
 document.getElementById('y-fontes').innerHTML=Object.values(YF).map(f=>`<li>${ylink(f)} (${f.ano})</li>`).join('');
+{const F=SY.forca_trabalho_lab;document.getElementById('y-ft').innerHTML=`<h3>${t('ft.titulo')}</h3><p>${t('ft.m.p',{d:fdate(F.recolhido)})}</p><ul class="fontes" data-ftm>${Object.values(F.indicadores).map(i=>`<li><a href="${esc(i.url)}">${esc(i.codigo)}</a> — ${esc(i.nome_oms)}. ${esc(i.fonte||F.fonte+', '+F.edicao)}</li>`).join('')}</ul><ul><li>${t('ft.m.alerta')}</li><li>${t('ft.m.regras')}</li></ul>`}
 document.getElementById('y-paises').insertAdjacentHTML('beforeend',C.map(c=>`<button type="button" data-yp="${c.k}" aria-pressed="false">${esc(cn(c))}</button>`).join(''));
 function yDetalhe(p,ni=yst.n){
  const n=p.niveis[ni];
@@ -2221,6 +2235,27 @@ function renderPais(k,sec,anim){
  document.title=cn(c)+' · '+t('titulo');
 }
 const ordemNivel=ordEst;
+/* ---------- Força de trabalho laboratorial (OMS, NHWA; data/sistemas.json → forca_trabalho_lab) ---------- */
+const FT=SY.forca_trabalho_lab,FTS=['tecnicos','cientistas'];
+/* Alerta: variação superior a 50% face ao ano civil imediatamente anterior */
+const ftSaltos=L=>L.slice(1).map((x,i)=>[L[i],x]).filter(([a,b])=>b.ano-a.ano===1&&Math.abs(b.valor-a.valor)>a.valor*.5);
+/* Colunas à escala do tempo, desde zero; os anos sem dados ficam vazios. A escala é a mesma nas duas séries do país */
+function ftGraf(L,s,mx,a0,a1){
+ const W=460,H=104,B=82,px=a=>14+(a-a0)/Math.max(1,a1-a0)*(W-28);
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t('ft.graf',{s:t('ft.'+s)}))}"><line x1="0" x2="${W}" y1="${B}" y2="${B}"/>${L.map(x=>{const h=Math.max(2,x.valor/mx*(B-6));return `<rect data-ano="${x.ano}" x="${(px(x.ano)-6).toFixed(1)}" y="${(B-h).toFixed(1)}" width="12" height="${h.toFixed(1)}"><title>${x.ano}: ${fnum(x.valor)}</title></rect>`}).join('')}<text x="0" y="98">${a0}</text><text x="${W}" y="98" text-anchor="end">${a1}</text></svg>`;
+}
+function ftBloco(k){
+ const p=FT.paises[k],I=FT.indicadores,T=FTS.flatMap(s=>p[s]),mx=Math.max(...T.map(x=>x.valor)),a0=Math.min(...FTS.flatMap(s=>Object.values(FT.paises).flatMap(q=>q[s].map(x=>x.ano)))),a1=Math.max(...Object.values(FT.paises).flatMap(q=>FTS.flatMap(s=>q[s].map(x=>x.ano))));
+ const ap=p.anatomia_patologica,r={sim:['mk-y',t('mk.y')],nao:['mk-n',t('ft.nao')],sem_resposta:['mk-u',t('mk.u')]}[ap?ap.resposta:'sem_resposta'];
+ return `<div class="pbox ftl" data-ftl><h3>${t('ft.titulo')}</h3><div class="ftg">${FTS.map(s=>{const L=p[s],u=L.at(-1);if(!u)return `<div data-ft="${s}"><h4>${t('ft.'+s)}</h4><p>${t('gl.semdados')}</p></div>`;
+  const J=ftSaltos(L);
+  return `<div data-ft="${s}"><h4>${t('ft.'+s)}</h4><p class="v"><b class="num">${fnum(u.valor)}</b><span>${t(+FT.recolhido.slice(0,4)-u.ano>5?'ft.ultimo':'ft.ano',{a:u.ano})}</span></p>
+  ${ftGraf(L,s,mx,a0,a1)}<p class="fts">${t('ft.serie')}: ${L.map(x=>`<span>${x.ano}: ${fnum(x.valor)}</span>`).join(' · ')}</p>
+  ${J.length?`<p class="fta" data-fta>${t('ft.alerta')} ${J.map(([a,b])=>`<span>(${a.ano}: ${fnum(a.valor)} → ${b.ano}: ${fnum(b.valor)})</span>`).join(' ')}</p>`:''}</div>`}).join('')}</div>
+ <div class="ind ftp"><div data-ftp><i class="${r[0]}"></i><span>${t('ft.patol',{a:ap?ap.ano:''})}</span><em>${r[1]}</em></div></div>
+ <p class="ftn">${t('ft.nota')} <a href="#s-palop-rh-lab-dados">${t('ft.lig')}</a></p>
+ <p class="yfonte">${t('fontes')}: ${esc(FT.fonte)}, ${esc(FT.edicao)}: ${FTS.map(s=>`<a href="${esc(I[s].url)}">${esc(I[s].codigo)}</a>`).join(' · ')}. ${esc(I.anatomia_patologica.fonte)}: <a href="${esc(I.anatomia_patologica.url)}">${esc(I.anatomia_patologica.codigo)}</a>. ${t('ft.recolha',{d:fdate(FT.recolhido)})}</p></div>`;
+}
 function pSecao(c,sec,D,SS,RI){
  const k=c.k;
  if(sec==='visao-geral'){
@@ -2243,7 +2278,7 @@ function pSecao(c,sec,D,SS,RI){
  }
  if(sec==='indicadores'){
   return `<p class="hint">${t('rd.ind.leg')}</p><div class="ind">${IND.map(i=>{const m=mk(c.d?c.d[i[0]]:null);return `<div data-pi="${i[0]}"><i class="${m[0]}"></i><span>${esc(i[1])}</span><em>${m[1]}</em></div>`}).join('')}</div>
-  <p class="yfonte">${t('fonte')}: <a href="https://www.afro.who.int/sites/default/files/2026-06/AFR-RC76-INF-DOC-3%20Progress%20report%20on%20the%20Regional%20strategy%20on%20diagnostic%20and%20laboratory%20services%20and%20systems%202023-2032.pdf">OMS/AFRO, AFR/RC76/INF.DOC/3 (2026)</a></p>`;
+  <p class="yfonte">${t('fonte')}: <a href="https://www.afro.who.int/sites/default/files/2026-06/AFR-RC76-INF-DOC-3%20Progress%20report%20on%20the%20Regional%20strategy%20on%20diagnostic%20and%20laboratory%20services%20and%20systems%202023-2032.pdf">OMS/AFRO, AFR/RC76/INF.DOC/3 (2026)</a></p>${ftBloco(k)}`;
  }
  if(sec==='sistema'){
   const p=SY.paises.find(x=>x.k===k);if(!p)return '';
