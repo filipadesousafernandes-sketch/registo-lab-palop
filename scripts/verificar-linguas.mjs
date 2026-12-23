@@ -84,7 +84,7 @@ const principais = () => page.evaluate(() => ({
   lang: document.documentElement.lang,
   tabs: [...document.querySelectorAll('#menu .mi, #dd-temas a')].map(a => a.textContent.trim()),
   h1: document.querySelector('h1').textContent.trim(),
-  kicker: document.querySelector('.kicker').textContent.trim(),
+  kicker: document.querySelector('header .subt').textContent.trim(),
   nota: document.getElementById('lang-nota').hidden ? null : document.getElementById('lang-nota').textContent.trim(),
   premido: [...document.querySelectorAll('.langbox [data-lang]')].filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.lang),
   lang_url: new URLSearchParams(location.search).get('lang'),

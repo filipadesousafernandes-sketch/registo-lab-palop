@@ -154,8 +154,25 @@ igual('Tabela de critérios de força na Metodologia', await page.$$eval('table.
 const rv = [SN.revisto, AT.revisto, SY.revisto, GL.revisto, readFileSync('src/template.html', 'utf8').match(/const REV='(\d{4}-\d{2}-\d{2})'/)[1]].sort().pop();
 const MESL = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const [a, m, d] = rv.split('-');
-const cite = `Fernandes, F. S. (${a}). Registo das políticas públicas de laboratório clínico nos PALOP. Versão de ${+d} de ${MESL[m - 1]} de ${a}. https://filipadesousafernandes-sketch.github.io/registo-lab-palop/.`;
+const cite = `Fernandes, F. S. (${a}). Lab PALOP: políticas públicas de laboratório clínico nos PALOP. Versão de ${+d} de ${MESL[m - 1]} de ${a}. https://labpalop.org.`;
 igual('Como citar (rodapé e metodologia)', await page.evaluate(() => [document.getElementById('f-cite').textContent, document.getElementById('m-cite').textContent]), [cite, cite]);
+// Nome, subtítulo, títulos das páginas, descrição, endereço canónico e domínio
+const SUB = {pt: 'Políticas públicas de laboratório clínico nos PALOP', fr: 'Politiques publiques de laboratoire clinique dans les PALOP', en: 'Public policies for clinical laboratories in the PALOP countries', es: 'Políticas públicas de laboratorio clínico en los PALOP'};
+const GBN = {pt: 'Guiné-Bissau', fr: 'Guinée-Bissau', en: 'Guinea-Bissau', es: 'Guinea-Bisáu'};
+{
+  const p2 = await browser.newPage({viewport: {width: 1400, height: 950}, reducedMotion: 'reduce'});
+  for (const l of Object.keys(SUB)) {
+    const q = l === 'pt' ? '' : '?lang=' + l;
+    await p2.goto('about:blank'); await p2.goto(BASE + q); await p2.waitForSelector('#i-nums .inum');
+    igual(`Nome e subtítulo (${l})`, await p2.evaluate(() => [document.querySelector('h1').textContent, document.querySelector('header .subt').textContent, document.title, document.querySelector('meta[name="description"]').content, document.querySelector('link[rel="canonical"]').href]), ['Lab PALOP', SUB[l], 'Lab PALOP · ' + SUB[l], SUB[l], 'https://labpalop.org/']);
+    await p2.goto('about:blank'); await p2.goto(BASE + q + '#pais/guine-bissau/registo'); await p2.waitForSelector('#p-corpo [data-pd]');
+    igual(`Título da página de país (${l})`, await p2.title(), 'Lab PALOP · ' + GBN[l]);
+  }
+  await p2.close();
+  igual('CNAME em dist/', readFileSync('dist/CNAME', 'utf8').trim(), 'labpalop.org');
+  const ANTIGOS = /github\.io|Políticas públicas e planos nacionais de laboratório|Registo das políticas públicas|Registo de políticas laboratoriais/;
+  igual('Sem o nome nem o endereço antigos', ['src/template.html', 'data/i18n.json', 'data/site.json', 'dist/index.html'].filter(f => ANTIGOS.test(readFileSync(f, 'utf8'))), []);
+}
 igual('Declaração de interesses', await page.evaluate(() => document.querySelector('[data-i18n="h083"]').textContent.includes('O registo não avalia projetos nem organizações, incluindo aqueles em que a autora participa ou que os financiam.')), true);
 // Ordem das listas de documentos: estado (em vigor com texto, em vigor sem texto, previstos, concluídos, avaliações, sem informação)
 // e, dentro de cada estado, do mais recente para o mais antigo pelo início do período; separador antes de cada grupo
