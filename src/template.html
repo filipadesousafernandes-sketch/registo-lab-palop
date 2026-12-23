@@ -2,6 +2,8 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="__CSP__">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab PALOP · Políticas públicas de laboratório clínico nos PALOP</title>
 <meta name="description" content="Políticas públicas de laboratório clínico nos PALOP">
@@ -11,10 +13,11 @@
 <meta property="og:title" content="Lab PALOP">
 <meta property="og:description" content="Políticas públicas de laboratório clínico nos PALOP">
 <meta property="og:url" content="https://labpalop.org/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
+/* Tipos de letra incluídos na página (nenhum pedido a terceiros): Oswald e Source Sans 3, SIL Open Font License 1.1.
+   Ficheiros em src/fontes/, embutidos pelo build. */
+@font-face{font-family:"Oswald";font-style:normal;font-weight:500;font-display:swap;src:url(data:font/woff2;base64,__F_OSWALD__) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:300 600;font-display:swap;src:url(data:font/woff2;base64,__F_SS3__) format("woff2")}
 /* Infografia editorial: painéis cinzento-claro, números grandes em letra fina, pictogramas planos
    cinzento-escuro, mapa de África em mosaico de quadrados. Um só destaque: amarelo-mostarda. */
 :root{
@@ -352,7 +355,7 @@ footer .dl:hover{box-shadow:inset 0 -3px 0 var(--mus)}
 .iamb p{margin:0;font-size:16px;line-height:1.55;color:var(--mute)}
 .ifoot{background:#2b2b2b;color:#d9d9d9;font-size:13.5px;padding:0 max(5vw,16px)}
 .ifoot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;padding-block:12px}
-.ifoot-d{color:#f2c230}
+.ifoot .ifoot-d{color:#f2c230}
 body[data-view=inicio] footer.band{display:none}
 @media(max-width:900px){.ihero{grid-template-columns:minmax(0,1fr)}.imap{order:-1}.iblocks{grid-template-columns:repeat(2,minmax(0,1fr))}.iblk:nth-child(3){border-left:0}.iblk:nth-child(n+3){border-top:1px solid var(--line)}}
 @media(max-width:560px){#i-map .mk text{font-size:27px}#i-map .mk circle{r:6px}.iblocks{grid-template-columns:minmax(0,1fr)}.iblk{border-left:0}.iblk:nth-child(n+2){border-top:1px solid var(--line)}.icard{position:static;width:auto;margin-top:10px}}
@@ -579,6 +582,21 @@ header.band h1{font-size:clamp(24px,3vw,36px);max-width:none}
 @media(max-width:560px){#v-inicio>section.band:not(.topo){padding-top:12px;padding-bottom:12px}#v-inicio #i-sobre{padding-top:24px}}
 .cnota{font-size:14.5px;color:var(--mute);background:var(--panel2);box-shadow:inset 3px 0 0 var(--mus);padding:10px 14px;margin:0 0 16px;max-width:90ch}
 .cnota a{color:var(--ink);font-weight:600}
+/* Sobre e Privacidade */
+.sbx{display:grid;gap:clamp(20px,2.6vw,32px);max-width:78ch}
+.sbx h3{margin:0 0 8px;font-size:21px;font-weight:600}
+.sbx p{margin:0 0 10px;font-size:16.5px;line-height:1.6}
+.sbx .dest{background:var(--panel2);box-shadow:inset 4px 0 0 var(--mus);padding:16px 20px;margin:0;font-size:18px}
+.sbx .cnota{margin:0;font-size:16px}
+.pv3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:clamp(22px,3vw,34px)}
+.pv3 div{background:var(--panel2);padding:20px 22px;border-top:4px solid var(--mus)}
+.pv3 h3{margin:0 0 6px;font-size:22px;font-weight:300}
+.pv3 p{margin:0;font-size:15px;text-align:left;hyphens:manual}
+@media(max-width:760px){.pv3{grid-template-columns:minmax(0,1fr)}}
+.flinks{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14.5px;align-items:baseline}
+footer .flinks{margin:14px 0}
+.ifoot .flinks{flex-basis:100%}
+.ifoot .flinks a{color:#fff;text-decoration-color:#f2c230}
 .aut{display:inline-block;font-size:12px;font-weight:500;letter-spacing:.02em;color:var(--mute);border:1px dashed var(--line);padding:0 6px;margin:2px 0 6px;text-align:left}
 .aut a,a.aut{color:var(--mute)}
 p.aut{border:0;padding:0;margin:2px 0 6px}
@@ -817,9 +835,9 @@ small.trad{display:block;font-size:.72em;font-weight:400;color:var(--mute);margi
 <section class="band" id="i-novidades"><div class="wrap"><h2 class="h-small" id="i-nov-t"></h2><p class="inov-d" id="i-nov-d"></p><ul class="inov-l" id="i-nov-l"></ul></div></section>
 <section class="band inotas" id="i-notas"><div class="wrap">
 <p class="inota" data-i18n="h185">O registo usa apenas fontes públicas e não representa posições institucionais. Não avalia projetos nem organizações, incluindo aqueles em que a autora participa.</p>
-<p class="inota" id="i-decl" data-i18n="h083">Declaração de interesses: a autora é cofundadora da Associação Hemato Pa Bô e participa no projeto Novos Horizontes para Cuidados Especializados e Telemedicina na Guiné-Bissau II, implementado pelo IMVF em parceria com o Hospital Militar Principal e financiado pela Cooperação Portuguesa. O registo não avalia projetos nem organizações, incluindo aqueles em que a autora participa ou que os financiam.</p>
+<p class="inota" id="i-decl" data-i18n="h083">Declaração de interesses: <a href="#declaracao-interesses">ver na página Sobre →</a></p>
 </div></section>
-<div class="ifoot"><div class="wrap"><span data-i18n="h014">Registo independente, a partir de fontes públicas. Não representa posições institucionais.</span><span class="ifoot-d" id="i-rev"></span><span class="ifoot-c" id="i-cite"></span><span class="ifoot-ct" id="i-contacto" hidden></span><div class="langs langs-p" role="group" aria-label="Língua" data-i18n-al="a011"><button type="button" data-lang="pt" lang="pt" aria-label="Português" aria-pressed="true">PT</button><button type="button" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button><button type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button></div></div></div>
+<div class="ifoot"><div class="wrap"><span data-i18n="h014">Registo independente, a partir de fontes públicas. Não representa posições institucionais.</span><nav class="flinks" data-flinks></nav><span class="ifoot-ct" id="i-contacto" hidden></span><div class="langs langs-p" role="group" aria-label="Língua" data-i18n-al="a011"><button type="button" data-lang="pt" lang="pt" aria-label="Português" aria-pressed="true">PT</button><button type="button" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button><button type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button></div></div></div>
 </div><!-- /v-inicio -->
 
 <div id="v-palop" hidden>
@@ -857,6 +875,16 @@ small.trad{display:block;font-size:.72em;font-weight:400;color:var(--mute);margi
 <section class="topo"><div class="wrap"><p class="tk" data-i18n="h203">Fontes, critérios e limites</p><h2 class="tt" data-i18n="h176">Metodologia</h2><nav class="mnav" id="m-nav" aria-label="Notas metodológicas" data-i18n-al="a017"></nav></div></section>
 <div id="m-corpo"></div>
 </div><!-- /v-metodologia -->
+
+<div id="v-sobre" hidden>
+<section class="topo"><div class="wrap"><p class="tk" id="sb-tk"></p><h2 class="tt" id="sb-t"></h2></div></section>
+<section class="band"><div class="wrap" id="sb-corpo"></div></section>
+</div><!-- /v-sobre -->
+
+<div id="v-privacidade" hidden>
+<section class="topo"><div class="wrap"><p class="tk" id="pv-tk"></p><h2 class="tt" id="pv-t"></h2></div></section>
+<section class="band"><div class="wrap" id="pv-corpo"></div></section>
+</div><!-- /v-privacidade -->
 
 <div id="v-lacunas" hidden>
 <section class="band" style="padding-block:0"><div class="wrap">
@@ -989,7 +1017,7 @@ small.trad{display:block;font-size:.72em;font-weight:400;color:var(--mute);margi
 <div class="box" style="grid-column:1/-1"><h3 data-i18n="h165">Como citar</h3><p class="cite" id="m-cite"></p></div>
 <div class="box" id="enquadramento" style="grid-column:1/-1">
 <h3 data-i18n="h069">Enquadramento</h3>
-<p data-i18n="h070">O Lab PALOP reúne exclusivamente documentos e informação de a acesso público, com indicação da fonte em cada entrada. Trata-se de um trabalho independente, que não representa a posição de nenhum governo, organização, financiador ou instituição a que a autora esteja ou tenha estado ligada. A inclusão de um documento, sinal ou ator não constitui avaliação nem recomendação. A informação reportada pelos países ao inquérito OMS/AFRO de 2025 é apresentada tal como publicada, sem verificação independente. Declaração de interesses: a autora é cofundadora da Associação Hemato Pa Bô e participa no projeto Novos Horizontes para Cuidados Especializados e Telemedicina na Guiné-Bissau II, implementado pelo IMVF em parceria com o Hospital Militar Principal e financiado pela Cooperação Portuguesa. O registo não avalia projetos nem organizações, incluindo aqueles em que a autora participa ou que os financiam.</p>
+<p data-i18n="h070">O Lab PALOP reúne exclusivamente documentos e informação de acesso público, com indicação da fonte em cada entrada. Trata-se de um trabalho independente, que não representa a posição de nenhum governo, organização, financiador ou instituição a que a autora esteja ou tenha estado ligada. A inclusão de um documento, sinal ou ator não constitui avaliação nem recomendação. A informação reportada pelos países ao inquérito OMS/AFRO de 2025 é apresentada tal como publicada, sem verificação independente. Declaração de interesses: <a href="#declaracao-interesses">ver na página Sobre</a>. Autoria: Filipa de Sousa Fernandes.</p>
 </div>
 </div>
 </div></section>
@@ -1029,7 +1057,7 @@ small.trad{display:block;font-size:.72em;font-weight:400;color:var(--mute);margi
 <div class="box"><h3 data-i18n="h077">Fontes</h3><p data-i18n="h078">Fichas técnicas e agradecimentos dos documentos, sites oficiais de projetos, IATI, dados do Fundo Global e plataforma "From Whom to Whom" da OMS. Uma ligação sem fonte pública não é incluída.</p></div>
 <div class="box"><h3 data-i18n="h079">Ligação ao Registo</h3><p data-i18n="h080">Quando o documento da ligação consta do Registo, a lista de ligações inclui uma ligação para a ficha do país.</p></div>
 <div class="box"><h3 data-i18n="h081">Revisão</h3><p data-i18n="h082">Última revisão: <span class="mono" id="a-rev2"></span>. A lista é atualizada à medida que forem identificadas novas fontes públicas.</p></div>
-<div class="box" style="grid-column:1/-1" data-decl><p data-i18n="h083">Declaração de interesses: a autora é cofundadora da Associação Hemato Pa Bô e participa no projeto Novos Horizontes para Cuidados Especializados e Telemedicina na Guiné-Bissau II, implementado pelo IMVF em parceria com o Hospital Militar Principal e financiado pela Cooperação Portuguesa. O registo não avalia projetos nem organizações, incluindo aqueles em que a autora participa ou que os financiam.</p></div>
+<div class="box" style="grid-column:1/-1" data-decl><p data-i18n="h083">Declaração de interesses: <a href="#declaracao-interesses">ver na página Sobre →</a></p></div>
 </div>
 </div></section>
 </div><!-- /v-atores -->
@@ -1166,7 +1194,7 @@ small.trad{display:block;font-size:.72em;font-weight:400;color:var(--mute);margi
 <p id="f-nota" data-i18n="h138">Registo independente, elaborado a partir de fontes públicas. Não representa posições institucionais.</p>
 <p data-i18n="h139">Lab PALOP · Políticas públicas de laboratório clínico nos PALOP · Filipa de Sousa Fernandes · Última consulta: <span class="mono">22.12.2026</span></p>
 <p data-i18n="h140">Fonte do inquérito: <a href="https://www.afro.who.int/sites/default/files/2026-06/AFR-RC76-INF-DOC-3%20Progress%20report%20on%20the%20Regional%20strategy%20on%20diagnostic%20and%20laboratory%20services%20and%20systems%202023-2032.pdf">OMS/AFRO, AFR/RC76/INF.DOC/3 (2026)</a></p>
-<p><b data-i18n="h166">Como citar</b> <span class="cite" id="f-cite"></span></p>
+<nav class="flinks" data-flinks></nav>
 <p><button class="dl" id="dl-dados" type="button" data-i18n="h141">Descarregar dados e metodologia</button></p>
 </div></footer>
 
@@ -1629,11 +1657,20 @@ document.getElementById('a-rev2').textContent=flong(AT.revisto);
 /* Endereço público do site */
 const PUB='https://labpalop.org';
 /* Rodapé: nota de enquadramento com a revisão mais recente dos conjuntos de dados */
-{const rv=[REV,SN.revisto,AT.revisto,SY.revisto,GL.revisto].sort().pop();const ct=t('cite',{a:rv.slice(0,4),d:flong(rv),u:PUB});
- for(const id of ['f-cite','m-cite','i-cite']){const el=document.getElementById(id);if(el)el.textContent=ct}}
+const UREV=[REV,SN.revisto,AT.revisto,SY.revisto,GL.revisto].sort().pop(),CITA=t('cite',{a:UREV.slice(0,4),d:flong(UREV),u:PUB});
+{const el=document.getElementById('m-cite');if(el)el.textContent=CITA}
+/* Licença dos conteúdos da autora e ligações dos dois rodapés */
+const LIC='https://creativecommons.org/licenses/by/4.0/deed.'+LANG;
+for(const n of document.querySelectorAll('[data-flinks]')){n.setAttribute('aria-label',t('pe.nav'));
+ n.innerHTML=`<a href="#sobre">${t('sb.titulo')}</a><a href="#metodologia">${t('rd.metodologia')}</a><a href="#privacidade">${t('pv.titulo')}</a><a href="#como-citar">${t('sb.cit.t')}</a><a href="${LIC}">${t('pe.lic')}</a><span class="ifoot-d" data-atu>${t('pe.atu',{d:flong(UREV)})}</span>`}
+/* Páginas «Sobre» (#sobre) e «Privacidade» (#privacidade): textos em data/i18n.json (sb.*, pv.*) */
+{const el=(i,x)=>{document.getElementById(i).innerHTML=x},sec=(id,h,c)=>`<section${id?` id="${id}"`:''}><h3>${h}</h3>${c}</section>`,p=k=>`<p>${k}</p>`;
+ el('sb-tk',t('sb.tk'));el('sb-t',t('sb.titulo'));
+ el('sb-corpo',`<div class="sbx">${sec('',t('sb.oque.t'),p(t('sb.oque')))}<p class="dest">${t('sb.dest')}</p>${sec('',t('sb.quem.t'),p(t('sb.quem')))}${sec('declaracao-interesses',t('au.titulo'),p(t('sb.decl'))+p(t('au.regra'))+p(t('au.orgs')))}${sec('',t('sb.atu.t'),p(t('sb.atu'))+p(`<a href="#metodologia">${t('rd.metodologia')} →</a>`))}${sec('como-citar',t('sb.cit.t'),`<p class="cite">${esc(CITA)}</p>`)}${sec('licenca',t('sb.reu.t'),p(t('sb.reu',{l:`<a href="${LIC}">CC BY 4.0</a>`})))}${sec('',t('sb.con.t'),cNota('ct.met'))}</div>`);
+ el('pv-tk',t('pv.tk'));el('pv-t',t('pv.titulo'));
+ el('pv-corpo',`<div class="pv3">${[1,2,3].map(i=>`<div><h3>${t('pv.c'+i+'.t')}</h3><p>${t('pv.c'+i)}</p></div>`).join('')}</div><div class="sbx">${sec('',t('pv.alo.t'),p(t('pv.alo',{l:`<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">${t('pv.alo.l')}</a>`})))}${sec('',t('pv.dom.t'),p(t('pv.dom')))}${sec('',t('pv.msg.t'),p(t('pv.msg')))}${sec('',t('pv.dir.t'),p(t('pv.dir',{e:ctLink()})))}</div>`)}
 for(const [id,k] of [['l-contacto','ct.lac'],['s-contacto','ct.sin']]){const el=document.getElementById(id);if(el)el.innerHTML=cNota(k)}
 {const fc=document.getElementById('f-contacto');if(fc)fc.innerHTML=CT?t('ct.rod',{e:ctLink()}):'';const ic=document.getElementById('i-contacto');if(ic){ic.innerHTML=CT?t('ct.rod',{e:ctLink()}):'';ic.hidden=!CT}}
-document.getElementById('f-nota').textContent=t('f.nota',{d:flong([REV,SN.revisto,AT.revisto,SY.revisto].sort().pop())});
 
 /* ---------- Descarga: .zip com os dados (JSON e CSV) e LEIA-ME com a metodologia ----------
    Gerado no navegador a partir dos dados já incluídos na página: o ficheiro único continua autónomo.
@@ -1712,6 +1749,12 @@ document.getElementById('f-nota').textContent=t('f.nota',{d:flong([REV,SN.revist
     '',
     'COMO CITAR',
     'Fernandes, F. S. ('+ano+'). Lab PALOP: políticas públicas de laboratório clínico nos PALOP. Versão de '+ver+'. '+PUB+'.',
+    '',
+    'LICENÇA',
+    I18N.ui['sb.reu'].pt.replace('{l}','CC BY 4.0 <https://creativecommons.org/licenses/by/4.0/deed.pt>'),
+    '',
+    'DECLARAÇÃO DE INTERESSES',
+    I18N.ui['sb.decl'].pt,
     '',
     'FICHEIROS',
     '• paises.json, sinais.json, atores.json — dados completos, no formato usado pelo site.',
@@ -2027,7 +2070,6 @@ const fraseInicio=c=>tr(c,'frase_inicio')||tr(c,'st');
  document.getElementById('i-nov-t').textContent=t('i.mudou',{m:tr(NOV,'mes')});
  document.getElementById('i-nov-d').textContent=t('i.atualizacao',{d:flong(NOV.data)});
  document.getElementById('i-nov-l').innerHTML=tr(NOV,'itens').map(x=>`<li>${esc(x)}</li>`).join('')+rItens().slice(0,3).map(x=>`<li><span class="mono">${fdate(x.data)}</span> · ${t('radar')}: <a href="#radar">${esc(tr(x,'titulo'))}</a> · ${esc(rNome(x.pais))}</li>`).join('');
- document.getElementById('i-rev').textContent=t('rev.curta',{d:flong(iRev)});
  /* «Em números» da abertura: só números descritivos, calculados a partir de data/ */
  const nD=C.reduce((s,c)=>s+c.docs.length+c.acts.length,0);
  const N=[['#palop',C.length,t('rd.n.paises'),'paises'],['#tema/registo',nD,t('rd.n.docs'),'docs'],['#tema/sinais',SN.sinais.length,t('rd.n.sinais'),'sinais'],['#radar',SR.itens.length,t('rd.n.radar'),'radar']];
@@ -2352,7 +2394,7 @@ document.getElementById('v-pais').addEventListener('click',e=>{
 function renderMetodologia(){
  const fontesM=[['registo','#metodologia-registo','section#metodologia'],['atores','','section[aria-labelledby="a-met-h"]'],['sistemas','','section[aria-labelledby="y-met-h"]'],['sinais','','section#sinais-metodologia'],['radar','','section[aria-labelledby="r-met-h"]']];
  const corpo=document.getElementById('m-corpo');corpo.innerHTML='';
- document.getElementById('m-nav').innerHTML=fontesM.map(([k])=>`<button type="button" data-mn="${k}">${t('rd.m.'+k)}</button>`).join('')+`<button type="button" data-mn="areas">${t('ar.areas')}</button><button type="button" data-mn="oportunidades">${t('op.met.t')}</button><button type="button" data-mn="interesses">${t('au.titulo')}</button><button type="button" data-mn="contacto">${t('ct.met.t')}</button>`;
+ document.getElementById('m-nav').innerHTML=fontesM.map(([k])=>`<button type="button" data-mn="${k}">${t('rd.m.'+k)}</button>`).join('')+`<button type="button" data-mn="areas">${t('ar.areas')}</button><button type="button" data-mn="oportunidades">${t('op.met.t')}</button><button type="button" data-mn="contacto">${t('ct.met.t')}</button>`;
  for(const [k,,sel] of fontesM){const s=document.querySelector('#v-registo '+sel+',#v-atores '+sel+',#v-sistemas '+sel+',#v-sinais '+sel);if(!s)continue;
   const cl=s.cloneNode(true);for(const x of [cl,...cl.querySelectorAll('[id]')])x.removeAttribute('id');
   for(const x of cl.querySelectorAll('[data-i18n],[data-i18n-al]')){x.removeAttribute('data-i18n');x.removeAttribute('data-i18n-al')}
@@ -2364,9 +2406,6 @@ function renderMetodologia(){
   corpo.appendChild(s)}
  {const s=document.createElement('section');s.className='band annex';s.id='met-oportunidades';s.dataset.mt='oportunidades';
   s.innerHTML=`<div class="wrap"><div class="annex-head"><h2>${t('op.met.t')}</h2></div><div class="box"><p>${t('op.met.i')}</p><ul>${[1,2,3,4,5].map(i=>`<li>${t('op.met.c'+i)}</li>`).join('')}</ul><p>${t('op.met.ex')}</p><p>${t('op.met.rev')}</p></div></div>`;
-  corpo.appendChild(s)}
- {const s=document.createElement('section');s.className='band annex';s.id='met-interesses';s.dataset.mt='interesses';
-  s.innerHTML=`<div class="wrap"><div class="annex-head"><h2>${t('au.titulo')}</h2></div><div class="box"><p>${esc(document.getElementById('i-decl').textContent)}</p><p>${t('au.regra')}</p><p>${t('au.orgs')}</p></div></div>`;
   corpo.appendChild(s)}
  {const s=document.createElement('section');s.className='band annex';s.id='met-contacto';s.dataset.mt='contacto';
   s.innerHTML=`<div class="wrap"><div class="annex-head"><h2>${t('ct.met.t')}</h2></div><div class="box">${cNota('ct.met')}</div></div>`;
@@ -2418,7 +2457,7 @@ document.getElementById('v-oportunidades').addEventListener('click',e=>{const b=
  document.getElementById('i-op-l').textContent=!n?t('op.home0'):pz?t(n===1?'op.home1':'op.home',{n,d:flong(pz.prazo)}):t(n===1?'op.home1C':'op.homeC',{n});}
 
 /* ---------- Separadores e endereços (#inicio, #registo, #atores, #sistemas, #sistemas-<país>, #sinais, #radar, #<país>, #s-<sinal>, #a-<ator>) ---------- */
-const VIEWS={oportunidades:t('op.titulo'),lacunas:t('lac.titulo'),palop:t('rd.palop'),pais:'',metodologia:t('rd.metodologia'),inicio:'',registo:t('tab.registo'),atores:t('tab.atores'),sistemas:t('tab.sistemas'),sinais:t('tab.sinais')};
+const VIEWS={sobre:t('sb.titulo'),privacidade:t('pv.titulo'),oportunidades:t('op.titulo'),lacunas:t('lac.titulo'),palop:t('rd.palop'),pais:'',metodologia:t('rd.metodologia'),inicio:'',registo:t('tab.registo'),atores:t('tab.atores'),sistemas:t('tab.sistemas'),sinais:t('tab.sinais')};
 let curView=null;
 function view(v){
  const old=curView&&curView!==v?document.getElementById('v-'+curView):null,nv=document.getElementById('v-'+v);
@@ -2469,7 +2508,8 @@ const fromHash=()=>{
  else if(h==='areas'){view('metodologia');renderMetodologia();document.getElementById('met-areas').scrollIntoView()}
  else if(h==='oportunidades'){of.a='';view('oportunidades');renderOport();up()}
  else if(h==='criterios-oportunidades'){view('metodologia');renderMetodologia();document.getElementById('met-oportunidades').scrollIntoView()}
- else if(h==='declaracao-interesses'){view('metodologia');renderMetodologia();document.getElementById('met-interesses').scrollIntoView()}
+ else if(['sobre','declaracao-interesses','como-citar','licenca'].includes(h)){view('sobre');if(h==='sobre')up();else document.getElementById(h).scrollIntoView()}
+ else if(h==='privacidade'){view('privacidade');up()}
  else if(h==='sinais'){view('sinais');subS('sinais');up()}
  else if(h==='radar'){view('sinais');subS('radar');marcaMenu('tab-radar');up()}
  else if(h==='global-local'){view('sinais');subS('global');marcaMenu('tab-global');up()}

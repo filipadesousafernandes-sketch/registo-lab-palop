@@ -44,6 +44,7 @@ const estado = () => page.evaluate(() => ({view: document.body.dataset.view, has
 const ROTAS = [['', 'inicio', ''], ['#inicio', 'inicio', '#inicio'], ['#palop', 'palop', '#palop'], ['#pais/angola', 'pais', '#pais/angola/visao-geral'],
   ['#tema/registo', 'registo', '#tema/registo'], ['#tema/sistemas', 'sistemas', '#tema/sistemas'], ['#tema/atores', 'atores', '#tema/atores'], ['#tema/sinais', 'sinais', '#tema/sinais'],
   ['#global-local', 'sinais', '#global-local'], ['#radar', 'sinais', '#radar'], ['#metodologia', 'metodologia', '#metodologia'], ['#lacunas', 'lacunas', '#lacunas'],
+  ['#sobre', 'sobre', '#sobre'], ['#privacidade', 'privacidade', '#privacidade'], ['#declaracao-interesses', 'sobre', '#declaracao-interesses'], ['#como-citar', 'sobre', '#como-citar'],
   ['#registo', 'registo', '#tema/registo'], ['#atores', 'atores', '#tema/atores'], ['#sistemas', 'sistemas', '#tema/sistemas'], ['#sinais', 'sinais', '#tema/sinais'],
   ['#guine-bissau', 'registo', '#guine-bissau'], ['#s-' + SN.sinais[0].id, 'sinais', '#s-' + SN.sinais[0].id], ['#a-' + AT.atores[0].id, 'atores', '#a-' + AT.atores[0].id],
   ['#sistemas-mocambique', 'sistemas', '#sistemas-mocambique'], ['#sinais-metodologia', 'sinais', '#sinais-metodologia'], ['#documentos/texto/nao', 'registo', '#documentos/texto/nao'],
@@ -110,7 +111,7 @@ igual('Visão regional: sem anéis', await page.$$eval('#pal-map .ring, #i-map .
 
 // 4. Metodologia e menu
 await page.goto(BASE + '#metodologia');
-igual('Metodologia: notas dos cinco temas, declaração de interesses e contacto', await page.$$eval('#m-corpo > section', l => l.map(s => s.dataset.mt)), ['registo', 'atores', 'sistemas', 'sinais', 'radar', 'areas', 'oportunidades', 'interesses', 'contacto']);
+igual('Metodologia: notas dos cinco temas, áreas, oportunidades e contacto', await page.$$eval('#m-corpo > section', l => l.map(s => s.dataset.mt)), ['registo', 'atores', 'sistemas', 'sinais', 'radar', 'areas', 'oportunidades', 'contacto']);
 await page.goto(BASE);
 await page.click('#tab-paises');
 igual('Menu «Países»: PALOP e os seis', await page.$$eval('#dd-paises a', l => l.map(a => a.getAttribute('href'))), ['#palop', ...P.map(c => '#pais/' + c.k + '/visao-geral')]);

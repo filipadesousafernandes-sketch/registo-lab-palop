@@ -236,9 +236,23 @@ for (const l of LS) {
     await page.waitForSelector(`#p-corpo [data-psec="${s}"]`);
     procura(l, `País · ${c.k} · ${s}`, await textosVisiveis());
   }
+  for (const [h, r] of [['#sobre', 'Sobre'], ['#privacidade', 'Privacidade']]) {
+    await page.goto(BASE + q + h);
+    await page.waitForSelector('#v-' + h.slice(1) + ' .sbx');
+    procura(l, r, await textosVisiveis());
+  }
   await page.goto(BASE + q + '#metodologia');
   await page.waitForSelector('#m-corpo section');
   procura(l, 'Metodologia', await textosVisiveis());
+}
+// O texto português fixo no template é igual ao de data/i18n.json
+{
+  const T = readFileSync('src/template.html', 'utf8'), lim = s => s.replace(/\s+/g, ' ').trim(), dif2 = [];
+  for (const k in I.html) for (const m of T.matchAll(new RegExp('<([a-z0-9]+)[^>]*data-i18n="' + k + '"[^>]*>([\\s\\S]*?)</\\1>', 'g'))) {
+    const tags = m[2].match(/<(a|span)\b[^>]*>[\s\S]*?<\/\1>/g) || [];
+    if (lim(m[2]) !== lim(I.html[k].pt.replace(/\{(\d)\}/g, (x, i) => tags[+i] || ''))) dif2.push(k);
+  }
+  igual('Textos portugueses do template iguais aos de data/i18n.json', dif2, []);
 }
 igual('Textos da interface por traduzir', [...porTraduzir.keys()], []);
 igual('Erros de JavaScript', erros, []);

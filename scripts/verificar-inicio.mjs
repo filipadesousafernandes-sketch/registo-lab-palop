@@ -95,7 +95,7 @@ igual('«Em números»: só números descritivos, calculados a partir dos dados'
   ['paises', String(P.length), '#palop'], ['docs', String(P.reduce((s, c) => s + c.docs.length + c.acts.length, 0)), '#tema/registo'],
   ['sinais', String(SN.sinais.length), '#tema/sinais'], ['radar', String(RD.itens.length), '#radar']]);
 const rev = [REV, SN.revisto, AT.revisto, SY.revisto].sort().pop();
-igual('Rodapé escuro com a revisão mais recente', await page.$eval('#i-rev', e => e.textContent), `Última revisão: ${longa(rev)}`);
+igual('Rodapé escuro com a última atualização', await page.$eval('.ifoot [data-atu]', e => e.textContent), `Última atualização: ${longa(rev)}`);
 igual('Rodapé geral escondido na abertura', await page.$eval('footer.band', e => getComputedStyle(e).display), 'none');
 igual('Novidades com o mês', await page.$eval('#i-nov-t', e => e.textContent), `O que mudou em ${SITE.novidades.mes}`);
 { const R = RD.itens.slice().sort((p, q) => q.data.localeCompare(p.data));

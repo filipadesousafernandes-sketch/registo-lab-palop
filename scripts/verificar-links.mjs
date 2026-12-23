@@ -83,6 +83,11 @@ for (const l of ['pt', 'fr', 'en', 'es']) {
     await page.waitForSelector(`#p-corpo [data-psec="${s}"]`);
     await confere(l, `País · ${c.k} · ${s}`);
   }
+  for (const [h, r] of [['#sobre', 'Sobre'], ['#privacidade', 'Privacidade']]) {
+    await page.goto(BASE + q + h);
+    await page.waitForSelector('#v-' + h.slice(1) + ' .sbx');
+    await confere(l, r);
+  }
   await page.goto(BASE + q + '#metodologia');
   await page.waitForSelector('#m-corpo section');
   await confere(l, 'Metodologia');

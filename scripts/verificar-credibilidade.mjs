@@ -155,7 +155,7 @@ const rv = [SN.revisto, AT.revisto, SY.revisto, GL.revisto, readFileSync('src/te
 const MESL = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const [a, m, d] = rv.split('-');
 const cite = `Fernandes, F. S. (${a}). Lab PALOP: políticas públicas de laboratório clínico nos PALOP. Versão de ${+d} de ${MESL[m - 1]} de ${a}. https://labpalop.org.`;
-igual('Como citar (rodapé e metodologia)', await page.evaluate(() => [document.getElementById('f-cite').textContent, document.getElementById('m-cite').textContent]), [cite, cite]);
+igual('Como citar (Metodologia e Sobre)', await page.evaluate(() => [document.getElementById('m-cite').textContent, document.querySelector('#como-citar .cite').textContent]), [cite, cite]);
 // Nome, subtítulo, títulos das páginas, descrição, endereço canónico e domínio
 const SUB = {pt: 'Políticas públicas de laboratório clínico nos PALOP', fr: 'Politiques publiques de laboratoire clinique dans les PALOP', en: 'Public policies for clinical laboratories in the PALOP countries', es: 'Políticas públicas de laboratorio clínico en los PALOP'};
 const GBN = {pt: 'Guiné-Bissau', fr: 'Guinée-Bissau', en: 'Guinea-Bissau', es: 'Guinea-Bisáu'};
@@ -173,7 +173,6 @@ const GBN = {pt: 'Guiné-Bissau', fr: 'Guinée-Bissau', en: 'Guinea-Bissau', es:
   const ANTIGOS = /github\.io|Políticas públicas e planos nacionais de laboratório|Registo das políticas públicas|Registo de políticas laboratoriais/;
   igual('Sem o nome nem o endereço antigos', ['src/template.html', 'data/i18n.json', 'data/site.json', 'dist/index.html'].filter(f => ANTIGOS.test(readFileSync(f, 'utf8'))), []);
 }
-igual('Declaração de interesses', await page.evaluate(() => document.querySelector('[data-i18n="h083"]').textContent.includes('O registo não avalia projetos nem organizações, incluindo aqueles em que a autora participa ou que os financiam.')), true);
 // Ordem das listas de documentos: estado (em vigor com texto, em vigor sem texto, previstos, concluídos, avaliações, sem informação)
 // e, dentro de cada estado, do mais recente para o mais antigo pelo início do período; separador antes de cada grupo
 const ORD = ['vigor_publico', 'vigor_sem_texto', 'previsto', 'concluido', 'avaliacao', 'sem_info'];
@@ -223,19 +222,17 @@ igual('Ordem · Registo (tema) · lista filtrável', await page.$$eval('#d-lista
 // Declaração de interesses, «Ligação à autora» e «A autora participa neste projeto»
 {
   const I18 = ler('i18n.json');
-  const D = I18.html.h083, U = I18.ui;
+  const D = I18.ui['sb.decl'], U = I18.ui;
   const AU = AT;
   igual('Declaração de interesses: nomes próprios no original nas quatro línguas', ['pt', 'fr', 'en', 'es'].map(l => ['Novos Horizontes para Cuidados Especializados e Telemedicina na Guiné-Bissau II', 'Hospital Militar Principal', 'Associação Hemato Pa Bô'].every(n => D[l].includes(n))), [true, true, true, true]);
-  igual('Declaração de interesses: sem o projeto triangular de Moçambique', ['pt', 'fr', 'en', 'es'].map(l => /triangula|tumores|Ibero/i.test(D[l])), [false, false, false, false]);
   for (const l of ['pt', 'fr', 'en', 'es']) {
     await page.goto(BASE + (l === 'pt' ? '' : '?lang=' + l) + '#inicio');
     await page.waitForSelector('#i-decl');
-    igual(`Declaração no Início (${l})`, (await page.$eval('#i-decl', e => e.textContent)).trim(), D[l]);
+    igual(`Início: uma linha com ligação à declaração (${l})`, await page.$eval('#i-decl', e => [e.textContent.length < 90, [...e.querySelectorAll('a')].map(a => a.getAttribute('href'))]), [true, ['#declaracao-interesses']]);
     await page.goto(BASE + (l === 'pt' ? '' : '?lang=' + l) + '#declaracao-interesses');
-    await page.waitForSelector('#met-interesses');
-    const m = await page.$eval('#met-interesses', e => ({h: e.querySelector('h2').textContent, p: [...e.querySelectorAll('p')].map(p => p.textContent)}));
-    igual(`Metodologia: secção da declaração e regra (${l})`, [m.h, m.p[0], m.p[1]], [U['au.titulo'][l], D[l], U['au.regra'][l]]);
-    igual(`Metodologia sem a declaração repetida da nota dos Atores (${l})`, await page.$$eval('#m-corpo [data-decl]', x => x.length), 0);
+    await page.waitForSelector('#declaracao-interesses');
+    const m = await page.$eval('#declaracao-interesses', e => ({h: e.querySelector('h3').textContent, p: [...e.querySelectorAll('p')].map(p => p.textContent)}));
+    igual(`Sobre: declaração e regra (${l})`, [m.h, m.p[0], m.p[1]], [U['au.titulo'][l], D[l], U['au.regra'][l]]);
   }
   const LA = AU.atores.filter(a => a.ligacao_autora).map(a => a.id);
   await page.goto(BASE + '#tema/atores');

@@ -43,7 +43,7 @@ let browser;
 try { browser = await chromium.launch(); }
 catch { browser = await chromium.launch({channel: 'msedge'}); }
 async function abre(url, hoje, w = 1280) {
-  const ctx = await browser.newContext({viewport: {width: w, height: 900}});
+  const ctx = await browser.newContext({viewport: {width: w, height: 900}, bypassCSP: true}) /* os dados de teste mudam o hash do script; a CSP é verificada em verificar-paginas.mjs */;
   await ctx.addInitScript(h => { window.__HOJE = h; }, hoje);
   const page = await ctx.newPage();
   await page.goto(url);
@@ -140,6 +140,8 @@ await browser.close();
   const d = mkdtempSync(join(tmpdir(), 'oport-build-'));
   for (const p of ['src', 'data', 'scripts']) mkdirSync(join(d, p));
   copyFileSync('src/template.html', join(d, 'src/template.html'));
+  mkdirSync(join(d, 'src/fontes'));
+  for (const f of ['oswald.woff2', 'ss3.woff2']) copyFileSync('src/fontes/' + f, join(d, 'src/fontes', f));
   copyFileSync('scripts/construir.mjs', join(d, 'scripts/construir.mjs'));
   for (const f of ['paises.json', 'sinais.json', 'atores.json', 'sistemas.json', 'site.json', 'radar.json', 'global-local.json', 'i18n.json', 'africa-geo.json']) copyFileSync('data/' + f, join(d, 'data', f));
   writeFileSync(join(d, 'data/oportunidades.json'), JSON.stringify({revisto: '2026-12-13', abertas: [{...base, id: 'velho', prazo: '2020-01-01'}, {...base, id: 'novo', prazo: 'continuo'}], arquivo: []}));
