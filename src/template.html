@@ -526,6 +526,17 @@ header.band h1{font-size:clamp(24px,3vw,36px);max-width:none}
 .psecs a:focus-visible{outline:2px solid #f2c230;outline-offset:-2px}
 .plist{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px}
 .plist a{color:#fff;font-weight:600}
+.pareas{display:flex;flex-wrap:wrap;align-items:center;gap:4px;background:#333;padding:6px 14px;margin-top:8px}
+.pareas>span{font:600 12.5px "Source Sans 3",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#bdbdbd;margin-right:8px}
+.pareas a{font:600 14px "Source Sans 3",sans-serif;color:#e6e6e6;text-decoration:none;padding:8px 12px;min-height:40px;display:flex;align-items:center}
+.pareas a:hover{background:#454545;color:#fff}
+.pareas a[aria-current=page]{background:#f2c230;color:#161616}
+.pareas a:focus-visible{outline:2px solid #f2c230;outline-offset:2px}
+@media(max-width:760px){.pareas>span{flex-basis:100%;margin:2px 0}}
+.atag{font:12px "Source Sans 3",sans-serif;padding:1px 7px;border:1px solid var(--line);color:var(--mute)}
+.atags{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}
+.psec .paop{text-align:left;margin-top:clamp(20px,3vw,34px)}
+.arcx{border-left:4px solid var(--mus)}
 .psec h2{margin:0 0 10px}
 .pbox{background:var(--panel);padding:16px 18px;margin-bottom:6px}
 .pbox h3{margin:0 0 8px;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mus-ink)}
@@ -823,7 +834,7 @@ small.trad{display:block;font-size:.72em;font-weight:400;color:var(--mute);margi
 <div class="pviz" id="p-sil"></div>
 <div><p class="tk" data-i18n="h202">País</p><h2 class="tt" id="p-nome"></h2><div class="tl" id="p-ctx"></div><div class="pcount" id="p-count"></div></div>
 </div>
-<div class="wrap"><nav class="psecs" id="p-secs" aria-label="Secções do país" data-i18n-al="a016"></nav></div></section>
+<div class="wrap"><nav class="psecs" id="p-secs" aria-label="Secções do país" data-i18n-al="a016"></nav><nav class="pareas" id="p-areas"></nav></div></section>
 <section class="band"><div class="wrap" id="p-corpo"></div></section>
 </div><!-- /v-pais -->
 
@@ -1393,7 +1404,11 @@ const partA=o=>o&&o.participacao_autora?`<p class="aut" data-part><a href="#decl
 const ligA=a=>a&&a.ligacao_autora?` <a class="aut" data-ligaut href="#declaracao-interesses">${t('au.lig')}</a>`:'';
 const liga=d=>partA(d)+(d.ligacao_area?`<p class="liga"><span class="liga-t">${t('liga',{a:esc(tr(d,'ligacao_area'))})}</span> ${esc(tr(d,'ligacao_lab')||'')}</p>`:'');
 const nvTag=n=>n?`<span class="nv" data-nv="${n}"><i class="nvi ${n}" aria-hidden="true"></i>${t('nv.'+n)}</span>`:'';
-const dtags=d=>`<div class="dtags">${nvTag(d.estado_nivel)}${d.adocao_por_confirmar?`<span class="nv adoc" data-adoc>${t('nv.adocao')}</span>`:''}${(d.dimensoes||[]).map(x=>`<span class="dtag" data-dim="${x}">${t('dim.'+x)}</span>`).join('')}</div>`;
+/* Áreas (lentes sobre o laboratório clínico; campo areas): só filtram as páginas de país, sem páginas próprias */
+const AREAS=['rede','mi','dt','dnt','dig'];
+const aTag=x=>(x.areas||[]).map(a=>`<span class="atag" data-area="${a}" title="${esc(t('ar.area'))}">${t('ar.n.'+a)}</span>`).join('');
+const aTags=x=>(x.areas||[]).length?`<div class="atags" data-atags>${aTag(x)}</div>`:'';
+const dtags=d=>`<div class="dtags">${nvTag(d.estado_nivel)}${d.adocao_por_confirmar?`<span class="nv adoc" data-adoc>${t('nv.adocao')}</span>`:''}${(d.dimensoes||[]).map(x=>`<span class="dtag" data-dim="${x}">${t('dim.'+x)}</span>`).join('')}${aTag(d)}</div>`;
 const badge=v=>`<span class="vb ${v}">${VL[v]}</span>`;
 const mk=v=>v==null?['mk-u',t('mk.u')]:v?['mk-y',t('mk.y')]:['mk-n',t('mk.n')];
 function show(k){
@@ -1548,7 +1563,7 @@ function sMeta(s){const L=sFontes(s),ni=L.filter(x=>x.independente).length,h=s.h
 /* Cartão completo de um sinal; semId nas cópias (visão regional e páginas de país), para não repetir âncoras */
 const sCard=(s,semId)=>`<article class="card"${semId?'':` id="s-${esc(s.id)}"`} data-sid="${esc(s.id)}">
  <div class="cmeta"><span class="tipo">${esc(tr(s,'tipo'))}</span><span>${ico('cal')} ${esc(fdate(s.data))}</span></div>
- <h3>${esc(tr(s,'titulo'))}</h3>${partA(s)}
+ <h3>${esc(tr(s,'titulo'))}</h3>${partA(s)}${aTags(s)}
  ${(s.dimensoes||[]).length?`<div class="dtags" data-sdim aria-label="${t('s.dims')}">${s.dimensoes.map(x=>`<a class="dtag" data-dim="${x}" href="#documentos/dim/${x}">${t('dim.'+x)}</a>`).join('')}</div>`:''}
  <div class="chips" aria-label="${t('paises')}">${s.paises.map(k=>`<button data-goto="pais/${esc(k)}/registo" title="${t('abrir.ficha')}">${esc(nome(k))}</button>`).join('')}</div>
  <div>${s.paises.map(k=>ctxPais(k,s.paises.length>1)).join('')}</div>
@@ -1665,20 +1680,20 @@ document.getElementById('f-nota').textContent=t('f.nota',{d:flong([REV,SN.revist
    ['global-local.json',JSON.stringify(GL,null,2)],
    ['paises.csv',csv(['k','pais','categoria_documental','categoria_inquerito',...INDPT,'situacao','nota'],
      C.map(c=>[c.k,c.n,c.doc,c.dec,...IK.map(k=>ind(c.d?c.d[k]:null)),c.st,c.nota]))],
-   ['paises-documentos.csv',csv(['k','pais','lista','titulo','tipo','periodo','estado','ambito_ou_resumo_laboratorial','vigencia','texto_integral','fonte','ligacao_fonte','estado_nivel','dimensoes'],
-     C.flatMap(c=>[...c.docs.map(x=>[c.k,c.n,'instrumento',x.t,x.tp,x.per,x.es,x.am,VLP[vig(x)],x.u,x.f,x.src,x.estado_nivel,(x.dimensoes||[]).join(' | ')]),
-      ...c.acts.map(x=>[c.k,c.n,'plano de ação',x.t,'',x.per,x.es,x.lab==null?'componente laboratorial por analisar':x.lab,VLP[vig(x)],x.u,x.f,x.src,x.estado_nivel,(x.dimensoes||[]).join(' | ')])]))],
-   ['sinais.csv',csv(['id','titulo','paises','data','tipo','sinal','leitura_possivel','sinais_em_contrario','forca','horizonte','fontes','indicios'],
+   ['paises-documentos.csv',csv(['k','pais','lista','titulo','tipo','periodo','estado','ambito_ou_resumo_laboratorial','vigencia','texto_integral','fonte','ligacao_fonte','estado_nivel','dimensoes','areas'],
+     C.flatMap(c=>[...c.docs.map(x=>[c.k,c.n,'instrumento',x.t,x.tp,x.per,x.es,x.am,VLP[vig(x)],x.u,x.f,x.src,x.estado_nivel,(x.dimensoes||[]).join(' | '),(x.areas||[]).join(' | ')]),
+      ...c.acts.map(x=>[c.k,c.n,'plano de ação',x.t,'',x.per,x.es,x.lab==null?'componente laboratorial por analisar':x.lab,VLP[vig(x)],x.u,x.f,x.src,x.estado_nivel,(x.dimensoes||[]).join(' | '),(x.areas||[]).join(' | ')])]))],
+   ['sinais.csv',csv(['id','titulo','paises','data','tipo','sinal','leitura_possivel','sinais_em_contrario','forca','horizonte','fontes','indicios','areas'],
      SN.sinais.map(s=>[s.id,s.titulo,s.paises.map(nomeP).join(' | '),s.data,s.tipo,s.sinal,s.leitura,s.contra,s.forca,s.horizonte_fim?s.horizonte+'–'+s.horizonte_fim:s.horizonte,fontes(s.fontes),
-      (s.indicios||[]).map(i=>i.data+': '+i.texto+' ('+i.fonte+(i.url?' <'+i.url+'>':'')+(i.tipo?', '+i.tipo:'')+')').join(' | ')]))],
+      (s.indicios||[]).map(i=>i.data+': '+i.texto+' ('+i.fonte+(i.url?' <'+i.url+'>':'')+(i.tipo?', '+i.tipo:'')+')').join(' | '),(s.areas||[]).join(' | ')]))],
    ['atores.csv',csv(['ator_id','ator','tipo_ator','origem','pais','papel','objeto','periodo','fontes'],
      AT.ligacoes.map(l=>{const a=atorById[l.ator]||{};return [l.ator,a.nome,a.tipo,a.origem,nomeP(l.pais),l.papel,l.objeto,l.periodo,fontes(l.fonte)]}))],
    ['sistemas.csv',csv(['k','pais','ano_financiamento','despesa_corrente_pc_usd','despesa_corrente_pct_pib','publica_domestica_pct','externa_pct','pagamento_direto_pct','outra_privada_pct','populacao_2024','esperanca_vida_2024','mortalidade_menos5_2024','indice_cus_2023','dalys_2023_principais_causas','niveis_de_cuidados','fontes_organizacao'],
      SY.paises.map(p=>{const f=p.financiamento,c=p.contexto,s=yseg(f);return [p.k,p.nome,f.ano,f.despesa_pc_usd,f.despesa_pib_pct,f.publica_domestica_pct,f.externa_pct,f.pagamento_direto_pct,s.out,c.populacao_2024,c.esperanca_vida_2024,c.mort_menos5_2024,c.uhc_2023,
       p.dalys_2023.map(d=>d.causa+': '+d.dalys+' ('+d.grupo+')').join(' | '),
       p.niveis.map(n=>n.nivel+': '+n.estruturas.join(', ')+' — laboratório: '+n.laboratorio.map(l=>l.t+(l.confirmado?'':' (a confirmar)')).join(', ')).join(' | '),fontes(p.fonte_org)]}))],
-   ['radar.csv',csv(['data','pais','leitura','titulo','resumo','fonte','ligacao_fonte','tipo_fonte','sinal_id','sinal_titulo'],
-     rItens().map(x=>[x.data,rNomeP(x.pais),x.leitura,x.titulo,x.resumo,x.fonte.nome,x.fonte.url,x.tipo||'',x.sinal,x.sinal&&rSinal(x.sinal)?rSinal(x.sinal).titulo:'']))],
+   ['radar.csv',csv(['data','pais','leitura','titulo','resumo','fonte','ligacao_fonte','tipo_fonte','sinal_id','sinal_titulo','areas'],
+     rItens().map(x=>[x.data,rNomeP(x.pais),x.leitura,x.titulo,x.resumo,x.fonte.nome,x.fonte.url,x.tipo||'',x.sinal,x.sinal&&rSinal(x.sinal)?rSinal(x.sinal).titulo:'',(x.areas||[]).join(' | ')]))],
    ['LEIA-ME.txt',[
     'REGISTO PALOP — LABORATÓRIO E DIAGNÓSTICO',
     'Políticas e planos nacionais de laboratório nos PALOP',
@@ -1707,7 +1722,8 @@ document.getElementById('f-nota').textContent=t('f.nota',{d:flong([REV,SN.revist
     nota('section[aria-labelledby="y-met-h"]'),
     ((F,p)=>['— '+p('ft.titulo'),p('ft.m.p').replace('{d}',flongPT(F.recolhido)),...Object.values(F.indicadores).map(i=>'• '+i.codigo+' — '+i.nome_oms+'. '+(i.fonte||F.fonte+', '+F.edicao)+' <'+i.url+'>'),'• '+p('ft.m.alerta'),'• '+p('ft.m.regras'),''].join('\n'))(SY.forca_trabalho_lab,k=>I18N.ui[k].pt),
     nota('section[aria-labelledby="s-met-h"]'),
-    nota('section[aria-labelledby="r-met-h"]')
+    nota('section[aria-labelledby="r-met-h"]'),
+    (p=>['— '+p('ar.areas'),p('ar.m.i'),...AREAS.map(a=>'• '+a+' — '+p('ar.n.'+a)+': '+p('ar.d.'+a)+(a==='dig'?' '+p('ar.m.dig'):'')),p('ar.m.r')].join('\n'))(k=>I18N.ui[k].pt)
    ].join('\r\n').replace(/\r?\n/g,'\r\n')]
   ];
   const a=document.createElement('a');a.href=URL.createObjectURL(zip(files));a.download='registo-palop-'+rev+'.zip';
@@ -1914,7 +1930,7 @@ function renderGlobal(){
  document.getElementById('g-cards').innerHTML=gOrd().map(e=>{const pr=e.tipo==='proposta';
   return `<article class="gcard" id="g-${esc(e.id)}" data-tipo="${e.tipo}">
  <div class="gmeta"><span class="gtag ${e.tipo}">${t(pr?'gl.proposta':'gl.decisao')}</span><span>${esc(tr(e,'quem_quando'))}</span></div>
- <h3>${esc(tr(e,'titulo'))}</h3>
+ <h3>${esc(tr(e,'titulo'))}</h3>${aTags(e)}
  <div class="blk"><h4>${t(pr?'gl.proposto':'gl.decidido')}</h4><p>${esc(tr(e,'decidido'))}</p></div>
  <div class="blk lei"><h4>${t('gl.ponto')}</h4><p>${esc(tr(e,'ligacao_lab'))}</p></div>
  <p class="fontes">${t('fontes')}: ${gFontes(e.fontes)}</p>
@@ -1938,7 +1954,7 @@ function rItem(x){
  const [a,m,d]=x.data.split('-').map(Number),s=x.sinal&&rSinal(x.sinal),cl=(RLEIT.find(r=>r[0]===x.leitura)||[,'rt-ter'])[1];
  return `<article class="ritem" data-ri="${x.i}"><div class="rdate"><b class="num">${d}</b><span>${MES[m-1]} ${a}</span></div>
  <div class="rbody"><div class="rmeta"><span class="rtag ${cl}">${esc(rLeit(x.leitura))}</span><span class="rpais">${esc(rNome(x.pais))}</span></div>
- <h3>${esc(tr(x,'titulo'))}</h3>${partA(x)}<p>${esc(tr(x,'resumo'))}</p>
+ <h3>${esc(tr(x,'titulo'))}</h3>${partA(x)}${aTags(x)}<p>${esc(tr(x,'resumo'))}</p>
  <div class="rlinks"><a class="rsrc" href="${esc(x.fonte.url)}">${esc(fnm(x.fonte.nome))} →</a>${x.tipo?`<span class="rtipo">${esc(t('rtipo.'+x.tipo))}</span>`:''}${s?`<a class="rref" href="#s-${esc(s.id)}">${t('reforca')}: ${esc(tr(s,'titulo'))}</a>`:''}</div></div></article>`;
 }
 function renderRadar(anim){
@@ -2207,7 +2223,7 @@ document.getElementById('v-palop').addEventListener('keydown',e=>{const mk=e.tar
 
 /* ---------- Página de país (#pais/<país>/<secção>): cada botão mostra só essa secção ---------- */
 const PSECS=['visao-geral','registo','indicadores','sistema','atores','sinais','radar','falta-saber'];
-const pst={k:'',sec:'',dim:'',yn:0};
+const pst={k:'',sec:'',area:'',dim:'',yn:0};
 const ORDNIV=ORD_EST;
 const docsPais=k=>{const c=C.find(x=>x.k===k);return [...c.docs.map(d=>({...d,lista:'d'})),...c.acts.map(d=>({...d,lista:'a'}))]};
 function pDoc(d){
@@ -2217,10 +2233,10 @@ function pDoc(d){
  ${d.lista==='d'?`<p><b>${t('fic.estado')}</b> ${esc(tr(d,'es'))}</p><p><b>${t('fic.ambito')}</b> ${esc(tr(d,'am'))}</p>`:`<p>${d.lab?`<b>${t('fic.lab')}</b> ${esc(tr(d,'lab'))}`:`<span class="miss">${t('fic.labpor')}</span>`}</p>`}
  <p class="acc">${d.u?`<a href="${esc(d.u)}">${t(d.lista==='a'?'fic.abrirfonte':'fic.abrirdoc')}</a>`:`<span class="miss">${t('fic.semtexto')}</span>`} · <span class="src">${d.src?`<a href="${esc(d.src)}">${esc(fnm(d.f))}</a>`:esc(fnm(d.f))}</span></p></div>`;
 }
-function renderPais(k,sec,anim){
+function renderPais(k,sec,anim,area=''){
  const c=C.find(x=>x.k===k);if(!c)return;
  const mudou=pst.k!==k;if(mudou){pst.dim='';pst.yn=0}
- pst.k=k;pst.sec=PSECS.includes(sec)?sec:'visao-geral';
+ pst.k=k;pst.area=area;pst.sec=area?'':PSECS.includes(sec)?sec:'visao-geral';
  const D=docsPais(k),SS=SN.sinais.filter(s=>s.paises.includes(k)),RI=rItens().filter(x=>x.pais===k);
  if(mudou||!document.getElementById('p-nome').textContent){
   document.getElementById('p-sil').innerHTML=silhueta(k);
@@ -2229,12 +2245,23 @@ function renderPais(k,sec,anim){
   document.getElementById('p-count').innerHTML=[[c.docs.length,t('rd.c.docs')],[c.acts.length,t('rd.c.acts')],[SS.length,t('rd.c.sinais')],[RI.length,t('rd.c.radar')]].map(([n,l])=>`<div><b class="num">${n}</b><span>${l}</span></div>`).join('');
  }
  document.getElementById('p-secs').innerHTML=PSECS.map(s=>`<a href="#pais/${k}/${s}" data-ps="${s}"${s===pst.sec?' aria-current="page"':''}>${t('rd.s.'+s)}</a>`).join('');
+ {const N=document.getElementById('p-areas');N.setAttribute('aria-label',t('ar.areas'));
+  N.innerHTML=`<span aria-hidden="true">${t('ar.area')}</span>`+AREAS.map(a=>`<a href="#pais/${k}/area/${a}" data-pa="${a}"${a===area?' aria-current="page"':''}>${t('ar.n.'+a)}</a>`).join('')}
  const corpo=document.getElementById('p-corpo');
- corpo.innerHTML=`<div class="psec" data-psec="${pst.sec}"><h2>${t('rd.s.'+pst.sec)} · ${esc(cn(c))}</h2>${pSecao(c,pst.sec,D,SS,RI)}</div>`;
+ corpo.innerHTML=area?`<div class="psec" data-parea="${area}"><h2>${t('ar.n.'+area)} · ${esc(cn(c))}</h2>${pArea(c,area,D,SS,RI)}</div>`
+  :`<div class="psec" data-psec="${pst.sec}"><h2>${t('rd.s.'+pst.sec)} · ${esc(cn(c))}</h2>${pSecao(c,pst.sec,D,SS,RI)}</div>`;
  if(anim)play(corpo.firstElementChild,'entra');
  document.title=cn(c)+' · '+t('titulo');
 }
 const ordemNivel=ordEst;
+/* Vista de área de um país (#pais/<país>/area/<área>): só os itens com essa área; as vazias dizem-no */
+function pArea(c,a,D,SS,RI){
+ const na=x=>(x.areas||[]).includes(a),d=D.filter(na).sort(ordEst),s=SS.filter(na).sort((p,q)=>(p.paises.length>1)-(q.paises.length>1)),r=RI.filter(na);
+ const bl=(q,h)=>`<section data-pab="${q}"><h3 class="dh3">${t('ar.h.'+q)}</h3>${h||`<p class="hint" data-pavazio>${t('ar.v.'+q,{p:esc(cn(c))})}</p>`}</section>`;
+ return `<div class="pbox arcx" data-pacx><h3>${t('ar.caixa')}</h3><p>${t('ar.d.'+a)}</p></div>
+ ${bl('doc',d.length?`<div class="docs">${comSep(d,pDoc)}</div>`:'')}${bl('sinal',s.length?`<div class="cards">${s.map(x=>sCard(x,true)).join('')}</div>`:'')}${bl('radar',r.map(rItem).join(''))}
+ <p class="paop"><a href="#oportunidades/area/${a}">${t('ar.op')}</a></p>`;
+}
 /* ---------- Força de trabalho laboratorial (OMS, NHWA; data/sistemas.json → forca_trabalho_lab) ---------- */
 const FT=SY.forca_trabalho_lab,FTS=['tecnicos','cientistas'];
 /* Alerta: variação superior a 50% face ao ano civil imediatamente anterior */
@@ -2316,13 +2343,16 @@ document.getElementById('v-pais').addEventListener('click',e=>{
 function renderMetodologia(){
  const fontesM=[['registo','#metodologia-registo','section#metodologia'],['atores','','section[aria-labelledby="a-met-h"]'],['sistemas','','section[aria-labelledby="y-met-h"]'],['sinais','','section#sinais-metodologia'],['radar','','section[aria-labelledby="r-met-h"]']];
  const corpo=document.getElementById('m-corpo');corpo.innerHTML='';
- document.getElementById('m-nav').innerHTML=fontesM.map(([k])=>`<button type="button" data-mn="${k}">${t('rd.m.'+k)}</button>`).join('')+`<button type="button" data-mn="oportunidades">${t('op.met.t')}</button><button type="button" data-mn="interesses">${t('au.titulo')}</button><button type="button" data-mn="contacto">${t('ct.met.t')}</button>`;
+ document.getElementById('m-nav').innerHTML=fontesM.map(([k])=>`<button type="button" data-mn="${k}">${t('rd.m.'+k)}</button>`).join('')+`<button type="button" data-mn="areas">${t('ar.areas')}</button><button type="button" data-mn="oportunidades">${t('op.met.t')}</button><button type="button" data-mn="interesses">${t('au.titulo')}</button><button type="button" data-mn="contacto">${t('ct.met.t')}</button>`;
  for(const [k,,sel] of fontesM){const s=document.querySelector('#v-registo '+sel+',#v-atores '+sel+',#v-sistemas '+sel+',#v-sinais '+sel);if(!s)continue;
   const cl=s.cloneNode(true);for(const x of [cl,...cl.querySelectorAll('[id]')])x.removeAttribute('id');
   for(const x of cl.querySelectorAll('[data-i18n],[data-i18n-al]')){x.removeAttribute('data-i18n');x.removeAttribute('data-i18n-al')}
   for(const x of cl.querySelectorAll('.rv'))x.classList.add('in','done');
   for(const x of cl.querySelectorAll('[data-decl]'))x.remove();
   cl.dataset.mt=k;cl.id='met-'+k;corpo.appendChild(cl)} /* Correções e contributos: contacto único */
+ {const s=document.createElement('section');s.className='band annex';s.id='met-areas';s.dataset.mt='areas';
+  s.innerHTML=`<div class="wrap"><div class="annex-head"><h2>${t('ar.areas')}</h2></div><div class="box"><p>${t('ar.m.i')}</p><dl style="margin:0 0 14px">${AREAS.map(a=>`<dt data-ma="${a}">${t('ar.n.'+a)}</dt><dd>${t('ar.d.'+a)}${a==='dig'?' '+t('ar.m.dig'):''}</dd>`).join('')}</dl><p>${t('ar.m.r')}</p></div></div>`;
+  corpo.appendChild(s)}
  {const s=document.createElement('section');s.className='band annex';s.id='met-oportunidades';s.dataset.mt='oportunidades';
   s.innerHTML=`<div class="wrap"><div class="annex-head"><h2>${t('op.met.t')}</h2></div><div class="box"><p>${t('op.met.i')}</p><ul>${[1,2,3,4,5].map(i=>`<li>${t('op.met.c'+i)}</li>`).join('')}</ul><p>${t('op.met.ex')}</p><p>${t('op.met.rev')}</p></div></div>`;
   corpo.appendChild(s)}
@@ -2358,15 +2388,15 @@ function opCard(o){
  const row=(k,v,a)=>v?`<div${a?` ${a}`:''}><dt>${t(k)}</dt><dd>${v}</dd></div>`:'';
  const la=ligA(o).trim();
  return `<article class="op-card" data-op="${esc(o.id)}"><div class="op-meta">${opPrazo(o)}<span class="op-tipo">${t('op.t.'+o.tipo)}</span></div>
- <h3>${esc(tr(o,'titulo'))}</h3><p class="op-fin">${esc(tr(o,'financiador'))}</p>${o.candidatura_europeia?`<p class="op-eu" data-opeu>${t('op.eu')}</p>`:''}${la?`<p class="op-aut">${la}</p>`:''}
+ <h3>${esc(tr(o,'titulo'))}</h3><p class="op-fin">${esc(tr(o,'financiador'))}</p>${o.candidatura_europeia?`<p class="op-eu" data-opeu>${t('op.eu')}</p>`:''}${la?`<p class="op-aut">${la}</p>`:''}${aTags(o)}
  <p class="op-res">${esc(tr(o,'resumo'))}</p>
  <dl class="op-dl">${row('op.cand',(o.candidatos||[]).map(c=>t('op.c.'+c)).join(', '))}${row('op.paises',o.elegibilidade==='geral'?t('op.geral'):(o.paises||[]).map(k=>esc(nome(k))).join(', '),'data-opp')}${row('op.montante',esc(tr(o,'montante')||''))}${row('op.duracao',esc(tr(o,'duracao')||''))}${row('op.lingua',esc(tr(o,'lingua')||''))}${row('op.dims',(o.dimensoes||[]).map(x=>`<span class="dtag">${t('dim.'+x)}</span>`).join(''),'data-opd')}</dl>
  <p class="op-l"><a href="${esc(o.url)}">${t('op.aviso')}</a>${o.verificado?` <span class="op-ver">${t('op.verif',{d:fdate(o.verificado)})}</span>`:''}</p></article>`}
-const of={p:'',t:'',c:''};
+const of={p:'',t:'',c:'',a:''};
 function renderOport(){const {ab,arq}=opEstado();
  const grp=(lab,key,opts)=>`<div class="fgroup" role="group" aria-label="${esc(lab)}"><span>${esc(lab)}</span>${opts.map(([v,tx])=>`<button type="button" data-of="${key}" data-v="${v}" aria-pressed="${of[key]===v}">${tx}</button>`).join('')}</div>`;
- document.getElementById('op-filtros').innerHTML=grp(t('pais'),'p',[['',t('todos')],...C.map(c=>[c.k,esc(cn(c))])])+grp(t('op.tipo'),'t',[['',t('todos')],...OPT.map(x=>[x,t('op.t.'+x)])])+grp(t('op.candf'),'c',[['',t('todos')],...OPC.map(x=>[x,t('op.c.'+x)])]);
- const V=ab.filter(o=>(!of.p||o.elegibilidade==='geral'||(o.paises||[]).includes(of.p))&&(!of.t||o.tipo===of.t)&&(!of.c||(o.candidatos||[]).includes(of.c)));
+ document.getElementById('op-filtros').innerHTML=grp(t('pais'),'p',[['',t('todos')],...C.map(c=>[c.k,esc(cn(c))])])+grp(t('op.tipo'),'t',[['',t('todos')],...OPT.map(x=>[x,t('op.t.'+x)])])+grp(t('op.candf'),'c',[['',t('todos')],...OPC.map(x=>[x,t('op.c.'+x)])])+grp(t('ar.area'),'a',[['',t('todas')],...AREAS.map(x=>[x,t('ar.n.'+x)])]);
+ const V=ab.filter(o=>(!of.p||o.elegibilidade==='geral'||(o.paises||[]).includes(of.p))&&(!of.t||o.tipo===of.t)&&(!of.c||(o.candidatos||[]).includes(of.c))&&(!of.a||(o.areas||[]).includes(of.a)));
  document.getElementById('op-rev').textContent=t('op.rev',{d:flong(OP.revisto)});
  document.getElementById('op-lista').innerHTML=!ab.length?`<p class="op-vazio" data-opvazio>${t('op.vazio',{d:flong(proxRev())})}</p>`:V.length?V.map(opCard).join(''):`<p class="hint" data-opnenhum>${t('op.nenhum')}</p>`;
  const A=document.getElementById('op-arq');A.hidden=!arq.length;document.getElementById('op-arq-t').textContent=t('op.arq',{n:arq.length});
@@ -2421,11 +2451,13 @@ const fromHash=()=>{
  if(TEMA[h])h=TEMA[h];
  const up=()=>{const tt=document.querySelector('header').offsetHeight;if(!first&&scrollY>tt)scrollTo(0,tt)};
  if(h==='palop'){view('palop');renderPalop();up()}
- else if(h==='pais'||h.startsWith('pais/')){const p=h.split('/'),k=C.some(c=>c.k===p[1])?p[1]:'guine-bissau',s=PSECS.includes(p[2])?p[2]:'visao-geral';
-  if(p[1]!==k||p[2]!==s)history.replaceState(null,'','#pais/'+k+'/'+s);
-  const ja=curView==='pais'&&pst.k===k;view('pais');renderPais(k,s,ja&&!first);if(!ja)up()}
+ else if(h==='pais'||h.startsWith('pais/')){const p=h.split('/'),k=C.some(c=>c.k===p[1])?p[1]:'guine-bissau',ar=p[2]==='area'&&AREAS.includes(p[3])?p[3]:'',s=ar?'area/'+ar:PSECS.includes(p[2])?p[2]:'visao-geral';
+  if(h!=='pais/'+k+'/'+s)history.replaceState(null,'','#pais/'+k+'/'+s);
+  const ja=curView==='pais'&&pst.k===k;view('pais');renderPais(k,s,ja&&!first,ar);if(!ja)up()}
  else if(h==='metodologia'){view('metodologia');renderMetodologia();up()}
- else if(h==='oportunidades'){view('oportunidades');renderOport();up()}
+ else if(h.startsWith('oportunidades/area/')&&AREAS.includes(h.slice(19))){of.p=of.t=of.c='';of.a=h.slice(19);view('oportunidades');renderOport();up()}
+ else if(h==='areas'){view('metodologia');renderMetodologia();document.getElementById('met-areas').scrollIntoView()}
+ else if(h==='oportunidades'){of.a='';view('oportunidades');renderOport();up()}
  else if(h==='criterios-oportunidades'){view('metodologia');renderMetodologia();document.getElementById('met-oportunidades').scrollIntoView()}
  else if(h==='declaracao-interesses'){view('metodologia');renderMetodologia();document.getElementById('met-interesses').scrollIntoView()}
  else if(h==='sinais'){view('sinais');subS('sinais');up()}

@@ -7,6 +7,7 @@
   "entradas": [
     {
       "id": "g1",
+      "areas": ["rede"],
       "tipo": "decisao",
       "data": "2023-05-23",
       "titulo": "O diagnóstico como componente essencial dos sistemas de saúde",
@@ -128,6 +129,7 @@
     },
     {
       "id": "g2",
+      "areas": ["rede"],
       "tipo": "decisao",
       "data": "2021-01-01",
       "titulo": "Listas nacionais de diagnósticos essenciais",
@@ -201,6 +203,7 @@
     },
     {
       "id": "g3",
+      "areas": ["rede"],
       "tipo": "decisao",
       "data": "2025-09-18",
       "titulo": "Memorandos bilaterais de saúde dos EUA",
@@ -306,6 +309,7 @@
     },
     {
       "id": "g4",
+      "areas": ["dt"],
       "tipo": "decisao",
       "data": "2026-03-13",
       "titulo": "Fundo Global — 8.º ciclo de subvenções",
@@ -391,6 +395,7 @@
     },
     {
       "id": "g5",
+      "areas": ["rede", "dt"],
       "tipo": "decisao",
       "data": "2026-05-23",
       "titulo": "Plano de ação global sobre a resistência aos antimicrobianos 2026–2036",
@@ -451,6 +456,7 @@
     },
     {
       "id": "g6",
+      "areas": ["rede"],
       "tipo": "decisao",
       "data": "2026-05-23",
       "titulo": "Medicina de precisão",
@@ -505,6 +511,7 @@
     },
     {
       "id": "g7",
+      "areas": ["rede"],
       "tipo": "proposta",
       "data": "2026-09-21",
       "titulo": "Accra Reset — «A Sovereign Future for Health»",
@@ -602,6 +609,7 @@
     },
     {
       "id": "maputo-2008",
+      "areas": ["rede"],
       "tipo": "decisao",
       "data": "2008-09-02",
       "titulo": "Declaração de Maputo e resolução AFR/RC58/R2: políticas e planos nacionais de laboratório",

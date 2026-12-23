@@ -43,6 +43,7 @@
   "sinais": [
     {
       "id": "mz-lnde",
+      "areas": ["rede"],
       "titulo": "Moçambique define um pacote nacional de diagnóstico por nível de cuidados",
       "titulo_fr": "Le Mozambique définit un paquet national de diagnostic par niveau de soins",
       "titulo_en": "Mozambique defines a national diagnostics package by level of care",
@@ -89,6 +90,7 @@
     },
     {
       "id": "mz-estrategia-2035",
+      "areas": ["rede", "dig"],
       "titulo": "Moçambique fundamenta a nova estratégia laboratorial num mapeamento nacional",
       "titulo_fr": "Le Mozambique fonde la nouvelle stratégie de laboratoire sur une cartographie nationale",
       "titulo_en": "Mozambique bases its new laboratory strategy on a national mapping",
@@ -137,6 +139,7 @@
     },
     {
       "id": "mz-financiamento",
+      "areas": ["rede"],
       "titulo": "Moçambique assume gradualmente técnicos de laboratório no orçamento do Estado",
       "titulo_fr": "Le Mozambique prend progressivement en charge les techniciens de laboratoire dans le budget de l’État",
       "titulo_en": "Mozambique gradually takes laboratory technicians onto the State budget",
@@ -185,6 +188,7 @@
     },
     {
       "id": "cv-seguranca-sanitaria",
+      "areas": ["rede"],
       "titulo": "Cabo Verde coloca o laboratório no centro do custo previsto em segurança sanitária",
       "titulo_fr": "Le Cap-Vert place le laboratoire au centre du coût prévu en sécurité sanitaire",
       "titulo_en": "Cabo Verde places the laboratory at the centre of planned health security costs",
@@ -234,6 +238,7 @@
     },
     {
       "id": "gb-politica-sem-orcamento",
+      "areas": ["rede"],
       "titulo": "Guiné-Bissau: compromisso de planeamento laboratorial sem linha orçamental reportada",
       "titulo_fr": "Guinée-Bissau : engagement de planification de laboratoire sans ligne budgétaire déclarée",
       "titulo_en": "Guinea-Bissau: laboratory planning commitment without a reported budget line",
@@ -281,6 +286,7 @@
     },
     {
       "id": "ge-entrada-agenda",
+      "areas": ["rede", "dt"],
       "titulo": "Guiné Equatorial: da agenda a projetos de infraestrutura de referência",
       "titulo_fr": "Guinée équatoriale : de l’agenda aux projets d’infrastructure de référence",
       "titulo_en": "Equatorial Guinea: from the agenda to reference infrastructure projects",
@@ -329,6 +335,7 @@
     },
     {
       "id": "stp-estrategia-integrada",
+      "areas": ["rede"],
       "titulo": "São Tomé e Príncipe: recomendação externa para uma estratégia laboratorial integrada",
       "titulo_fr": "Sao Tomé-et-Principe : recommandation externe en faveur d’une stratégie de laboratoire intégrée",
       "titulo_en": "Sao Tome and Principe: external recommendation for an integrated laboratory strategy",
@@ -375,6 +382,7 @@
     },
     {
       "id": "ao-atualizacao",
+      "areas": ["rede"],
       "titulo": "Angola: planeamento laboratorial com recursos associados documentados",
       "titulo_fr": "Angola : planification de laboratoire avec des ressources associées documentées",
       "titulo_en": "Angola: laboratory planning with documented associated resources",
@@ -431,6 +439,7 @@
     },
     {
       "id": "palop-verticais",
+      "areas": ["rede", "dt"],
       "titulo": "Nos PALOP, o diagnóstico em vigor está sobretudo dentro dos programas de doença",
       "titulo_fr": "Dans les PALOP, le diagnostic en vigueur se situe surtout au sein des programmes de lutte contre les maladies",
       "titulo_en": "In the PALOP countries, diagnostics in force sit mainly within disease programmes",
@@ -476,6 +485,7 @@
     },
     {
       "id": "mz-tb-supranacional",
+      "areas": ["dt"],
       "titulo": "Moçambique: laboratório de referência de TB integra a rede supranacional da OMS",
       "titulo_fr": "Mozambique : le laboratoire de référence de la TB rejoint le réseau supranational de l’OMS",
       "titulo_en": "Mozambique: TB reference laboratory joins the WHO supranational network",
@@ -525,6 +535,7 @@
     },
     {
       "id": "stp-anatomia-patologica",
+      "areas": ["dnt"],
       "titulo": "São Tomé e Príncipe passa a ter diagnóstico de anatomia patológica no país",
       "titulo_fr": "Sao Tomé-et-Principe dispose désormais d’un diagnostic d’anatomopathologie dans le pays",
       "titulo_en": "Sao Tome and Principe gains in-country anatomical pathology diagnostics",
@@ -573,6 +584,7 @@
     },
     {
       "id": "palop-transicao-bilateral",
+      "areas": ["rede"],
       "titulo": "Transição laboratorial com calendário fixado em acordos bilaterais com os EUA",
       "titulo_fr": "Transition de laboratoire avec un calendrier fixé dans des accords bilatéraux avec les États-Unis",
       "titulo_en": "Laboratory transition with a timetable set in bilateral agreements with the US",
@@ -625,6 +637,7 @@
     },
     {
       "id": "palop-gc8-reagentes",
+      "areas": ["dt"],
       "titulo": "Fundo Global GC8: redução das alocações e co-financiamento dirigido a testes e reagentes",
       "titulo_fr": "Fonds mondial GC8 : réduction des allocations et cofinancement orienté vers les tests et les réactifs",
       "titulo_en": "Global Fund GC8: reduced allocations and co-financing directed at tests and reagents",
@@ -674,6 +687,7 @@
     },
     {
       "id": "palop-surtos-teste",
+      "areas": ["dt"],
       "titulo": "Surtos de 2026 e a capacidade de confirmação dos laboratórios nacionais",
       "titulo_fr": "Flambées de 2026 et capacité de confirmation des laboratoires nationaux",
       "titulo_en": "2026 outbreaks and the confirmation capacity of national laboratories",
@@ -724,6 +738,7 @@
     },
     {
       "id": "palop-genomica",
+      "areas": ["dt"],
       "titulo": "Biologia molecular e sequenciação nos laboratórios de referência",
       "titulo_fr": "Biologie moléculaire et séquençage dans les laboratoires de référence",
       "titulo_en": "Molecular biology and sequencing in reference laboratories",
@@ -773,6 +788,7 @@
     },
     {
       "id": "cv-ram-laboratorial",
+      "areas": ["mi", "dt"],
       "titulo": "Microbiologia clínica e antibiograma em Cabo Verde",
       "titulo_fr": "Microbiologie clinique et antibiogramme au Cap-Vert",
       "titulo_en": "Clinical microbiology and susceptibility testing in Cabo Verde",
@@ -823,6 +839,7 @@
     },
     {
       "id": "regional-regulacao-diagnosticos",
+      "areas": [],
       "titulo": "A regulação de dispositivos de diagnóstico in vitro ganha estratégia regional",
       "titulo_fr": "La réglementation des dispositifs de diagnostic in vitro se dote d’une stratégie régionale",
       "titulo_en": "Regulation of in vitro diagnostic devices gains a regional strategy",
@@ -868,6 +885,7 @@
     },
     {
       "id": "palop-rh-lab-dados",
+      "areas": ["rede"],
       "titulo": "Os dados públicos sobre a força de trabalho laboratorial nos PALOP têm cobertura instável",
       "titulo_fr": "Les données publiques sur les personnels de laboratoire dans les PALOP ont une couverture instable",
       "titulo_en": "Public data on the laboratory workforce in the PALOP countries have unstable coverage",

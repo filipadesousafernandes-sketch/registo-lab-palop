@@ -3,6 +3,7 @@
   "abertas": [
     {
       "id": "isth-rtw-2026-12",
+      "areas": ["rede", "dnt"],
       "titulo": "ISTH Reach-the-World Fellowship",
       "financiador": "International Society on Thrombosis and Haemostasis (ISTH)",
       "tipo": "formacao",
@@ -32,6 +33,7 @@
     },
     {
       "id": "ash-vtp-2027",
+      "areas": ["rede", "dnt"],
       "titulo": "ASH Visitor Training Program 2027",
       "financiador": "American Society of Hematology (ASH)",
       "tipo": "formacao",
@@ -61,6 +63,7 @@
     },
     {
       "id": "he-hlth-2027-02-ind-02",
+      "areas": [],
       "titulo": "Horizon Europe — Portable and versatile point-of-care diagnostics (HORIZON-HLTH-2027-02-IND-02-two-stage)",
       "financiador": "Comissão Europeia (Horizonte Europa)",
       "financiador_fr": "Commission européenne (Horizon Europe)",
@@ -90,6 +93,7 @@
     },
     {
       "id": "unitaid-tb-hcv-2027",
+      "areas": ["dt"],
       "titulo": "Unitaid — Delivering Greater Health Equity and Impact through People-Centered, Integrated TB and Hepatitis C Care in High-Transmission and Vulnerable Settings",
       "financiador": "Unitaid",
       "tipo": "subvencao",
